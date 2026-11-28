@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>在一大段文字裡找一個詞：KMP 和字典樹 — 從一串數到地圖導航 #17</title>
+<meta name="description" content="找詞的笨方法是把詞沿著文字一格格往後挪，碰上某些文字，同樣的字母會被一遍遍重讀。 我們把每一次比對都數出來：在 11 個字母的文字裡找「cocoa」，笨方法比對 23 次，KMP 只要 14 次。KMP 把已經對上的那一段直接對齊，在文字裡從不回頭；挪多遠只看詞本身，先算好一張小表。一百萬個字母的文字，最多約兩百萬次，而不是最多十億次。最後搭一棵字典樹，一層一個字母，看搜尋框怎麼找出以你輸入的字母開頭的每個詞。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/17/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/17/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/17/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/17/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/17/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/17/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/17/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/17/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/17/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="在一大段文字裡找一個詞：KMP 和字典樹 — 從一串數到地圖導航 #17">
+<meta property="og:description" content="找詞的笨方法是把詞沿著文字一格格往後挪，碰上某些文字，同樣的字母會被一遍遍重讀。 我們把每一次比對都數出來：在 11 個字母的文字裡找「cocoa」，笨方法比對 23 次，KMP 只要 14 次。KMP 把已經對上的那一段直接對齊，在文字裡從不回頭；挪多遠只看詞本身，先算好一張小表。一百萬個字母的文字，最多約兩百萬次，而不是最多十億次。最後搭一棵字典樹，一層一個字母，看搜尋框怎麼找出以你輸入的字母開頭的每個詞。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-17.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/17/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "在一大段文字裡找一個詞：KMP 和字典樹", "description": "找詞的笨方法是把詞沿著文字一格格往後挪，碰上某些文字，同樣的字母會被一遍遍重讀。 我們把每一次比對都數出來：在 11 個字母的文字裡找「cocoa」，笨方法比對 23 次，KMP 只要 14 次。KMP 把已經對上的那一段直接對齊，在文字裡從不回頭；挪多遠只看詞本身，先算好一張小表。一百萬個字母的文字，最多約兩百萬次，而不是最多十億次。最後搭一棵字典樹，一層一個字母，看搜尋框怎麼找出以你輸入的字母開頭的每個詞。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-17.webp"], "uploadDate": "2026-11-28T21:00:00+08:00", "duration": "PT2M56S", "embedUrl": "https://www.youtube.com/embed/MPzkqN33BBc", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一串數到地圖導航 · 第 17 集</p>
+      <h1 class="ep-title">在一大段文字裡找一個詞：KMP 和字典樹</h1>
+      <div class="vplayer" data-yt="MPzkqN33BBc" data-title="在一大段文字裡找一個詞：KMP 和字典樹">
+        <button type="button" class="vplay" aria-label="播放: 在一大段文字裡找一個詞：KMP 和字典樹">
+          <img src="../../../../assets/img/videos/dsa-17.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/MPzkqN33BBc" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">找詞的笨方法是把詞沿著文字一格格往後挪，碰上某些文字，同樣的字母會被一遍遍重讀。<br>我們把每一次比對都數出來：在 11 個字母的文字裡找「cocoa」，笨方法比對 23 次，KMP 只要 14 次。KMP 把已經對上的那一段直接對齊，在文字裡從不回頭；挪多遠只看詞本身，先算好一張小表。一百萬個字母的文字，最多約兩百萬次，而不是最多十億次。最後搭一棵字典樹，一層一個字母，看搜尋框怎麼找出以你輸入的字母開頭的每個詞。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/MPzkqN33BBc?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>找一個詞</a></li>
+        <li><a href="https://youtu.be/MPzkqN33BBc?t=27" data-t="27" rel="noopener"><span class="t">0:27</span>笨方法</a></li>
+        <li><a href="https://youtu.be/MPzkqN33BBc?t=58" data-t="58" rel="noopener"><span class="t">0:58</span>不回頭：KMP</a></li>
+        <li><a href="https://youtu.be/MPzkqN33BBc?t=104" data-t="104" rel="noopener"><span class="t">1:44</span>能快多少</a></li>
+        <li><a href="https://youtu.be/MPzkqN33BBc?t=124" data-t="124" rel="noopener"><span class="t">2:04</span>字典樹和自動完成</a></li>
+        <li><a href="https://youtu.be/MPzkqN33BBc?t=157" data-t="157" rel="noopener"><span class="t">2:37</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>要在 she sells sea shells 裡找 shells，笨方法是把詞對齊，一個字母一個字母地比對，一對不上就往後挪一格。這裡一共比對了 26 次。可是碰上某些文字，它會把同樣的字母一遍又一遍地重讀。今天要講：找詞的時候，怎麼做到不回頭。</p>
+        <p>現在在這段文字裡找 cocoa。前四個字母都對上了，接著 a 碰上了 c：對不上。笨方法往後挪一格，再從詞的第一個字母比起，所以同樣的字母被一遍遍重讀。11 個字母的文字，比對了 23 次。最壞的情況，次數是文字長度乘以詞的長度。</p>
+        <p>可是看看剛才對上的那一段：c-o-c-o。它結尾的 c-o，正好就是這個詞開頭的樣子。所以把詞直接挪兩格，讓這兩段對齊，然後從文字裡的同一個位置接著比。我們在文字裡從不回頭。挪多遠只看詞本身，所以開始找之前，先算好一次，放進一張小表。這就是 KMP 演算法，以三位發明人的名字命名。在這裡它只比對 14 次，而不是 23 次。</p>
+        <p>因為文字這邊的指標只往前走，KMP 比對的次數，最多也就是文字長度的兩倍左右。一百萬個字母的文字裡找一個一千個字母的詞，最多兩百萬次比對，而不是最多十億次。</p>
+        <p>再看另一種找法：邊打字，邊列出以這幾個字母開頭的每個詞。這時把詞存成一棵字典樹，一層一個字母。輸入 c，再輸入 a，你就站在了那一枝上，底下掛著 can、cap、car、card 和 cat。這個位置底下的每個詞，都是一則建議，而走到這裡只用了兩步。</p>
+        <p>已經對上的字母別再重讀；找詞的開頭，就讓一棵樹帶你走。搜尋就是這樣保持快速的。下一集講圖：用線連起來的一些點，從迷宮到地圖都是。怎麼存一張圖，又怎麼走遍每個點？我們下集見。</p>
+        </div>
+        <p class="ep-close">下一集：圖，用線連起來的一些點；怎麼存一張圖，又怎麼走遍每個點。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../16/zh-tw/"><span>上一集 · 第 16 集</span><b>常用的字用短碼：霍夫曼編碼</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 18 集 <time datetime="2026-11-29T21:00:00+08:00" data-at="2026-11-29T21:00:00+08:00" data-fmt="when">11-29 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
