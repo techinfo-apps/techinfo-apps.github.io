@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>그래프: 어떻게 저장하고 어떻게 돌아볼까 — 숫자 목록에서 지도 앱까지 #18</title>
+<meta name="description" content="미로, 도로 지도, 친구 관계망. 속을 들여다보면 모두 선으로 이어진 점, 그래프예요. 정점, 간선, 방향, 가중치가 무엇인지 살펴보고, 그래프를 저장하는 두 가지 방법(큰 표, 또는 정점마다 이웃 목록 하나씩. 교차로가 100만 개일 때 1조 칸 대 약 300만 개 항목)을 비교한 다음, 같은 미로를 두 가지 방법으로 돌아봐요. 너비 우선 탐색은 큐를 써서 물결처럼 퍼지며 11걸음짜리 최단 경로를 찾아요. 깊이 우선 탐색은 스택을 써서 깊이 파고들고, 막다른 길에서는 되돌아가 21걸음짜리 경로를 찾아요. 마지막으로 같은 미로에서 둘을 겨뤄 봐요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/18/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/18/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/18/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/18/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/18/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/18/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/18/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/18/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/18/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="그래프: 어떻게 저장하고 어떻게 돌아볼까 — 숫자 목록에서 지도 앱까지 #18">
+<meta property="og:description" content="미로, 도로 지도, 친구 관계망. 속을 들여다보면 모두 선으로 이어진 점, 그래프예요. 정점, 간선, 방향, 가중치가 무엇인지 살펴보고, 그래프를 저장하는 두 가지 방법(큰 표, 또는 정점마다 이웃 목록 하나씩. 교차로가 100만 개일 때 1조 칸 대 약 300만 개 항목)을 비교한 다음, 같은 미로를 두 가지 방법으로 돌아봐요. 너비 우선 탐색은 큐를 써서 물결처럼 퍼지며 11걸음짜리 최단 경로를 찾아요. 깊이 우선 탐색은 스택을 써서 깊이 파고들고, 막다른 길에서는 되돌아가 21걸음짜리 경로를 찾아요. 마지막으로 같은 미로에서 둘을 겨뤄 봐요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-18.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/18/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "그래프: 어떻게 저장하고 어떻게 돌아볼까", "description": "미로, 도로 지도, 친구 관계망. 속을 들여다보면 모두 선으로 이어진 점, 그래프예요. 정점, 간선, 방향, 가중치가 무엇인지 살펴보고, 그래프를 저장하는 두 가지 방법(큰 표, 또는 정점마다 이웃 목록 하나씩. 교차로가 100만 개일 때 1조 칸 대 약 300만 개 항목)을 비교한 다음, 같은 미로를 두 가지 방법으로 돌아봐요. 너비 우선 탐색은 큐를 써서 물결처럼 퍼지며 11걸음짜리 최단 경로를 찾아요. 깊이 우선 탐색은 스택을 써서 깊이 파고들고, 막다른 길에서는 되돌아가 21걸음짜리 경로를 찾아요. 마지막으로 같은 미로에서 둘을 겨뤄 봐요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-18.webp"], "uploadDate": "2026-11-29T21:00:00+08:00", "duration": "PT2M50S", "embedUrl": "https://www.youtube.com/embed/EizwwS9bAPg", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 숫자 목록에서 지도 앱까지 · 18편</p>
+      <h1 class="ep-title">그래프: 어떻게 저장하고 어떻게 돌아볼까</h1>
+      <div class="vplayer" data-yt="EizwwS9bAPg" data-title="그래프: 어떻게 저장하고 어떻게 돌아볼까">
+        <button type="button" class="vplay" aria-label="재생: 그래프: 어떻게 저장하고 어떻게 돌아볼까">
+          <img src="../../../../assets/img/videos/dsa-18.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/EizwwS9bAPg" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">미로, 도로 지도, 친구 관계망. 속을 들여다보면 모두 선으로 이어진 점, 그래프예요.<br>정점, 간선, 방향, 가중치가 무엇인지 살펴보고, 그래프를 저장하는 두 가지 방법(큰 표, 또는 정점마다 이웃 목록 하나씩. 교차로가 100만 개일 때 1조 칸 대 약 300만 개 항목)을 비교한 다음, 같은 미로를 두 가지 방법으로 돌아봐요. 너비 우선 탐색은 큐를 써서 물결처럼 퍼지며 11걸음짜리 최단 경로를 찾아요. 깊이 우선 탐색은 스택을 써서 깊이 파고들고, 막다른 길에서는 되돌아가 21걸음짜리 경로를 찾아요. 마지막으로 같은 미로에서 둘을 겨뤄 봐요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/EizwwS9bAPg?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>선으로 이어진 점</a></li>
+        <li><a href="https://youtu.be/EizwwS9bAPg?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>그래프란</a></li>
+        <li><a href="https://youtu.be/EizwwS9bAPg?t=53" data-t="53" rel="noopener"><span class="t">0:53</span>저장하는 법</a></li>
+        <li><a href="https://youtu.be/EizwwS9bAPg?t=80" data-t="80" rel="noopener"><span class="t">1:20</span>너비 우선: 물결</a></li>
+        <li><a href="https://youtu.be/EizwwS9bAPg?t=106" data-t="106" rel="noopener"><span class="t">1:46</span>깊이 우선: 파고들기</a></li>
+        <li><a href="https://youtu.be/EizwwS9bAPg?t=131" data-t="131" rel="noopener"><span class="t">2:11</span>한 미로에서 겨루기</a></li>
+        <li><a href="https://youtu.be/EizwwS9bAPg?t=154" data-t="154" rel="noopener"><span class="t">2:34</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>미로, 도로 지도, 친구 관계망. 속을 들여다보면 모두 같은 것이에요. 선으로 이어진 점들이에요. 이런 것을 모두 돌아보는 고전적인 방법이 두 가지 있어요. 물결처럼 바깥으로 퍼져 나가거나, 한 길을 끝까지 파고들거나요. 오늘은 그래프를 알아봐요.</p>
+        <p>그래프는 정점과 간선으로 이루어져요. 정점은 점이고, 간선은 점과 점 사이의 선이에요. 이 그래프에는 정점이 7개, 간선이 8개 있어요. 간선에는 일방통행 도로처럼 방향이 있을 수도 있고, 그 길을 지나는 데 걸리는 시간처럼 가중치가 있을 수도 있어요.</p>
+        <p>저장하는 방법 중 하나는 큰 표예요. 정점마다 행과 열을 하나씩 만들고, 두 정점이 이어져 있으면 그 칸에 1을 써요. 다른 방법은, 정점마다 이웃 정점의 짧은 목록을 갖게 하는 거예요. 교차로가 100만 개인 도로 지도라면, 표는 1조 칸이 필요하지만, 목록은 약 300만 개 항목이면 돼요.</p>
+        <p>이제 미로를 그래프로 봐요. 너비 우선 탐색은 입구에서 출발해서, 한 겹씩 바깥으로 퍼져 나가요. 3편에서 본 큐를 써요. 맨 앞의 칸을 꺼내고, 아직 안 가 본 이웃 칸을 맨 뒤에 넣어요. 그래서 출구에 처음 닿았을 때 찾은 길이 가장 짧은 길이에요. 11걸음이에요.</p>
+        <p>깊이 우선 탐색은 한 길을 골라서 계속 더 깊이 파고들어요. 막다른 길에 닿으면, 아직 안 가 본 길이 남은 마지막 자리로 되돌아가요. 이게 스택이에요. 3편의 되돌리기 버튼과 같아요. 출구도 찾지만, 길은 11걸음이 아니라 21걸음이에요.</p>
+        <p>같은 미로에서 겨뤄 봐요. 이번에는 파고드는 쪽이 운이 좋아서 29칸을 살펴보고 출구에 닿았고, 물결은 34칸을 살펴봤어요. 하지만 걸음 수가 가장 적다고 약속하는 건 물결뿐이에요. 파고드는 쪽은 구석구석 다 살펴볼 때, 아니면 나갈 길이 있기는 한지 확인할 때 아주 좋아요.</p>
+        <p>점과 선을 표나 목록으로 저장하고, 물결처럼 퍼질 땐 큐로, 파고들 땐 스택으로 돌아봐요. 다음 편에서는 길마다 길이가 있을 때, 지도 앱이 가장 빠른 길을 어떻게 찾는지 알아봐요. 거기서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 길마다 길이가 있을 때, 지도 앱은 가장 빠른 길을 어떻게 찾을까요?</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../17/ko/"><span>이전 편 · 17편</span><b>긴 글에서 단어 찾기: KMP와 트라이</b></a><div class="ep-pg next soon"><span>다음 편</span><b>19편은 <time datetime="2026-11-30T21:00:00+08:00" data-at="2026-11-30T21:00:00+08:00" data-fmt="when">11-30 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
