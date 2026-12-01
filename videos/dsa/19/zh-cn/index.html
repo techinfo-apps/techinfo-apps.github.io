@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>地图怎么找最短的路：迪杰斯特拉 — 从一串数到地图导航 #19</title>
+<meta name="description" content="在一张小地图上，每条路都标着要走几分钟：从 A 到 G 怎么走最快？迪杰斯特拉算法不用把每条路线都试一遍就能找到。 从 0 出发，其他路口先记成无穷大，然后一次次确定最近的路口、更新它的邻居。我们看着数字往下降（D 从 10 降到 9，G 从 17 降到 16），直到 G 定在 16 分钟。再看看为什么路不会减时间时，确定下来的数可以放心；一条负数的路怎么骗过它；A* 朝终点方向找，为什么要确定的路口少得多；还有弗洛伊德算法怎么把每两个路口之间的时间填成一张表。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/19/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/19/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/19/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/19/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/19/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/19/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/19/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/19/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/19/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="地图怎么找最短的路：迪杰斯特拉 — 从一串数到地图导航 #19">
+<meta property="og:description" content="在一张小地图上，每条路都标着要走几分钟：从 A 到 G 怎么走最快？迪杰斯特拉算法不用把每条路线都试一遍就能找到。 从 0 出发，其他路口先记成无穷大，然后一次次确定最近的路口、更新它的邻居。我们看着数字往下降（D 从 10 降到 9，G 从 17 降到 16），直到 G 定在 16 分钟。再看看为什么路不会减时间时，确定下来的数可以放心；一条负数的路怎么骗过它；A* 朝终点方向找，为什么要确定的路口少得多；还有弗洛伊德算法怎么把每两个路口之间的时间填成一张表。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-19.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/19/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "地图怎么找最短的路：迪杰斯特拉", "description": "在一张小地图上，每条路都标着要走几分钟：从 A 到 G 怎么走最快？迪杰斯特拉算法不用把每条路线都试一遍就能找到。 从 0 出发，其他路口先记成无穷大，然后一次次确定最近的路口、更新它的邻居。我们看着数字往下降（D 从 10 降到 9，G 从 17 降到 16），直到 G 定在 16 分钟。再看看为什么路不会减时间时，确定下来的数可以放心；一条负数的路怎么骗过它；A* 朝终点方向找，为什么要确定的路口少得多；还有弗洛伊德算法怎么把每两个路口之间的时间填成一张表。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-19.webp"], "uploadDate": "2026-11-30T21:00:00+08:00", "duration": "PT2M28S", "embedUrl": "https://www.youtube.com/embed/3_N2jbTACNc", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一串数到地图导航 · 第 19 集</p>
+      <h1 class="ep-title">地图怎么找最短的路：迪杰斯特拉</h1>
+      <div class="vplayer" data-yt="3_N2jbTACNc" data-title="地图怎么找最短的路：迪杰斯特拉">
+        <button type="button" class="vplay" aria-label="播放: 地图怎么找最短的路：迪杰斯特拉">
+          <img src="../../../../assets/img/videos/dsa-19.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/3_N2jbTACNc" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">在一张小地图上，每条路都标着要走几分钟：从 A 到 G 怎么走最快？迪杰斯特拉算法不用把每条路线都试一遍就能找到。<br>从 0 出发，其他路口先记成无穷大，然后一次次确定最近的路口、更新它的邻居。我们看着数字往下降（D 从 10 降到 9，G 从 17 降到 16），直到 G 定在 16 分钟。再看看为什么路不会减时间时，确定下来的数可以放心；一条负数的路怎么骗过它；A* 朝终点方向找，为什么要确定的路口少得多；还有弗洛伊德算法怎么把每两个路口之间的时间填成一张表。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/3_N2jbTACNc?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>哪条路最快？</a></li>
+        <li><a href="https://youtu.be/3_N2jbTACNc?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>路口一个个确定下来</a></li>
+        <li><a href="https://youtu.be/3_N2jbTACNc?t=89" data-t="89" rel="noopener"><span class="t">1:29</span>为什么可以放心，什么时候会错</a></li>
+        <li><a href="https://youtu.be/3_N2jbTACNc?t=112" data-t="112" rel="noopener"><span class="t">1:52</span>再快一点：A*</a></li>
+        <li><a href="https://youtu.be/3_N2jbTACNc?t=133" data-t="133" rel="noopener"><span class="t">2:13</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>在这张小地图上，从 A 到 G 怎么走最快？每条路上都标着要走几分钟。七个路口还能把每条路线都试一遍，可真的地图有几百万个路口。迪杰斯特拉算法不用全试，就能找到最快的路。今天讲：最短路径。</p>
+        <p>从 A 出发，记 0。其他路口先都记成无穷大：还没找到去的路。规则是：在还没确定的路口里挑最近的，把它确定下来，再看看经过它，别的路口能不能更近。从 A 出发，C 是 2，B 是 4。C 最近，就把它确定下来；经过 C，D 是 10。接下来是 B，4 分钟。经过 B，D 只要 9，于是 10 降成 9。然后是 D，9 分钟，E 变成 12、F 变成 11。F 先确定下来，G 变成 17；接着 E 让 G 变成 16。最后 G 确定下来：16 分钟，经过 B、D、E。</p>
+        <p>为什么确定下来的数可以放心？每条路只会加时间、不会减，所以去那里的任何别的路，都得先经过一个已经更远的路口。这也是它怕负数的原因：要是有条路能倒贴时间，它就能打败一个我们以为已经定下来的数。</p>
+        <p>地图软件还会再加一招，叫 A*：它优先看朝终点方向的路口，要确定的路口就少得多。要是每两个路口之间的时间都要，弗洛伊德算法能一次填好整张表。</p>
+        <p>确定最近的，更新邻居，再重复。只要没有负数的路，每个确定下来的数都是真正最短的时间。下一集：怎么用总长最短的线，把每户人家都连起来。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：怎么用总长最短的线，把每户人家都连起来。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../18/zh-cn/"><span>上一集 · 第 18 集</span><b>图：怎么存、怎么走遍</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 20 集 <time datetime="2026-12-01T21:00:00+08:00" data-at="2026-12-01T21:00:00+08:00" data-fmt="when">12-01 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
