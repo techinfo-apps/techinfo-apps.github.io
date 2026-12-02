@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가장 짧은 케이블로 모든 집을 연결하기: 최소 신장 트리 — 숫자 목록에서 지도 앱까지 #20</title>
+<meta name="description" content="집 8채, 놓을 수 있는 케이블 후보는 28개. 전부 놓으면 2000미터가 넘어요. 모든 집에 닿으려면 케이블이 최소 얼마나 필요할까요? 답은 트리예요. 연결되어 있고, 순환이 없고, 케이블은 딱 7개예요. 크루스칼 알고리즘은 케이블을 짧은 것부터 긴 것 순서로 늘어놓고, 순환을 만드는 것은 건너뛰어요. 10번 시도하면 케이블 7개, 294미터가 돼요. 유니온 파인드는 집마다 대장을 하나씩 기억하게 해서, 그 순환을 단 한 번에 찾아내요. 프림 알고리즘은 대신 집 한 채에서 시작해 트리 하나를 키워 가고, 똑같은 케이블 7개와 똑같은 294미터에 이르러요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/20/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/20/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/20/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/20/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/20/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/20/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/20/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/20/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/20/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="가장 짧은 케이블로 모든 집을 연결하기: 최소 신장 트리 — 숫자 목록에서 지도 앱까지 #20">
+<meta property="og:description" content="집 8채, 놓을 수 있는 케이블 후보는 28개. 전부 놓으면 2000미터가 넘어요. 모든 집에 닿으려면 케이블이 최소 얼마나 필요할까요? 답은 트리예요. 연결되어 있고, 순환이 없고, 케이블은 딱 7개예요. 크루스칼 알고리즘은 케이블을 짧은 것부터 긴 것 순서로 늘어놓고, 순환을 만드는 것은 건너뛰어요. 10번 시도하면 케이블 7개, 294미터가 돼요. 유니온 파인드는 집마다 대장을 하나씩 기억하게 해서, 그 순환을 단 한 번에 찾아내요. 프림 알고리즘은 대신 집 한 채에서 시작해 트리 하나를 키워 가고, 똑같은 케이블 7개와 똑같은 294미터에 이르러요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-20.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/20/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "가장 짧은 케이블로 모든 집을 연결하기: 최소 신장 트리", "description": "집 8채, 놓을 수 있는 케이블 후보는 28개. 전부 놓으면 2000미터가 넘어요. 모든 집에 닿으려면 케이블이 최소 얼마나 필요할까요? 답은 트리예요. 연결되어 있고, 순환이 없고, 케이블은 딱 7개예요. 크루스칼 알고리즘은 케이블을 짧은 것부터 긴 것 순서로 늘어놓고, 순환을 만드는 것은 건너뛰어요. 10번 시도하면 케이블 7개, 294미터가 돼요. 유니온 파인드는 집마다 대장을 하나씩 기억하게 해서, 그 순환을 단 한 번에 찾아내요. 프림 알고리즘은 대신 집 한 채에서 시작해 트리 하나를 키워 가고, 똑같은 케이블 7개와 똑같은 294미터에 이르러요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-20.webp"], "uploadDate": "2026-12-01T21:00:00+08:00", "duration": "PT2M9S", "embedUrl": "https://www.youtube.com/embed/71H9tLafq_c", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 숫자 목록에서 지도 앱까지 · 20편</p>
+      <h1 class="ep-title">가장 짧은 케이블로 모든 집을 연결하기: 최소 신장 트리</h1>
+      <div class="vplayer" data-yt="71H9tLafq_c" data-title="가장 짧은 케이블로 모든 집을 연결하기: 최소 신장 트리">
+        <button type="button" class="vplay" aria-label="재생: 가장 짧은 케이블로 모든 집을 연결하기: 최소 신장 트리">
+          <img src="../../../../assets/img/videos/dsa-20.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/71H9tLafq_c" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">집 8채, 놓을 수 있는 케이블 후보는 28개. 전부 놓으면 2000미터가 넘어요. 모든 집에 닿으려면 케이블이 최소 얼마나 필요할까요?<br>답은 트리예요. 연결되어 있고, 순환이 없고, 케이블은 딱 7개예요. 크루스칼 알고리즘은 케이블을 짧은 것부터 긴 것 순서로 늘어놓고, 순환을 만드는 것은 건너뛰어요. 10번 시도하면 케이블 7개, 294미터가 돼요. 유니온 파인드는 집마다 대장을 하나씩 기억하게 해서, 그 순환을 단 한 번에 찾아내요. 프림 알고리즘은 대신 집 한 채에서 시작해 트리 하나를 키워 가고, 똑같은 케이블 7개와 똑같은 294미터에 이르러요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/71H9tLafq_c?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>케이블 후보 28개</a></li>
+        <li><a href="https://youtu.be/71H9tLafq_c?t=25" data-t="25" rel="noopener"><span class="t">0:25</span>원하는 건 트리</a></li>
+        <li><a href="https://youtu.be/71H9tLafq_c?t=44" data-t="44" rel="noopener"><span class="t">0:44</span>크루스칼: 짧은 것부터</a></li>
+        <li><a href="https://youtu.be/71H9tLafq_c?t=78" data-t="78" rel="noopener"><span class="t">1:18</span>순환 찾기: 유니온 파인드</a></li>
+        <li><a href="https://youtu.be/71H9tLafq_c?t=96" data-t="96" rel="noopener"><span class="t">1:36</span>프림: 트리 하나 키우기</a></li>
+        <li><a href="https://youtu.be/71H9tLafq_c?t=114" data-t="114" rel="noopener"><span class="t">1:54</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>집 8채를 하나의 네트워크로 연결해야 해요. 두 집 사이마다 케이블을 하나씩 놓을 수 있으니, 후보는 28개예요. 전부 놓으면 2000미터가 넘어요. 모든 집에 닿으려면 케이블이 최소 얼마나 필요할까요? 오늘은 최소 신장 트리를 알아봐요.</p>
+        <p>모든 집이 연결되어야 하고, 순환이 없어야 해요. 순환이 있으면 케이블 하나는 언제나 남으니까요. 연결되어 있고 순환이 없는 것, 그게 트리예요. 집이 8채면 케이블은 언제나 딱 7개가 필요해요.</p>
+        <p>크루스칼 알고리즘은 탐욕 알고리즘이에요. 케이블을 짧은 것부터 긴 것 순서로 늘어놓고, 그 순서대로 하나씩 시도해요. 37미터, 추가해요. 39미터, 추가. 40미터는 1번 집과 3번 집을 잇는데, 이미 연결되어 있어서 건너뛰어요. 계속해요. 두 개 더는 순환이 생겨서 그것도 건너뛰어요. 10번 시도하니 케이블 7개가 모였어요. 294미터예요.</p>
+        <p>순환을 빠르게 알아내려면 유니온 파인드를 써요. 집마다 대장을 하나씩 기억하고, 대장이 같으면 이미 연결된 거예요. 케이블을 추가할 때는 한쪽 대장이 다른 쪽 대장을 가리키게 하면 돼요. 그러면 두 그룹이 한 번에 하나가 돼요.</p>
+        <p>프림 알고리즘은 대신 트리 하나만 키워 가요. 1번 집에서 시작해서, 새로운 집에 닿는 가장 짧은 케이블을 계속 추가해요. 순서는 다르지만, 케이블 7개도 같고 294미터도 같아요.</p>
+        <p>짧은 것부터 고르고, 순환은 건너뛰어요. 이 문제에서는 탐욕 알고리즘이 가장 저렴한 네트워크를 만들어 준다고 보장돼요. 다음 편에서는 어떤 단계가 다른 단계가 끝나기를 기다려야 할 때, 어느 단계부터 해야 하는지 알아봐요. 거기서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 어떤 단계가 다른 단계가 끝나기를 기다려야 할 때, 어느 단계부터 해야 하는지 알아봐요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../19/ko/"><span>이전 편 · 19편</span><b>지도는 가장 빠른 길을 어떻게 찾을까: 다익스트라 알고리즘</b></a><div class="ep-pg next soon"><span>다음 편</span><b>21편은 <time datetime="2026-12-02T21:00:00+08:00" data-at="2026-12-02T21:00:00+08:00" data-fmt="when">12-02 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
