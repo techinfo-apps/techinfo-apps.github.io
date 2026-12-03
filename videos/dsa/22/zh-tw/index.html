@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>算過的記下來：動態規劃 — 從一串數到地圖導航 #22</title>
+<meta name="description" content="一次走一級或兩級，爬上六級台階有幾種走法？13 種。可是最直白的程式，台階一多就慢得要命。 我們先看為什麼每一級的走法，都是它下面兩級的走法加起來，再看直接用遞迴寫會怎麼一遍遍重複（六級台階呼叫 15 次，四十級要呼叫兩億多次），然後把每個答案記下來修好它：記憶化，或是從下往上填一排格子。最後回到第 15 集的硬幣（面額 1、3、4，湊出 6），讓一張表格找出貪婪演算法漏掉的答案：3 加 3。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/22/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/22/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/22/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/22/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/22/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/22/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/22/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/22/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/22/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="算過的記下來：動態規劃 — 從一串數到地圖導航 #22">
+<meta property="og:description" content="一次走一級或兩級，爬上六級台階有幾種走法？13 種。可是最直白的程式，台階一多就慢得要命。 我們先看為什麼每一級的走法，都是它下面兩級的走法加起來，再看直接用遞迴寫會怎麼一遍遍重複（六級台階呼叫 15 次，四十級要呼叫兩億多次），然後把每個答案記下來修好它：記憶化，或是從下往上填一排格子。最後回到第 15 集的硬幣（面額 1、3、4，湊出 6），讓一張表格找出貪婪演算法漏掉的答案：3 加 3。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-22.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/22/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "算過的記下來：動態規劃", "description": "一次走一級或兩級，爬上六級台階有幾種走法？13 種。可是最直白的程式，台階一多就慢得要命。 我們先看為什麼每一級的走法，都是它下面兩級的走法加起來，再看直接用遞迴寫會怎麼一遍遍重複（六級台階呼叫 15 次，四十級要呼叫兩億多次），然後把每個答案記下來修好它：記憶化，或是從下往上填一排格子。最後回到第 15 集的硬幣（面額 1、3、4，湊出 6），讓一張表格找出貪婪演算法漏掉的答案：3 加 3。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-22.webp"], "uploadDate": "2026-12-03T21:00:00+08:00", "duration": "PT2M38S", "embedUrl": "https://www.youtube.com/embed/d0LBIbYiTr4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一串數到地圖導航 · 第 22 集</p>
+      <h1 class="ep-title">算過的記下來：動態規劃</h1>
+      <div class="vplayer" data-yt="d0LBIbYiTr4" data-title="算過的記下來：動態規劃">
+        <button type="button" class="vplay" aria-label="播放: 算過的記下來：動態規劃">
+          <img src="../../../../assets/img/videos/dsa-22.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/d0LBIbYiTr4" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一次走一級或兩級，爬上六級台階有幾種走法？13 種。可是最直白的程式，台階一多就慢得要命。<br>我們先看為什麼每一級的走法，都是它下面兩級的走法加起來，再看直接用遞迴寫會怎麼一遍遍重複（六級台階呼叫 15 次，四十級要呼叫兩億多次），然後把每個答案記下來修好它：記憶化，或是從下往上填一排格子。最後回到第 15 集的硬幣（面額 1、3、4，湊出 6），讓一張表格找出貪婪演算法漏掉的答案：3 加 3。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>別算第二遍</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>上台階</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=54" data-t="54" rel="noopener"><span class="t">0:54</span>直接遞迴會爆炸</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=86" data-t="86" rel="noopener"><span class="t">1:26</span>記下來</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=108" data-t="108" rel="noopener"><span class="t">1:48</span>修好貪婪演算法的找零</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=143" data-t="143" rel="noopener"><span class="t">2:23</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>一次走一級或兩級，爬上六級台階有幾種走法？13 種。可是最直白的程式，台階一多就慢得要命。解決的辦法是一個簡單的習慣：同一個小問題，別算第二遍。今天要講：動態規劃。</p>
+        <p>要走到第 6 級，最後一步不是從第 5 級來，就是從第 4 級來。所以走到 6 的走法，就是走到 5 的走法，加上走到 4 的走法。第 1 級只有 1 種走法，第 2 級有 2 種。其他每一級，都是它下面兩級加起來。</p>
+        <p>照第 4 集的遞迴來寫：ways(6) 會呼叫 ways(5) 和 ways(4)，ways(5) 又呼叫 ways(4) 和 ways(3)，就這樣一直分叉下去。看看重複的部分：4 被算了兩次，3 被算了三次，整棵樹為了一個答案，一共呼叫了 15 次。如果是 40 級台階，就要呼叫兩億多次，而問題本身只有 40 級。</p>
+        <p>換個做法：每個答案第一次算出來就記下來，之後直接查就好。這叫做記憶化。或者從下往上填滿一排格子：1、2、3、5、8、13。40 級台階，就是 40 個格子。</p>
+        <p>現在回到第 15 集的硬幣：面額 1、3、4，要湊出 6。填一張表，從 0 開始，記下每個數最少要用幾枚硬幣。對每個數，把每一種硬幣都試一遍：剩下那部分最少要幾枚，再加一枚。到 6 的時候，用一枚 3，還剩下 3，而 3 只要一枚。一共兩枚：3 加 3，正是貪婪演算法漏掉的答案。</p>
+        <p>找出反覆出現的小問題，每個只算一次，並把答案留著。這就是動態規劃。下一集：拼字檢查怎麼猜出你想打的那個單字。我們下集見。</p>
+        </div>
+        <p class="ep-close">下一集：拼字檢查怎麼猜出你想打的那個單字。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../21/zh-tw/"><span>上一集 · 第 21 集</span><b>先做哪個：拓撲排序和關鍵路徑</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 23 集 <time datetime="2026-12-04T21:00:00+08:00" data-at="2026-12-04T21:00:00+08:00" data-fmt="when">12-04 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

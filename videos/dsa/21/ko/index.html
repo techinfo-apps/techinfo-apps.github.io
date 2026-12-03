@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어느 단계가 먼저일까: 위상 정렬과 임계 경로 — 숫자 목록에서 지도 앱까지 #21</title>
+<meta name="description" content="책장을 조립할 때는 다른 단계가 끝나기를 기다려야 하는 단계가 있어요. 어떤 순서로 해야 하고, 전체를 얼마나 빨리 끝낼 수 있을까요? 6개 단계를 그래프로 그리고, 큐를 써서 아무것도 기다리지 않는 단계를 계속 꺼내면 가능한 순서가 나와요. 잘못된 규칙 하나(옆판이 문을 기다리는 것)를 더하면 순환이 생기고, 큐가 비었는데도 5개 단계가 막혀 있어요. 마지막으로 각 단계에 걸리는 시간을 분 단위로 적어요. 가장 긴 체인인 sides, back, doors, done이 전체 시간을 33분으로 정해요. 이것이 임계 경로이고, 선반은 2분 여유가 있어요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/21/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/21/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/21/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/21/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/21/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/21/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/21/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/21/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/21/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="어느 단계가 먼저일까: 위상 정렬과 임계 경로 — 숫자 목록에서 지도 앱까지 #21">
+<meta property="og:description" content="책장을 조립할 때는 다른 단계가 끝나기를 기다려야 하는 단계가 있어요. 어떤 순서로 해야 하고, 전체를 얼마나 빨리 끝낼 수 있을까요? 6개 단계를 그래프로 그리고, 큐를 써서 아무것도 기다리지 않는 단계를 계속 꺼내면 가능한 순서가 나와요. 잘못된 규칙 하나(옆판이 문을 기다리는 것)를 더하면 순환이 생기고, 큐가 비었는데도 5개 단계가 막혀 있어요. 마지막으로 각 단계에 걸리는 시간을 분 단위로 적어요. 가장 긴 체인인 sides, back, doors, done이 전체 시간을 33분으로 정해요. 이것이 임계 경로이고, 선반은 2분 여유가 있어요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-21.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/21/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "어느 단계가 먼저일까: 위상 정렬과 임계 경로", "description": "책장을 조립할 때는 다른 단계가 끝나기를 기다려야 하는 단계가 있어요. 어떤 순서로 해야 하고, 전체를 얼마나 빨리 끝낼 수 있을까요? 6개 단계를 그래프로 그리고, 큐를 써서 아무것도 기다리지 않는 단계를 계속 꺼내면 가능한 순서가 나와요. 잘못된 규칙 하나(옆판이 문을 기다리는 것)를 더하면 순환이 생기고, 큐가 비었는데도 5개 단계가 막혀 있어요. 마지막으로 각 단계에 걸리는 시간을 분 단위로 적어요. 가장 긴 체인인 sides, back, doors, done이 전체 시간을 33분으로 정해요. 이것이 임계 경로이고, 선반은 2분 여유가 있어요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-21.webp"], "uploadDate": "2026-12-02T21:00:00+08:00", "duration": "PT2M19S", "embedUrl": "https://www.youtube.com/embed/BqxCBJqO4Bs", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 숫자 목록에서 지도 앱까지 · 21편</p>
+      <h1 class="ep-title">어느 단계가 먼저일까: 위상 정렬과 임계 경로</h1>
+      <div class="vplayer" data-yt="BqxCBJqO4Bs" data-title="어느 단계가 먼저일까: 위상 정렬과 임계 경로">
+        <button type="button" class="vplay" aria-label="재생: 어느 단계가 먼저일까: 위상 정렬과 임계 경로">
+          <img src="../../../../assets/img/videos/dsa-21.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/BqxCBJqO4Bs" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">책장을 조립할 때는 다른 단계가 끝나기를 기다려야 하는 단계가 있어요. 어떤 순서로 해야 하고, 전체를 얼마나 빨리 끝낼 수 있을까요?<br>6개 단계를 그래프로 그리고, 큐를 써서 아무것도 기다리지 않는 단계를 계속 꺼내면 가능한 순서가 나와요. 잘못된 규칙 하나(옆판이 문을 기다리는 것)를 더하면 순환이 생기고, 큐가 비었는데도 5개 단계가 막혀 있어요. 마지막으로 각 단계에 걸리는 시간을 분 단위로 적어요. 가장 긴 체인인 sides, back, doors, done이 전체 시간을 33분으로 정해요. 이것이 임계 경로이고, 선반은 2분 여유가 있어요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>어느 단계가 먼저?</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=22" data-t="22" rel="noopener"><span class="t">0:22</span>단계를 그래프로</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=35" data-t="35" rel="noopener"><span class="t">0:35</span>기다릴 필요 없는 것부터</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>순환이 있으면 순서가 없어요</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=86" data-t="86" rel="noopener"><span class="t">1:26</span>임계 경로</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=120" data-t="120" rel="noopener"><span class="t">2:00</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>책장을 조립할 때는 다른 단계가 끝나기를 기다려야 하는 단계가 있어요. 뒤판과 선반을 달기 전에는 문을 달 수 없어요. 그럼 어떤 순서로 해야 할까요? 그리고 전체를 얼마나 빨리 끝낼 수 있을까요? 오늘은 위상 정렬을 알아봐요.</p>
+        <p>각 단계를 카드로 그리고, 그 단계가 끝나기를 기다려야 하는 단계 쪽으로 화살표를 그려요. 단계는 6개, 화살표도 6개예요.</p>
+        <p>먼저 아무것도 기다릴 필요가 없는 단계를 모두 찾아요. 여기서는 sides와 feet인데, 이 둘을 3편의 큐에 넣어요. 하나를 꺼내서 하고, 거기서 나가는 화살표를 지워요. 더 기다릴 게 없어진 단계는 큐에 들어가요. 큐가 빌 때까지 반복해요. sides, feet, back, shelves, doors, done. 가능한 순서가 나왔어요.</p>
+        <p>그런데 잘못된 규칙을 하나 더해 볼게요. 옆판을 달려면 문이 먼저 필요해요. 그러면 문은 옆판을 기다리고, 옆판은 문을 기다리게 돼요. 이 순환 안에는 먼저 할 수 있는 단계가 하나도 없어요. 큐가 비었는데도 단계가 남아 있다면, 가능한 순서가 없다는 뜻이에요.</p>
+        <p>이제 각 단계에 걸리는 시간을 분 단위로 적어요. 도와주는 사람이 몇 명 있으면, 서로 기다리지 않는 단계는 동시에 할 수 있어요. 가장 긴 체인이 전체 시간을 정해요. sides, back, doors, done, 모두 33분이에요. 이게 임계 경로예요. 여기서 1분 늦으면 전체도 1분 늦어져요. 선반은 2분 여유가 있어요.</p>
+        <p>기다릴 필요 없는 것부터 하고, 화살표를 지우고, 반복해요. 그리고 가장 긴 체인을 눈여겨봐요. 프로젝트 계획과 빌드 도구는 이렇게 순서를 정해요. 다음 편에서는 이미 계산해 둔 것을 기억해 두면, 느리던 문제가 갑자기 빨라지는 방법을 알아봐요. 거기서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 동적 계획법. 이미 계산한 것을 기억해 두면 느린 문제가 갑자기 빨라져요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../20/ko/"><span>이전 편 · 20편</span><b>가장 짧은 케이블로 모든 집을 연결하기: 최소 신장 트리</b></a><a class="ep-pg next" href="../../22/ko/"><span>다음 편 · 22편</span><b>같은 문제는 두 번 풀지 않기: 동적 계획법</b></a></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

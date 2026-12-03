@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>同じことは二度解かない：動的計画法 — 数の並びから地図アプリまで #22</title>
+<meta name="description" content="一度に1段か2段ずつ上るとき、6段の階段の上り方は何通りあるでしょう。13通りです。ところが、いちばん素直なプログラムは、階段が増えるにつれて、ひどく遅くなります。 各段の上り方が、すぐ下の2つの段を足したものになる理由を見たあと、単純な再帰が同じ計算を何度も繰り返す様子を確かめます（6段の階段で15回の呼び出し、40段なら2億回以上）。そして、答えを1つずつ書き留めて直します。メモ化、または下から順にマスを埋めていく方法です。最後に、第15回の硬貨（1、3、4で6を作る）に戻り、貪欲法が見逃した答え、3 + 3を表に見つけてもらいます。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/22/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/22/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/22/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/22/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/22/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/22/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/22/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/22/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/22/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="同じことは二度解かない：動的計画法 — 数の並びから地図アプリまで #22">
+<meta property="og:description" content="一度に1段か2段ずつ上るとき、6段の階段の上り方は何通りあるでしょう。13通りです。ところが、いちばん素直なプログラムは、階段が増えるにつれて、ひどく遅くなります。 各段の上り方が、すぐ下の2つの段を足したものになる理由を見たあと、単純な再帰が同じ計算を何度も繰り返す様子を確かめます（6段の階段で15回の呼び出し、40段なら2億回以上）。そして、答えを1つずつ書き留めて直します。メモ化、または下から順にマスを埋めていく方法です。最後に、第15回の硬貨（1、3、4で6を作る）に戻り、貪欲法が見逃した答え、3 + 3を表に見つけてもらいます。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-22.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/22/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "同じことは二度解かない：動的計画法", "description": "一度に1段か2段ずつ上るとき、6段の階段の上り方は何通りあるでしょう。13通りです。ところが、いちばん素直なプログラムは、階段が増えるにつれて、ひどく遅くなります。 各段の上り方が、すぐ下の2つの段を足したものになる理由を見たあと、単純な再帰が同じ計算を何度も繰り返す様子を確かめます（6段の階段で15回の呼び出し、40段なら2億回以上）。そして、答えを1つずつ書き留めて直します。メモ化、または下から順にマスを埋めていく方法です。最後に、第15回の硬貨（1、3、4で6を作る）に戻り、貪欲法が見逃した答え、3 + 3を表に見つけてもらいます。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-22.webp"], "uploadDate": "2026-12-03T21:00:00+08:00", "duration": "PT2M38S", "embedUrl": "https://www.youtube.com/embed/d0LBIbYiTr4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 数の並びから地図アプリまで · 第22話</p>
+      <h1 class="ep-title">同じことは二度解かない：動的計画法</h1>
+      <div class="vplayer" data-yt="d0LBIbYiTr4" data-title="同じことは二度解かない：動的計画法">
+        <button type="button" class="vplay" aria-label="再生: 同じことは二度解かない：動的計画法">
+          <img src="../../../../assets/img/videos/dsa-22.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/d0LBIbYiTr4" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一度に1段か2段ずつ上るとき、6段の階段の上り方は何通りあるでしょう。13通りです。ところが、いちばん素直なプログラムは、階段が増えるにつれて、ひどく遅くなります。<br>各段の上り方が、すぐ下の2つの段を足したものになる理由を見たあと、単純な再帰が同じ計算を何度も繰り返す様子を確かめます（6段の階段で15回の呼び出し、40段なら2億回以上）。そして、答えを1つずつ書き留めて直します。メモ化、または下から順にマスを埋めていく方法です。最後に、第15回の硬貨（1、3、4で6を作る）に戻り、貪欲法が見逃した答え、3 + 3を表に見つけてもらいます。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>二度は解かない</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>階段を上る</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=54" data-t="54" rel="noopener"><span class="t">0:54</span>再帰は爆発的に増える</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=86" data-t="86" rel="noopener"><span class="t">1:26</span>書き留める</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=108" data-t="108" rel="noopener"><span class="t">1:48</span>貪欲法の硬貨問題を直す</a></li>
+        <li><a href="https://youtu.be/d0LBIbYiTr4?t=143" data-t="143" rel="noopener"><span class="t">2:23</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>一度に1段か2段ずつ上るとき、6段の階段の上り方は何通りあるでしょう。13通りです。ところが、いちばん素直なプログラムは、階段が増えるにつれて、ひどく遅くなります。解決のカギは、ひとつの簡単な習慣です。同じ小さな問題を、二度解かないこと。今日のテーマは、動的計画法です。</p>
+        <p>6段目に着くとき、最後の一歩は、5段目から来たか、4段目から来たかのどちらかです。だから、6段目への上り方は、5段目への上り方と4段目への上り方を足したものです。1段目への上り方は1通り、2段目は2通りです。そのほかの段は、すぐ下の2つの段を足しただけです。</p>
+        <p>第4回の再帰で書くと、ways(6)がways(5)とways(4)を呼び出し、ways(5)がways(4)とways(3)を呼び出し、枝分かれが続いていきます。繰り返しに注目しましょう。4は2回、3は3回も計算され、木全体では、答えを1つ出すのに15回の呼び出しが行われます。40段の階段なら、呼び出しは2億回を超えます。問いは、たった40段なのに。</p>
+        <p>そこで、答えを最初に出したときに書き留めておき、次からは調べるだけにします。これがメモ化です。あるいは、下から順にマスを1列に埋めていきます。1、2、3、5、8、13。40段の階段なら、マスも40個です。</p>
+        <p>ここで、第15回の硬貨に戻ります。1、3、4の硬貨で6を作ります。0から順に、それぞれの数を作るのに必要な最小の枚数を、表に埋めていきます。それぞれの数について、すべての硬貨を試します。残りを作るのに必要な最小の枚数に、1枚足します。6では、3の硬貨を1枚使うと、残りは3で、これは1枚で作れます。合計2枚です。3 + 3、貪欲法が見逃した答えです。</p>
+        <p>繰り返し現れる小さな問題を見つけて、それぞれ1回だけ解き、答えを取っておく。これが動的計画法です。次回は、スペルチェッカーが、入力しようとした単語をどうやって推測するのか、です。また会いましょう。</p>
+        </div>
+        <p class="ep-close">次回：スペルチェッカーが、入力しようとした単語を推測する仕組み。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../21/ja/"><span>前の回 · 第21話</span><b>どの手順が先？トポロジカルソートとクリティカルパス</b></a><div class="ep-pg next soon"><span>次の回</span><b>第23話は <time datetime="2026-12-04T21:00:00+08:00" data-at="2026-12-04T21:00:00+08:00" data-fmt="when">12-04 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>先做哪個：拓撲排序和關鍵路徑 — 從一串數到地圖導航 #21</title>
+<meta name="description" content="組裝一個書架，有些步驟得等別的做完。按什麼順序做才行？整件事最快多久能做完？ 我們把六個步驟畫成一張圖，再用佇列一次次拿出不用等誰的那一步，排出一個可行的順序。加一條壞規矩（側板要等門）就出現了環，佇列空了還剩五步卡住。最後給每一步標上分鐘數：最長的那條鏈 sides、back、doors、done 決定了總時間 33 分鐘，這就是關鍵路徑；隔板那一步還有兩分鐘的餘裕。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/21/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/21/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/21/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/21/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/21/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/21/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/21/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/21/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/21/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="先做哪個：拓撲排序和關鍵路徑 — 從一串數到地圖導航 #21">
+<meta property="og:description" content="組裝一個書架，有些步驟得等別的做完。按什麼順序做才行？整件事最快多久能做完？ 我們把六個步驟畫成一張圖，再用佇列一次次拿出不用等誰的那一步，排出一個可行的順序。加一條壞規矩（側板要等門）就出現了環，佇列空了還剩五步卡住。最後給每一步標上分鐘數：最長的那條鏈 sides、back、doors、done 決定了總時間 33 分鐘，這就是關鍵路徑；隔板那一步還有兩分鐘的餘裕。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-21.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/21/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "先做哪個：拓撲排序和關鍵路徑", "description": "組裝一個書架，有些步驟得等別的做完。按什麼順序做才行？整件事最快多久能做完？ 我們把六個步驟畫成一張圖，再用佇列一次次拿出不用等誰的那一步，排出一個可行的順序。加一條壞規矩（側板要等門）就出現了環，佇列空了還剩五步卡住。最後給每一步標上分鐘數：最長的那條鏈 sides、back、doors、done 決定了總時間 33 分鐘，這就是關鍵路徑；隔板那一步還有兩分鐘的餘裕。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-21.webp"], "uploadDate": "2026-12-02T21:00:00+08:00", "duration": "PT2M19S", "embedUrl": "https://www.youtube.com/embed/BqxCBJqO4Bs", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一串數到地圖導航 · 第 21 集</p>
+      <h1 class="ep-title">先做哪個：拓撲排序和關鍵路徑</h1>
+      <div class="vplayer" data-yt="BqxCBJqO4Bs" data-title="先做哪個：拓撲排序和關鍵路徑">
+        <button type="button" class="vplay" aria-label="播放: 先做哪個：拓撲排序和關鍵路徑">
+          <img src="../../../../assets/img/videos/dsa-21.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/BqxCBJqO4Bs" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">組裝一個書架，有些步驟得等別的做完。按什麼順序做才行？整件事最快多久能做完？<br>我們把六個步驟畫成一張圖，再用佇列一次次拿出不用等誰的那一步，排出一個可行的順序。加一條壞規矩（側板要等門）就出現了環，佇列空了還剩五步卡住。最後給每一步標上分鐘數：最長的那條鏈 sides、back、doors、done 決定了總時間 33 分鐘，這就是關鍵路徑；隔板那一步還有兩分鐘的餘裕。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>先做哪一步？</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=22" data-t="22" rel="noopener"><span class="t">0:22</span>把步驟畫成圖</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=35" data-t="35" rel="noopener"><span class="t">0:35</span>先做不用等的</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>有環就排不出來</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=86" data-t="86" rel="noopener"><span class="t">1:26</span>關鍵路徑</a></li>
+        <li><a href="https://youtu.be/BqxCBJqO4Bs?t=120" data-t="120" rel="noopener"><span class="t">2:00</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>組裝一個書架，有些步驟得等別的做完。背板和隔板沒裝好，門就裝不上去。那按什麼順序做才行？整件事最快多久能做完？今天要講：拓撲排序。</p>
+        <p>每一步畫成一張卡片，從被等的那一步，畫一根箭頭指向得等它的步驟。六步、六根箭頭。</p>
+        <p>先找出不用等任何步驟的，這裡是 sides 和 feet，把它們放進第 3 集的佇列。拿出一個，做掉，劃掉它發出去的箭頭。哪一步不用再等了，就排進佇列。一直重複到佇列空了：sides、feet、back、shelves、doors、done。這就是一個可行的順序。</p>
+        <p>可是如果加上一條壞規矩：側板要先等門裝好。這下門等側板，側板又等門。這個環裡沒有一步能先做。佇列空了，卻還剩幾步沒做，這就說明根本排不出順序。</p>
+        <p>再給每一步標上幾分鐘。有幾個人幫忙的話，彼此不用等的步驟可以同時進行。最長的那條鏈決定總時間：sides、back、doors、done，一共 33 分鐘。這就是關鍵路徑：鏈上晚一分鐘，整件事就晚一分鐘。隔板那一步有兩分鐘的餘裕。</p>
+        <p>先做不用等的，劃掉箭頭，再重複；再盯住最長的那條鏈。專案計畫和建置工具就是這樣排出順序的。下一集：把算過的記下來，有些很慢的問題一下子就變快了。我們下集見。</p>
+        </div>
+        <p class="ep-close">下一集：動態規劃。算過的記下來，很慢的問題一下子就變快了。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../20/zh-tw/"><span>上一集 · 第 20 集</span><b>用最少的線連起所有點：最小生成樹</b></a><a class="ep-pg next" href="../../22/zh-tw/"><span>下一集 · 第 22 集</span><b>算過的記下來：動態規劃</b></a></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
