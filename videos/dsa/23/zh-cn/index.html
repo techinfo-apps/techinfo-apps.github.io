@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拼写检查怎么猜到你想打的词：编辑距离 — 从一串数到地图导航 #23</title>
+<meta name="description" content="打出“speling”，手机提示“spelling”。它数一数一个词要改几小步才能变成另一个，然后提示最接近的那个。 我们先看三种改法（插入、删除、替换），再搭一张表，算出“kitten”最少几步变成“sitting”：每一格只看左边、上边、左上三个邻居，右下角写的就是 3。从右下角倒着走回去，就知道是哪三步。同一张表还能用在拼写检查上，能看出一份文件的两个版本改了哪几行，也能比较两段基因序列。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/23/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/23/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/23/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/23/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/23/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/23/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/23/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/23/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/23/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="拼写检查怎么猜到你想打的词：编辑距离 — 从一串数到地图导航 #23">
+<meta property="og:description" content="打出“speling”，手机提示“spelling”。它数一数一个词要改几小步才能变成另一个，然后提示最接近的那个。 我们先看三种改法（插入、删除、替换），再搭一张表，算出“kitten”最少几步变成“sitting”：每一格只看左边、上边、左上三个邻居，右下角写的就是 3。从右下角倒着走回去，就知道是哪三步。同一张表还能用在拼写检查上，能看出一份文件的两个版本改了哪几行，也能比较两段基因序列。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-23.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/23/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "拼写检查怎么猜到你想打的词：编辑距离", "description": "打出“speling”，手机提示“spelling”。它数一数一个词要改几小步才能变成另一个，然后提示最接近的那个。 我们先看三种改法（插入、删除、替换），再搭一张表，算出“kitten”最少几步变成“sitting”：每一格只看左边、上边、左上三个邻居，右下角写的就是 3。从右下角倒着走回去，就知道是哪三步。同一张表还能用在拼写检查上，能看出一份文件的两个版本改了哪几行，也能比较两段基因序列。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-23.webp"], "uploadDate": "2026-12-04T21:00:00+08:00", "duration": "PT2M14S", "embedUrl": "https://www.youtube.com/embed/hwxm905BjEQ", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一串数到地图导航 · 第 23 集</p>
+      <h1 class="ep-title">拼写检查怎么猜到你想打的词：编辑距离</h1>
+      <div class="vplayer" data-yt="hwxm905BjEQ" data-title="拼写检查怎么猜到你想打的词：编辑距离">
+        <button type="button" class="vplay" aria-label="播放: 拼写检查怎么猜到你想打的词：编辑距离">
+          <img src="../../../../assets/img/videos/dsa-23.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/hwxm905BjEQ" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">打出“speling”，手机提示“spelling”。它数一数一个词要改几小步才能变成另一个，然后提示最接近的那个。<br>我们先看三种改法（插入、删除、替换），再搭一张表，算出“kitten”最少几步变成“sitting”：每一格只看左边、上边、左上三个邻居，右下角写的就是 3。从右下角倒着走回去，就知道是哪三步。同一张表还能用在拼写检查上，能看出一份文件的两个版本改了哪几行，也能比较两段基因序列。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/hwxm905BjEQ?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>它怎么知道？</a></li>
+        <li><a href="https://youtu.be/hwxm905BjEQ?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>三种改法</a></li>
+        <li><a href="https://youtu.be/hwxm905BjEQ?t=50" data-t="50" rel="noopener"><span class="t">0:50</span>一张表</a></li>
+        <li><a href="https://youtu.be/hwxm905BjEQ?t=87" data-t="87" rel="noopener"><span class="t">1:27</span>倒着走回去</a></li>
+        <li><a href="https://youtu.be/hwxm905BjEQ?t=96" data-t="96" rel="noopener"><span class="t">1:36</span>拼写检查、文件改动、基因序列</a></li>
+        <li><a href="https://youtu.be/hwxm905BjEQ?t=116" data-t="116" rel="noopener"><span class="t">1:56</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>打出 speling，手机提示 spelling。它怎么知道你想打的是哪个词？它数一数，一个词要改几小步才能变成另一个，然后提示最接近的那个。今天讲：编辑距离。</p>
+        <p>改法有三种：插进一个字母、删掉一个字母、把一个字母换成另一个。speling 只要一步：插一个 l。kitten 变成 sitting 要三步：k 换成 s，e 换成 i，末尾加一个 g。</p>
+        <p>要找最少几步，就搭一张表：kitten 竖着排在左边，sitting 横着排在上面。每一格写的是两个词到这里为止的开头部分最少要改几步，它只看三个邻居：左边、上边、左上。字母一样，就直接抄左上那格，不加步数；不一样，就取三格里最小的，再加一。一行行填满，右下角写的就是 3。</p>
+        <p>从右下角倒着走回去，就知道是哪三步：k 换成 s，e 换成 i，再插一个 g。</p>
+        <p>拼写检查把你打的词和词典里的词一个个比，提示距离最小的那几个。同样的表，还能看出一份文件的两个版本改了哪几行，或者比较两段基因序列。</p>
+        <p>一张表，每格只看三个邻居，答案就在右下角等着。这就是动态规划在干活。下一集：试、退回、再试，还有一些可能根本没有快办法的难题。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：回溯。试、退回、再试，还有一些可能根本没有快办法的难题。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../22/zh-cn/"><span>上一集 · 第 22 集</span><b>算过的记下来：动态规划</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 24 集 <time datetime="2026-12-05T21:00:00+08:00" data-at="2026-12-05T21:00:00+08:00" data-fmt="when">12-05 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
