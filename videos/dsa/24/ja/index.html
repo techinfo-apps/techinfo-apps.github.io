@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>試して、戻って、また試す：バックトラックと難問 — 数の並びから地図アプリまで #24</title>
+<meta name="description" content="4×4の小さなパズルを1マスずつ埋めて、行き詰まったら戻ります。これがバックトラックです。 パズルを順に解き（3回戻って、42回試すと全部のマスが埋まります）、進めながらルールを確かめると、1000万回以上の試行が数十回で済むことを見ます。そのあと、ずっと難しい問題に出会います。10か所を回って戻ってくる最短の一周ルートで、可能なルートは181,440通り、20か所なら約6京通りです。ルートを確かめるのは簡単でも、最良のものを見つけるのは簡単とは限りません。これが有名な、まだ解かれていないP対NP問題です。実際には、「いちばん近い場所へ先に行く」という手早い方法で、最短との差が8%以内のルートが得られます。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/24/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/24/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/24/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/24/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/24/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/24/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/24/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/24/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/24/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="試して、戻って、また試す：バックトラックと難問 — 数の並びから地図アプリまで #24">
+<meta property="og:description" content="4×4の小さなパズルを1マスずつ埋めて、行き詰まったら戻ります。これがバックトラックです。 パズルを順に解き（3回戻って、42回試すと全部のマスが埋まります）、進めながらルールを確かめると、1000万回以上の試行が数十回で済むことを見ます。そのあと、ずっと難しい問題に出会います。10か所を回って戻ってくる最短の一周ルートで、可能なルートは181,440通り、20か所なら約6京通りです。ルートを確かめるのは簡単でも、最良のものを見つけるのは簡単とは限りません。これが有名な、まだ解かれていないP対NP問題です。実際には、「いちばん近い場所へ先に行く」という手早い方法で、最短との差が8%以内のルートが得られます。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-24.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/24/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "試して、戻って、また試す：バックトラックと難問", "description": "4×4の小さなパズルを1マスずつ埋めて、行き詰まったら戻ります。これがバックトラックです。 パズルを順に解き（3回戻って、42回試すと全部のマスが埋まります）、進めながらルールを確かめると、1000万回以上の試行が数十回で済むことを見ます。そのあと、ずっと難しい問題に出会います。10か所を回って戻ってくる最短の一周ルートで、可能なルートは181,440通り、20か所なら約6京通りです。ルートを確かめるのは簡単でも、最良のものを見つけるのは簡単とは限りません。これが有名な、まだ解かれていないP対NP問題です。実際には、「いちばん近い場所へ先に行く」という手早い方法で、最短との差が8%以内のルートが得られます。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-24.webp"], "uploadDate": "2026-12-05T21:00:00+08:00", "duration": "PT2M27S", "embedUrl": "https://www.youtube.com/embed/ByntpOXLAQU", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 数の並びから地図アプリまで · 第24話</p>
+      <h1 class="ep-title">試して、戻って、また試す：バックトラックと難問</h1>
+      <div class="vplayer" data-yt="ByntpOXLAQU" data-title="試して、戻って、また試す：バックトラックと難問">
+        <button type="button" class="vplay" aria-label="再生: 試して、戻って、また試す：バックトラックと難問">
+          <img src="../../../../assets/img/videos/dsa-24.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/ByntpOXLAQU" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">4×4の小さなパズルを1マスずつ埋めて、行き詰まったら戻ります。これがバックトラックです。<br>パズルを順に解き（3回戻って、42回試すと全部のマスが埋まります）、進めながらルールを確かめると、1000万回以上の試行が数十回で済むことを見ます。そのあと、ずっと難しい問題に出会います。10か所を回って戻ってくる最短の一周ルートで、可能なルートは181,440通り、20か所なら約6京通りです。ルートを確かめるのは簡単でも、最良のものを見つけるのは簡単とは限りません。これが有名な、まだ解かれていないP対NP問題です。実際には、「いちばん近い場所へ先に行く」という手早い方法で、最短との差が8%以内のルートが得られます。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>試して、戻る</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>バックトラックでパズルを解く</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=58" data-t="58" rel="noopener"><span class="t">0:58</span>枝刈り</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=76" data-t="76" rel="noopener"><span class="t">1:16</span>一周ルートの爆発的な増加</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=101" data-t="101" rel="noopener"><span class="t">1:41</span>確かめるのは簡単、見つけるのは難しい</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=131" data-t="131" rel="noopener"><span class="t">2:11</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>この4×4の小さなパズルを、どの行、どの列、どのブロックにも1、2、3、4が入るように埋めます。数を1つ試して、行き詰まったら、戻ります。これがバックトラックです。これ以外に方法がなさそうな問題もあります。今日のテーマは、バックトラックと、いちばん難しい問題です。</p>
+        <p>1マスずつ進めます。ルールを破らない最小の数を入れて、次のマスに進みます。あるマスに入れられる数が1つも残っていないときは、直前の選択を消して、そこに次の数を試します。第3回の「元に戻す」ボタンと同じで、これはスタックです。この問題では、3回戻って、42回試すと、すべてのマスが埋まります。</p>
+        <p>進めながらルールを確かめることを、枝刈りと呼びます。すでにルールを破っている枝は、すぐに切り捨てます。枝刈りをしないと、先にすべてのマスを埋めてから最後にだけ確かめることになり、同じ答えにたどり着くまでに1000万回以上試すことになります。</p>
+        <p>次は、ずっと難しい問題です。10か所を回って戻ってくる、いちばん短い一周ルートを探します。考えられるルートは、18万1千通りあります。15か所なら、400億通り以上。20か所なら、約6京通り。寄る場所が1つ増えるたびに、通りの数はまたかけ算で増えます。</p>
+        <p>ところが、1つのルートを確かめるのは簡単です。10区間の長さを足せば、どれだけの長さか分かります。確かめるのは簡単でも、いちばん良いルートを見つけるのも簡単でしょうか。これが有名なP対NP問題で、答えはまだ誰も証明していません。そこで実際には、「十分によい」ルートで済ませることがよくあります。残っている場所のうち、いつもいちばん近い場所へ向かうだけで、最短より長くなるのは8%未満です。</p>
+        <p>試して、戻って、だめな枝は早めに切り、そして「十分によい」が賢い選択になるときを見分けます。次回は、このシーズンの最終回です。地図アプリでの1回の道案内に、このシーズンのほとんどすべてが力を合わせます。また会いましょう。</p>
+        </div>
+        <p class="ep-close">次回：シーズン最終回。地図アプリでの1回の道案内に、このシーズンのほとんどすべてが力を合わせます。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../23/ja/"><span>前の回 · 第23話</span><b>スペルチェッカーが単語を言い当てる仕組み：編集距離</b></a><div class="ep-pg next soon"><span>次の回</span><b>第25話は <time datetime="2026-12-06T21:00:00+08:00" data-at="2026-12-06T21:00:00+08:00" data-fmt="when">12-06 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

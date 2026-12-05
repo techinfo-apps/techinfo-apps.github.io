@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Essayer et revenir : retour sur trace et problèmes difficiles — D&#x27;une liste à l&#x27;appli de cartes #24</title>
+<meta name="description" content="Remplissez un puzzle de quatre par quatre case par case et, quand vous êtes bloqué, revenez en arrière. C&#x27;est le retour sur trace (backtracking). Nous résolvons le puzzle pas à pas (il revient trois fois en arrière et remplit la grille au bout de 42 essais), nous voyons que vérifier les règles au fur et à mesure épargne plus de dix millions d&#x27;essais, puis nous découvrons un problème bien plus difficile : le circuit le plus court passant par dix endroits, parmi 181 440 itinéraires possibles, et environ soixante millions de milliards pour vingt. Vérifier un itinéraire est facile ; trouver le meilleur ne l&#x27;est peut-être pas, et c&#x27;est la célèbre question P contre NP, toujours non résolue. En pratique, un itinéraire rapide du type « l&#x27;endroit le plus proche d&#x27;abord » reste à moins de 8 % du meilleur.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/24/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/24/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/24/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/24/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/24/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/24/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/24/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/24/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/24/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Essayer et revenir : retour sur trace et problèmes difficiles — D&#x27;une liste à l&#x27;appli de cartes #24">
+<meta property="og:description" content="Remplissez un puzzle de quatre par quatre case par case et, quand vous êtes bloqué, revenez en arrière. C&#x27;est le retour sur trace (backtracking). Nous résolvons le puzzle pas à pas (il revient trois fois en arrière et remplit la grille au bout de 42 essais), nous voyons que vérifier les règles au fur et à mesure épargne plus de dix millions d&#x27;essais, puis nous découvrons un problème bien plus difficile : le circuit le plus court passant par dix endroits, parmi 181 440 itinéraires possibles, et environ soixante millions de milliards pour vingt. Vérifier un itinéraire est facile ; trouver le meilleur ne l&#x27;est peut-être pas, et c&#x27;est la célèbre question P contre NP, toujours non résolue. En pratique, un itinéraire rapide du type « l&#x27;endroit le plus proche d&#x27;abord » reste à moins de 8 % du meilleur.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-24.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/24/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Essayer et revenir : retour sur trace et problèmes difficiles", "description": "Remplissez un puzzle de quatre par quatre case par case et, quand vous êtes bloqué, revenez en arrière. C'est le retour sur trace (backtracking). Nous résolvons le puzzle pas à pas (il revient trois fois en arrière et remplit la grille au bout de 42 essais), nous voyons que vérifier les règles au fur et à mesure épargne plus de dix millions d'essais, puis nous découvrons un problème bien plus difficile : le circuit le plus court passant par dix endroits, parmi 181 440 itinéraires possibles, et environ soixante millions de milliards pour vingt. Vérifier un itinéraire est facile ; trouver le meilleur ne l'est peut-être pas, et c'est la célèbre question P contre NP, toujours non résolue. En pratique, un itinéraire rapide du type « l'endroit le plus proche d'abord » reste à moins de 8 % du meilleur.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-24.webp"], "uploadDate": "2026-12-05T21:00:00+08:00", "duration": "PT2M27S", "embedUrl": "https://www.youtube.com/embed/ByntpOXLAQU", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une liste à l&#x27;appli de cartes · Épisode 24</p>
+      <h1 class="ep-title">Essayer et revenir : retour sur trace et problèmes difficiles</h1>
+      <div class="vplayer" data-yt="ByntpOXLAQU" data-title="Essayer et revenir : retour sur trace et problèmes difficiles">
+        <button type="button" class="vplay" aria-label="Lire: Essayer et revenir : retour sur trace et problèmes difficiles">
+          <img src="../../../../assets/img/videos/dsa-24.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/ByntpOXLAQU" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Remplissez un puzzle de quatre par quatre case par case et, quand vous êtes bloqué, revenez en arrière. C&#x27;est le retour sur trace (backtracking).<br>Nous résolvons le puzzle pas à pas (il revient trois fois en arrière et remplit la grille au bout de 42 essais), nous voyons que vérifier les règles au fur et à mesure épargne plus de dix millions d&#x27;essais, puis nous découvrons un problème bien plus difficile : le circuit le plus court passant par dix endroits, parmi 181 440 itinéraires possibles, et environ soixante millions de milliards pour vingt. Vérifier un itinéraire est facile ; trouver le meilleur ne l&#x27;est peut-être pas, et c&#x27;est la célèbre question P contre NP, toujours non résolue. En pratique, un itinéraire rapide du type « l&#x27;endroit le plus proche d&#x27;abord » reste à moins de 8 % du meilleur.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Essayer et revenir en arrière</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>Résoudre un puzzle par retour sur trace</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=58" data-t="58" rel="noopener"><span class="t">0:58</span>Élagage</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=76" data-t="76" rel="noopener"><span class="t">1:16</span>Les circuits explosent</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=101" data-t="101" rel="noopener"><span class="t">1:41</span>Facile à vérifier, difficile à trouver</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=131" data-t="131" rel="noopener"><span class="t">2:11</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Remplissez ce petit puzzle de quatre par quatre pour que chaque ligne, chaque colonne et chaque bloc contienne 1, 2, 3 et 4. Essayez un nombre et, si vous êtes bloqué, revenez en arrière. C&#x27;est le retour sur trace (backtracking), et certains problèmes semblent n&#x27;avoir besoin de rien d&#x27;autre. Aujourd&#x27;hui : le retour sur trace, et les problèmes les plus difficiles.</p>
+        <p>Avancez case par case. Mettez le plus petit nombre qui n&#x27;enfreint aucune règle, puis passez à la case suivante. Quand une case n&#x27;accepte plus aucun nombre, effacez le dernier choix et essayez là le nombre suivant. Comme le bouton « annuler » de l&#x27;épisode 3, c&#x27;est une pile. Ici, il revient trois fois en arrière et remplit la grille au bout de quarante-deux essais.</p>
+        <p>Vérifier les règles au fur et à mesure s&#x27;appelle l&#x27;élagage : une branche qui enfreint déjà une règle est coupée aussitôt. Sans lui, remplir toutes les cases d&#x27;abord et ne vérifier qu&#x27;à la fin demanderait plus de dix millions d&#x27;essais pour atteindre la même réponse.</p>
+        <p>Passons à bien plus difficile : visiter dix endroits et revenir, par le circuit le plus court. Il y a cent quatre-vingt-un mille itinéraires possibles. Quinze endroits : plus de quarante milliards. Vingt : environ soixante millions de milliards. Chaque étape de plus multiplie encore le nombre.</p>
+        <p>Pourtant, vérifier un itinéraire est facile : additionnez ses dix tronçons, et vous connaissez sa longueur. Facile à vérifier, mais est-il aussi facile de trouver le meilleur ? C&#x27;est le célèbre problème P contre NP, et personne n&#x27;a encore démontré la réponse. Alors, en pratique, on se contente souvent d&#x27;un résultat assez bon : aller toujours vers l&#x27;endroit le plus proche parmi ceux qui restent donne un itinéraire moins de huit pour cent plus long.</p>
+        <p>Essayer, revenir en arrière, élaguer tôt les mauvaises branches, et savoir quand « assez bon » est le choix le plus judicieux. La prochaine fois, le dernier épisode : un trajet dans une appli de cartes, avec presque tout ce que nous avons vu cette saison qui travaille ensemble. À bientôt.</p>
+        </div>
+        <p class="ep-close">Prochain épisode, le dernier de la saison : un trajet dans une appli de cartes, avec presque tout ce que nous avons vu cette saison qui travaille ensemble.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../23/fr/"><span>Précédent · Épisode 23</span><b>Comment le correcteur devine votre mot : distance d&#x27;édition</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 25 sort le <time datetime="2026-12-06T21:00:00+08:00" data-at="2026-12-06T21:00:00+08:00" data-fmt="when">12-06 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

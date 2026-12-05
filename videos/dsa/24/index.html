@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try, Back Up, Try Again: Backtracking and the Hardest Problems — From a List to Your Map App #24</title>
+<meta name="description" content="Fill a four-by-four puzzle cell by cell, and when you get stuck, go back. That&#x27;s backtracking. We solve the puzzle step by step (it backs up three times and fills the grid after 42 tries), see how checking the rules as you go cuts that from over ten million tries, then meet a much harder problem: the shortest round trip through ten places, out of 181,440 possible routes, and about sixty quadrillion for twenty. Checking a route is easy; finding the best may not be, and that&#x27;s the famous, still unsolved P versus NP question. In practice, a quick &quot;nearest place first&quot; route comes within 8% of the best.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/24/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/24/" data-lang="en" data-href="./">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/24/zh-cn/" data-lang="zh-CN" data-href="./zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/24/zh-tw/" data-lang="zh-TW" data-href="./zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/24/ja/" data-lang="ja" data-href="./ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/24/ko/" data-lang="ko" data-href="./ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/24/es/" data-lang="es" data-href="./es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/24/fr/" data-lang="fr" data-href="./fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/24/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Try, Back Up, Try Again: Backtracking and the Hardest Problems — From a List to Your Map App #24">
+<meta property="og:description" content="Fill a four-by-four puzzle cell by cell, and when you get stuck, go back. That&#x27;s backtracking. We solve the puzzle step by step (it backs up three times and fills the grid after 42 tries), see how checking the rules as you go cuts that from over ten million tries, then meet a much harder problem: the shortest round trip through ten places, out of 181,440 possible routes, and about sixty quadrillion for twenty. Checking a route is easy; finding the best may not be, and that&#x27;s the famous, still unsolved P versus NP question. In practice, a quick &quot;nearest place first&quot; route comes within 8% of the best.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-24.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/24/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Try, Back Up, Try Again: Backtracking and the Hardest Problems", "description": "Fill a four-by-four puzzle cell by cell, and when you get stuck, go back. That's backtracking. We solve the puzzle step by step (it backs up three times and fills the grid after 42 tries), see how checking the rules as you go cuts that from over ten million tries, then meet a much harder problem: the shortest round trip through ten places, out of 181,440 possible routes, and about sixty quadrillion for twenty. Checking a route is easy; finding the best may not be, and that's the famous, still unsolved P versus NP question. In practice, a quick \"nearest place first\" route comes within 8% of the best.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-24.webp"], "uploadDate": "2026-12-05T21:00:00+08:00", "duration": "PT2M27S", "embedUrl": "https://www.youtube.com/embed/ByntpOXLAQU", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../" data-page-lang="en">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../videos/">All episodes</a> · From a List to Your Map App · Episode 24</p>
+      <h1 class="ep-title">Try, Back Up, Try Again: Backtracking and the Hardest Problems</h1>
+      <div class="vplayer" data-yt="ByntpOXLAQU" data-title="Try, Back Up, Try Again: Backtracking and the Hardest Problems">
+        <button type="button" class="vplay" aria-label="Play: Try, Back Up, Try Again: Backtracking and the Hardest Problems">
+          <img src="../../../assets/img/videos/dsa-24.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Pressing play loads the video from YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/ByntpOXLAQU" rel="noopener">Watch on YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Fill a four-by-four puzzle cell by cell, and when you get stuck, go back. That&#x27;s backtracking.<br>We solve the puzzle step by step (it backs up three times and fills the grid after 42 tries), see how checking the rules as you go cuts that from over ten million tries, then meet a much harder problem: the shortest round trip through ten places, out of 181,440 possible routes, and about sixty quadrillion for twenty. Checking a route is easy; finding the best may not be, and that&#x27;s the famous, still unsolved P versus NP question. In practice, a quick &quot;nearest place first&quot; route comes within 8% of the best.</p>
+      <p class="ep-ai">Every animation in this video is drawn by code, and the narration is an AI voice.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapters</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Try, and go back</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>Backtracking a puzzle</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=58" data-t="58" rel="noopener"><span class="t">0:58</span>Pruning</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=76" data-t="76" rel="noopener"><span class="t">1:16</span>Round trips explode</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=101" data-t="101" rel="noopener"><span class="t">1:41</span>Easy to check, hard to find</a></li>
+        <li><a href="https://youtu.be/ByntpOXLAQU?t=131" data-t="131" rel="noopener"><span class="t">2:11</span>What&#x27;s next</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcript</h2>
+        <div class="ep-text">
+        <p>Fill this little four-by-four puzzle so that every row, column and box has one, two, three and four. Try a number, and if you get stuck, go back. That&#x27;s backtracking, and some problems seem to need nothing else. Today: backtracking, and the hardest problems.</p>
+        <p>Go cell by cell. Put in the smallest number that breaks no rule, then move on to the next cell. When a cell has nothing left that fits, erase the last choice and try the next number there. Like the undo button in episode three, it&#x27;s a stack. Here it backs up three times, and fills the grid after forty-two tries.</p>
+        <p>Checking the rules as you go is called pruning: a branch that already breaks a rule is cut off right away. Without it, filling every cell first and checking only at the end would take over ten million tries to reach the same answer.</p>
+        <p>Now something much harder: visit ten places and come back, by the shortest round trip. There are a hundred and eighty-one thousand possible routes. Fifteen places: over forty billion. Twenty: about sixty quadrillion. Every extra stop multiplies the count again.</p>
+        <p>Yet checking a route is easy: add up its ten legs, and you know how long it is. Easy to check, but is it also easy to find the best one? That&#x27;s the famous P versus NP question, and nobody has proved the answer yet. So in practice, we often settle for good enough: always heading to the nearest place left gives a route less than eight percent longer.</p>
+        <p>Try, back up, cut bad branches early, and know when good enough is the smart choice. Next time, the final episode: one trip in a map app, with almost everything from this season working together. See you there.</p>
+        </div>
+        <p class="ep-close">Next episode, the final one of the season: one trip in a map app, with almost everything from this season working together.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../23/"><span>Previous · Episode 23</span><b>How Spell Check Guesses Your Word: Edit Distance</b></a><div class="ep-pg next soon"><span>Next</span><b>Episode 25 comes out <time datetime="2026-12-06T21:00:00+08:00" data-at="2026-12-06T21:00:00+08:00" data-fmt="when">12-06 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../assets/strings.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/videos.js"></script>
+</body>
+</html>
