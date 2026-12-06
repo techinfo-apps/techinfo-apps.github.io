@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지도 앱 길 찾기 한 번으로 시즌 전체 돌아보기 — 숫자 목록에서 지도 앱까지 #25</title>
+<meta name="description" content="지도 앱에 글자 두 개를 치면, 곧바로 경로가 나타나요. 그 짧은 순간 안에서 이번 시즌의 거의 모든 아이디어가 일을 해요. 가상의 작은 마을에서 길 찾기 한 번을 따라가 봐요. 치는 동안 장소 이름을 추천해 주는 트라이(17편), 오타를 잡아 주는 편집 거리(23편), 이름으로 장소를 찾는 해시 테이블(10편), 지도를 담는 B-트리(13편)와 압축에 쓰는 허프만 코딩(16편), 하나의 그래프가 되는 거리(18편), 16분짜리 경로를 찾는 다익스트라 알고리즘과 힙(19편, 14편), 그리고 경로 몇 개를 시간순으로 정렬하는 것(6편에서 9편까지)이 차례로 나와요. 이 모든 일이 눈 깜짝할 사이에 끝나는 건 1편의 가장 첫 아이디어 덕분이에요. 시즌 2는 여기까지예요. 봐 주셔서 고마워요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/dsa/25/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/dsa/25/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/dsa/25/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/dsa/25/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/dsa/25/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/dsa/25/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/dsa/25/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/dsa/25/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/dsa/25/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="지도 앱 길 찾기 한 번으로 시즌 전체 돌아보기 — 숫자 목록에서 지도 앱까지 #25">
+<meta property="og:description" content="지도 앱에 글자 두 개를 치면, 곧바로 경로가 나타나요. 그 짧은 순간 안에서 이번 시즌의 거의 모든 아이디어가 일을 해요. 가상의 작은 마을에서 길 찾기 한 번을 따라가 봐요. 치는 동안 장소 이름을 추천해 주는 트라이(17편), 오타를 잡아 주는 편집 거리(23편), 이름으로 장소를 찾는 해시 테이블(10편), 지도를 담는 B-트리(13편)와 압축에 쓰는 허프만 코딩(16편), 하나의 그래프가 되는 거리(18편), 16분짜리 경로를 찾는 다익스트라 알고리즘과 힙(19편, 14편), 그리고 경로 몇 개를 시간순으로 정렬하는 것(6편에서 9편까지)이 차례로 나와요. 이 모든 일이 눈 깜짝할 사이에 끝나는 건 1편의 가장 첫 아이디어 덕분이에요. 시즌 2는 여기까지예요. 봐 주셔서 고마워요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/dsa-25.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/dsa/25/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "지도 앱 길 찾기 한 번으로 시즌 전체 돌아보기", "description": "지도 앱에 글자 두 개를 치면, 곧바로 경로가 나타나요. 그 짧은 순간 안에서 이번 시즌의 거의 모든 아이디어가 일을 해요. 가상의 작은 마을에서 길 찾기 한 번을 따라가 봐요. 치는 동안 장소 이름을 추천해 주는 트라이(17편), 오타를 잡아 주는 편집 거리(23편), 이름으로 장소를 찾는 해시 테이블(10편), 지도를 담는 B-트리(13편)와 압축에 쓰는 허프만 코딩(16편), 하나의 그래프가 되는 거리(18편), 16분짜리 경로를 찾는 다익스트라 알고리즘과 힙(19편, 14편), 그리고 경로 몇 개를 시간순으로 정렬하는 것(6편에서 9편까지)이 차례로 나와요. 이 모든 일이 눈 깜짝할 사이에 끝나는 건 1편의 가장 첫 아이디어 덕분이에요. 시즌 2는 여기까지예요. 봐 주셔서 고마워요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/dsa-25.webp"], "uploadDate": "2026-12-06T21:00:00+08:00", "duration": "PT2M3S", "embedUrl": "https://www.youtube.com/embed/tESKwBhud3o", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 숫자 목록에서 지도 앱까지 · 25편</p>
+      <h1 class="ep-title">지도 앱 길 찾기 한 번으로 시즌 전체 돌아보기</h1>
+      <div class="vplayer" data-yt="tESKwBhud3o" data-title="지도 앱 길 찾기 한 번으로 시즌 전체 돌아보기">
+        <button type="button" class="vplay" aria-label="재생: 지도 앱 길 찾기 한 번으로 시즌 전체 돌아보기">
+          <img src="../../../../assets/img/videos/dsa-25.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/tESKwBhud3o" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">지도 앱에 글자 두 개를 치면, 곧바로 경로가 나타나요. 그 짧은 순간 안에서 이번 시즌의 거의 모든 아이디어가 일을 해요.<br>가상의 작은 마을에서 길 찾기 한 번을 따라가 봐요. 치는 동안 장소 이름을 추천해 주는 트라이(17편), 오타를 잡아 주는 편집 거리(23편), 이름으로 장소를 찾는 해시 테이블(10편), 지도를 담는 B-트리(13편)와 압축에 쓰는 허프만 코딩(16편), 하나의 그래프가 되는 거리(18편), 16분짜리 경로를 찾는 다익스트라 알고리즘과 힙(19편, 14편), 그리고 경로 몇 개를 시간순으로 정렬하는 것(6편에서 9편까지)이 차례로 나와요. 이 모든 일이 눈 깜짝할 사이에 끝나는 건 1편의 가장 첫 아이디어 덕분이에요. 시즌 2는 여기까지예요. 봐 주셔서 고마워요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/tESKwBhud3o?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>길 찾기 한 번</a></li>
+        <li><a href="https://youtu.be/tESKwBhud3o?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>입력: 트라이와 오타</a></li>
+        <li><a href="https://youtu.be/tESKwBhud3o?t=48" data-t="48" rel="noopener"><span class="t">0:48</span>장소 찾기</a></li>
+        <li><a href="https://youtu.be/tESKwBhud3o?t=69" data-t="69" rel="noopener"><span class="t">1:09</span>경로 찾기</a></li>
+        <li><a href="https://youtu.be/tESKwBhud3o?t=95" data-t="95" rel="noopener"><span class="t">1:35</span>눈 깜짝할 사이</a></li>
+        <li><a href="https://youtu.be/tESKwBhud3o?t=108" data-t="108" rel="noopener"><span class="t">1:48</span>시즌 2의 끝</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>지도 앱에 글자 두 개를 치면, 곧바로 경로가 나타나요. 그 짧은 순간 안에서 이번 시즌의 거의 모든 아이디어가 일을 해요. 길 찾기 한 번을 따라가면서, 나오는 편마다 불을 켜 봐요. 오늘은 길 찾기 한 번으로, 이번 시즌 전체를 엮어 봐요.</p>
+        <p>c를 치고 이어서 a를 치면 후보가 바로 떠요. 장소 이름은 한 층에 한 글자씩 트라이에 들어 있어요. 17편에서 본 트라이예요. 키를 잘못 눌러도, 치려던 말을 23편의 편집 거리가 찾아내요.</p>
+        <p>canal을 고르면 10편의 해시 테이블에서 이름으로 찾는데, 한 단계쯤이면 돼요. 지도 자체는 13편의 B-트리에 저장되고, 16편의 허프만 코딩으로 더 작게 압축돼요.</p>
+        <p>거리는 18편의 그래프를 이루고, 길마다 걸리는 시간이 몇 분인지 적혀 있어요. 19편의 다익스트라 알고리즘과 14편의 힙이 교차로를 하나씩 확정하면서 canal에 닿을 때까지 나아가요. 괜찮은 경로 몇 개가 시간순으로 정렬되어 돌아와요. 6편에서 9편까지 본 그대로예요.</p>
+        <p>이 모든 일이 눈 깜짝할 사이에 끝나는 건 1편의 가장 첫 아이디어 덕분이에요. 필요 없는 일을 건너뛰면 100만 단계가 20단계로 줄어요.</p>
+        <p>리스트와 트리, 테이블과 그래프, 거기에 알맞은 알고리즘이 더해져요. 작은 휴대폰이 이렇게 빨리 답하는 비결이 바로 그거예요. 시즌 2는 여기까지예요. 우리와 함께 자료 구조와 알고리즘을 탐험해 줘서 고마워요.</p>
+        </div>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../24/ko/"><span>이전 편 · 24편</span><b>시도하고, 되돌아가고, 다시 시도하기: 백트래킹과 어려운 문제</b></a></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
