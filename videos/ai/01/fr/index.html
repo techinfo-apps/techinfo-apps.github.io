@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comment une machine apprend-elle par l&#x27;exemple ? — D&#x27;une ligne droite à un modèle de langage #1</title>
+<meta name="description" content="Chaque point de ce graphique est un e-mail inventé, indésirable ou normal. Écrire des règles pour les trier devient vite un casse-tête, mais une machine peut trouver toute seule la ligne de séparation, rien qu&#x27;à partir d&#x27;exemples. À la fin de cette vidéo, vous saurez ce que veut vraiment dire « apprendre » en apprentissage automatique, et comment on vérifie qu&#x27;un modèle a réellement appris au lieu de tout mémoriser. Nous commençons par des règles écrites à la main (une règle, puis une exception, puis une exception à l&#x27;exception), avant de passer aux exemples et à une formule à trois boutons de réglage. Nous regardons la ligne se stabiliser pendant que ses erreurs passent de 41 à 7 sur 160 e-mails d&#x27;entraînement, nous la testons sur 40 e-mails mis de côté qu&#x27;elle n&#x27;a jamais vus (39 sont bien classés), puis nous découvrons les trois types d&#x27;apprentissage : supervisé, non supervisé et par renforcement.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/01/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/01/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/01/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/01/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/01/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/01/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/01/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/01/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/01/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Comment une machine apprend-elle par l&#x27;exemple ? — D&#x27;une ligne droite à un modèle de langage #1">
+<meta property="og:description" content="Chaque point de ce graphique est un e-mail inventé, indésirable ou normal. Écrire des règles pour les trier devient vite un casse-tête, mais une machine peut trouver toute seule la ligne de séparation, rien qu&#x27;à partir d&#x27;exemples. À la fin de cette vidéo, vous saurez ce que veut vraiment dire « apprendre » en apprentissage automatique, et comment on vérifie qu&#x27;un modèle a réellement appris au lieu de tout mémoriser. Nous commençons par des règles écrites à la main (une règle, puis une exception, puis une exception à l&#x27;exception), avant de passer aux exemples et à une formule à trois boutons de réglage. Nous regardons la ligne se stabiliser pendant que ses erreurs passent de 41 à 7 sur 160 e-mails d&#x27;entraînement, nous la testons sur 40 e-mails mis de côté qu&#x27;elle n&#x27;a jamais vus (39 sont bien classés), puis nous découvrons les trois types d&#x27;apprentissage : supervisé, non supervisé et par renforcement.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-01.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/01/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Comment une machine apprend-elle par l'exemple ?", "description": "Chaque point de ce graphique est un e-mail inventé, indésirable ou normal. Écrire des règles pour les trier devient vite un casse-tête, mais une machine peut trouver toute seule la ligne de séparation, rien qu'à partir d'exemples. À la fin de cette vidéo, vous saurez ce que veut vraiment dire « apprendre » en apprentissage automatique, et comment on vérifie qu'un modèle a réellement appris au lieu de tout mémoriser. Nous commençons par des règles écrites à la main (une règle, puis une exception, puis une exception à l'exception), avant de passer aux exemples et à une formule à trois boutons de réglage. Nous regardons la ligne se stabiliser pendant que ses erreurs passent de 41 à 7 sur 160 e-mails d'entraînement, nous la testons sur 40 e-mails mis de côté qu'elle n'a jamais vus (39 sont bien classés), puis nous découvrons les trois types d'apprentissage : supervisé, non supervisé et par renforcement.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-01.webp"], "uploadDate": "2026-12-07T21:00:00+08:00", "duration": "PT3M16S", "embedUrl": "https://www.youtube.com/embed/bzOn3dnPXNk", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 1</p>
+      <h1 class="ep-title">Comment une machine apprend-elle par l&#x27;exemple ?</h1>
+      <div class="vplayer" data-yt="bzOn3dnPXNk" data-title="Comment une machine apprend-elle par l&#x27;exemple ?">
+        <button type="button" class="vplay" aria-label="Lire: Comment une machine apprend-elle par l&#x27;exemple ?">
+          <img src="../../../../assets/img/videos/ai-01.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/bzOn3dnPXNk" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Chaque point de ce graphique est un e-mail inventé, indésirable ou normal. Écrire des règles pour les trier devient vite un casse-tête, mais une machine peut trouver toute seule la ligne de séparation, rien qu&#x27;à partir d&#x27;exemples. À la fin de cette vidéo, vous saurez ce que veut vraiment dire « apprendre » en apprentissage automatique, et comment on vérifie qu&#x27;un modèle a réellement appris au lieu de tout mémoriser.<br>Nous commençons par des règles écrites à la main (une règle, puis une exception, puis une exception à l&#x27;exception), avant de passer aux exemples et à une formule à trois boutons de réglage. Nous regardons la ligne se stabiliser pendant que ses erreurs passent de 41 à 7 sur 160 e-mails d&#x27;entraînement, nous la testons sur 40 e-mails mis de côté qu&#x27;elle n&#x27;a jamais vus (39 sont bien classés), puis nous découvrons les trois types d&#x27;apprentissage : supervisé, non supervisé et par renforcement.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Des règles ou des exemples ?</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>Écrire des règles à la main</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>Des exemples et des boutons</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>Le test</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=147" data-t="147" rel="noopener"><span class="t">2:27</span>Trois façons d&#x27;apprendre</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=177" data-t="177" rel="noopener"><span class="t">2:57</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Chaque point de cet écran est un e-mail. Certains sont des courriers indésirables, d&#x27;autres viennent de vraies personnes. Les trier avec des règles devient vite un casse-tête. Pourtant, une machine peut trouver toute seule la ligne de séparation, rien qu&#x27;à partir d&#x27;exemples. Aujourd&#x27;hui : comment une machine apprend à partir d&#x27;exemples, et ce que « apprendre » veut vraiment dire.</p>
+        <p>Essayons d&#x27;abord l&#x27;ancienne méthode. Donnez deux nombres à chaque e-mail : son nombre de liens, et son nombre de points d&#x27;exclamation. Une première règle : plus de cinq liens, c&#x27;est un courrier indésirable. Cela en attrape beaucoup, mais pas tous. Alors on ajoute une règle. Puis une exception à cette règle. Puis une exception à l&#x27;exception. Les vrais e-mails présentent des milliers de cas comme ça. Personne ne peut écrire des règles pour tous.</p>
+        <p>Voici l&#x27;autre méthode. N&#x27;écrivez pas de règles. Rassemblez des exemples : chacun est fait des deux nombres, plus la bonne réponse. Ensuite, choisissez une forme simple pour la règle. Ici, une droite : les courriers indésirables d&#x27;un côté, les e-mails normaux de l&#x27;autre. Trois nombres décident de la position de la droite. Voyez-les comme des boutons de réglage. C&#x27;est tout le modèle : une formule avec des boutons. Apprendre, c&#x27;est tourner ces boutons, petit à petit, pour que la droite fasse de moins en moins d&#x27;erreurs. Personne ne lui a donné de règle. Elle a trouvé la droite toute seule, à partir des exemples. Comment elle sait dans quel sens tourner chaque bouton, c&#x27;est l&#x27;objet des deux prochains épisodes.</p>
+        <p>Mais a-t-elle vraiment appris, ou seulement mémorisé ces e-mails ? Avant l&#x27;entraînement, nous avons mis de côté quelques exemples. Maintenant, on les remet. Elle ne les a jamais vus. Si elle réussit aussi avec ceux-là, c&#x27;est qu&#x27;elle a appris le motif. Les exemples qui servent à apprendre forment l&#x27;ensemble d&#x27;entraînement. Ceux qu&#x27;on a cachés, l&#x27;ensemble de test.</p>
+        <p>Ce que nous venons de faire s&#x27;appelle l&#x27;apprentissage supervisé : chaque exemple venait avec sa réponse. Parfois, il n&#x27;y a aucune réponse, et la machine doit trouver des groupes toute seule. C&#x27;est l&#x27;apprentissage non supervisé, à l&#x27;épisode 6. Et parfois, elle ne reçoit qu&#x27;un score : bon coup, ou mauvais coup. C&#x27;est l&#x27;apprentissage par renforcement, à l&#x27;épisode 7.</p>
+        <p>L&#x27;apprentissage automatique, en une phrase : pas de règles écrites à la main. Juste des exemples, une formule avec des boutons, et une manière de tourner ces boutons. La prochaine fois : comment mesurer à quel point une droite se trompe ? Avec un seul nombre, appelé la perte. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : comment mesurer à quel point une droite se trompe, avec un seul nombre, la perte.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 2 sort le <time datetime="2026-12-08T21:00:00+08:00" data-at="2026-12-08T21:00:00+08:00" data-fmt="when">12-08 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

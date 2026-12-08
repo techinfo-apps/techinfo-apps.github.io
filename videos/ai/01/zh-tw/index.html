@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>機器怎麼從範例中學習 — 從一條直線到大型語言模型 #1</title>
+<meta name="description" content="這張圖上的每個點都是一封虛構的郵件，有些是垃圾郵件，有些是正常郵件。靠寫規則來分，很快就亂成一團，但機器只靠範例，就能自己找出那條分界線。看完這支影片，你就會知道機器學習裡的「學」到底是什麼意思，也會知道怎麼檢驗一個模型是真的學會了，還是只是把範例背下來了。 我們先試試手寫規則（一條規則、一個例外、再給例外加個例外），再換成範例，加上一個有三個旋鈕的公式。我們看著這條線一點一點移到定位，在 160 封訓練郵件裡，它犯的錯從 41 封降到 7 封；接著拿 40 封藏起來、它從沒見過的郵件來考它（答對了 39 封）；最後認識三種學習方式：監督式學習、非監督式學習和強化學習。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/01/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/01/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/01/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/01/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/01/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/01/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/01/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/01/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/01/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="機器怎麼從範例中學習 — 從一條直線到大型語言模型 #1">
+<meta property="og:description" content="這張圖上的每個點都是一封虛構的郵件，有些是垃圾郵件，有些是正常郵件。靠寫規則來分，很快就亂成一團，但機器只靠範例，就能自己找出那條分界線。看完這支影片，你就會知道機器學習裡的「學」到底是什麼意思，也會知道怎麼檢驗一個模型是真的學會了，還是只是把範例背下來了。 我們先試試手寫規則（一條規則、一個例外、再給例外加個例外），再換成範例，加上一個有三個旋鈕的公式。我們看著這條線一點一點移到定位，在 160 封訓練郵件裡，它犯的錯從 41 封降到 7 封；接著拿 40 封藏起來、它從沒見過的郵件來考它（答對了 39 封）；最後認識三種學習方式：監督式學習、非監督式學習和強化學習。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-01.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/01/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "機器怎麼從範例中學習", "description": "這張圖上的每個點都是一封虛構的郵件，有些是垃圾郵件，有些是正常郵件。靠寫規則來分，很快就亂成一團，但機器只靠範例，就能自己找出那條分界線。看完這支影片，你就會知道機器學習裡的「學」到底是什麼意思，也會知道怎麼檢驗一個模型是真的學會了，還是只是把範例背下來了。 我們先試試手寫規則（一條規則、一個例外、再給例外加個例外），再換成範例，加上一個有三個旋鈕的公式。我們看著這條線一點一點移到定位，在 160 封訓練郵件裡，它犯的錯從 41 封降到 7 封；接著拿 40 封藏起來、它從沒見過的郵件來考它（答對了 39 封）；最後認識三種學習方式：監督式學習、非監督式學習和強化學習。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-01.webp"], "uploadDate": "2026-12-07T21:00:00+08:00", "duration": "PT3M16S", "embedUrl": "https://www.youtube.com/embed/bzOn3dnPXNk", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一條直線到大型語言模型 · 第 1 集</p>
+      <h1 class="ep-title">機器怎麼從範例中學習</h1>
+      <div class="vplayer" data-yt="bzOn3dnPXNk" data-title="機器怎麼從範例中學習">
+        <button type="button" class="vplay" aria-label="播放: 機器怎麼從範例中學習">
+          <img src="../../../../assets/img/videos/ai-01.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/bzOn3dnPXNk" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">這張圖上的每個點都是一封虛構的郵件，有些是垃圾郵件，有些是正常郵件。靠寫規則來分，很快就亂成一團，但機器只靠範例，就能自己找出那條分界線。看完這支影片，你就會知道機器學習裡的「學」到底是什麼意思，也會知道怎麼檢驗一個模型是真的學會了，還是只是把範例背下來了。<br>我們先試試手寫規則（一條規則、一個例外、再給例外加個例外），再換成範例，加上一個有三個旋鈕的公式。我們看著這條線一點一點移到定位，在 160 封訓練郵件裡，它犯的錯從 41 封降到 7 封；接著拿 40 封藏起來、它從沒見過的郵件來考它（答對了 39 封）；最後認識三種學習方式：監督式學習、非監督式學習和強化學習。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>靠規則，還是靠範例？</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>手寫規則</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>範例和旋鈕</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>考一考</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=147" data-t="147" rel="noopener"><span class="t">2:27</span>三種學習方式</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=177" data-t="177" rel="noopener"><span class="t">2:57</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>螢幕上每個點都是一封郵件。有些是垃圾郵件，有些是真人寄的。靠寫規則來分類，很快就會亂成一團。但機器只靠範例，就能自己找出那條分界線。今天要講：機器如何從範例中學習，以及「學習」到底是什麼意思。</p>
+        <p>先試試老方法。給每封郵件兩個數字：裡面有幾個連結，以及有幾個驚嘆號。第一條規則：連結超過 5 個，就是垃圾郵件。這能抓到不少，但沒辦法全部抓到。於是再加一條規則。接著替這條規則加個例外。再替例外加個例外。真實的郵件有成千上萬種這樣的情況，沒有人能把規則全部寫完。</p>
+        <p>換個方法：不寫規則，改成收集範例。每個範例就是那兩個數字，加上正確答案。接著替規則選一個簡單的形狀。這裡用一條直線：一邊是垃圾郵件，另一邊是正常郵件。三個數字決定這條線的位置。把它們想成旋鈕。這就是整個模型：一個帶有旋鈕的公式。學習，就是一次一點點地轉動這些旋鈕，讓這條線犯的錯越來越少。沒有人給它規則，它是自己從範例中找到這條線的。它怎麼知道每個旋鈕該往哪邊轉，就是接下來兩集的內容。</p>
+        <p>但它是真的學會了，還是只是把這些郵件背下來？訓練之前，我們先藏起了一些範例。現在把它們放回來。這些它從沒見過。如果這些也分對了，就代表它學會了規律。用來學習的範例叫訓練集，藏起來的叫測試集。</p>
+        <p>我們剛剛做的叫監督式學習：每個範例都附帶答案。有時候完全沒有答案，機器得自己找出分群。這叫非監督式學習，第 6 集會講。還有些時候，它只會得到一個分數：這步走得好，或走得不好。這叫強化學習，第 7 集會講。</p>
+        <p>機器學習，一句話說完：不用手寫規則，只要範例、一個帶旋鈕的公式，加上轉動旋鈕的方法。下一集：一條線錯了多少，要怎麼衡量？答案是一個數字，叫做損失。下集見。</p>
+        </div>
+        <p class="ep-close">下一集：一條線錯了多少，要怎麼量？用一個數，叫做「損失」。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><div class="ep-pg next soon"><span>下一集</span><b>第 2 集 <time datetime="2026-12-08T21:00:00+08:00" data-at="2026-12-08T21:00:00+08:00" data-fmt="when">12-08 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기계는 예시에서 어떻게 배울까 — 직선 하나에서 언어 모델까지 #1</title>
+<meta name="description" content="이 차트의 점은 모두 지어낸 이메일이에요. 스팸 메일도 있고, 정상 메일도 있어요. 규칙을 써서 나누려고 하면 금방 엉망이 되지만, 기계는 예시만으로도 스스로 경계선을 찾아낼 수 있어요. 이 영상을 다 보고 나면, 머신러닝에서 &#x27;배운다&#x27;는 게 정말 무슨 뜻인지, 그리고 모델이 외운 게 아니라 진짜로 배웠는지 어떻게 확인하는지 알게 돼요. 먼저 손으로 직접 만든 규칙(규칙 하나, 예외 하나, 예외의 예외)을 써 보고, 그다음 예시와 노브가 세 개 달린 공식으로 바꿔요. 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄면서 선이 자리를 잡는 모습을 보고, 한 번도 보여 주지 않고 숨겨 둔 이메일 40통으로 시험해 보고(39통이 맞아요), 지도 학습, 비지도 학습, 강화 학습이라는 세 가지 학습 방식도 만나요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/01/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/01/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/01/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/01/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/01/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/01/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/01/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/01/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/01/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="기계는 예시에서 어떻게 배울까 — 직선 하나에서 언어 모델까지 #1">
+<meta property="og:description" content="이 차트의 점은 모두 지어낸 이메일이에요. 스팸 메일도 있고, 정상 메일도 있어요. 규칙을 써서 나누려고 하면 금방 엉망이 되지만, 기계는 예시만으로도 스스로 경계선을 찾아낼 수 있어요. 이 영상을 다 보고 나면, 머신러닝에서 &#x27;배운다&#x27;는 게 정말 무슨 뜻인지, 그리고 모델이 외운 게 아니라 진짜로 배웠는지 어떻게 확인하는지 알게 돼요. 먼저 손으로 직접 만든 규칙(규칙 하나, 예외 하나, 예외의 예외)을 써 보고, 그다음 예시와 노브가 세 개 달린 공식으로 바꿔요. 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄면서 선이 자리를 잡는 모습을 보고, 한 번도 보여 주지 않고 숨겨 둔 이메일 40통으로 시험해 보고(39통이 맞아요), 지도 학습, 비지도 학습, 강화 학습이라는 세 가지 학습 방식도 만나요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-01.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/01/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "기계는 예시에서 어떻게 배울까", "description": "이 차트의 점은 모두 지어낸 이메일이에요. 스팸 메일도 있고, 정상 메일도 있어요. 규칙을 써서 나누려고 하면 금방 엉망이 되지만, 기계는 예시만으로도 스스로 경계선을 찾아낼 수 있어요. 이 영상을 다 보고 나면, 머신러닝에서 '배운다'는 게 정말 무슨 뜻인지, 그리고 모델이 외운 게 아니라 진짜로 배웠는지 어떻게 확인하는지 알게 돼요. 먼저 손으로 직접 만든 규칙(규칙 하나, 예외 하나, 예외의 예외)을 써 보고, 그다음 예시와 노브가 세 개 달린 공식으로 바꿔요. 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄면서 선이 자리를 잡는 모습을 보고, 한 번도 보여 주지 않고 숨겨 둔 이메일 40통으로 시험해 보고(39통이 맞아요), 지도 학습, 비지도 학습, 강화 학습이라는 세 가지 학습 방식도 만나요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-01.webp"], "uploadDate": "2026-12-07T21:00:00+08:00", "duration": "PT3M16S", "embedUrl": "https://www.youtube.com/embed/bzOn3dnPXNk", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 1편</p>
+      <h1 class="ep-title">기계는 예시에서 어떻게 배울까</h1>
+      <div class="vplayer" data-yt="bzOn3dnPXNk" data-title="기계는 예시에서 어떻게 배울까">
+        <button type="button" class="vplay" aria-label="재생: 기계는 예시에서 어떻게 배울까">
+          <img src="../../../../assets/img/videos/ai-01.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/bzOn3dnPXNk" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">이 차트의 점은 모두 지어낸 이메일이에요. 스팸 메일도 있고, 정상 메일도 있어요. 규칙을 써서 나누려고 하면 금방 엉망이 되지만, 기계는 예시만으로도 스스로 경계선을 찾아낼 수 있어요. 이 영상을 다 보고 나면, 머신러닝에서 &#x27;배운다&#x27;는 게 정말 무슨 뜻인지, 그리고 모델이 외운 게 아니라 진짜로 배웠는지 어떻게 확인하는지 알게 돼요.<br>먼저 손으로 직접 만든 규칙(규칙 하나, 예외 하나, 예외의 예외)을 써 보고, 그다음 예시와 노브가 세 개 달린 공식으로 바꿔요. 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄면서 선이 자리를 잡는 모습을 보고, 한 번도 보여 주지 않고 숨겨 둔 이메일 40통으로 시험해 보고(39통이 맞아요), 지도 학습, 비지도 학습, 강화 학습이라는 세 가지 학습 방식도 만나요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>규칙일까, 예시일까</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>규칙을 손으로 쓰기</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>예시와 노브</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>시험</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=147" data-t="147" rel="noopener"><span class="t">2:27</span>세 가지 학습 방식</a></li>
+        <li><a href="https://youtu.be/bzOn3dnPXNk?t=177" data-t="177" rel="noopener"><span class="t">2:57</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>화면에 있는 점은 하나하나가 이메일이에요. 스팸 메일도 있고, 진짜 사람이 보낸 메일도 있어요. 규칙을 써서 나누려고 하면 금세 엉망이 돼요. 그런데 기계는 예시만으로 스스로 경계선을 찾아낼 수 있어요. 오늘은 기계가 예시로 어떻게 배우는지, 그리고 &#x27;학습&#x27;이 정말 무슨 뜻인지 알아봐요.</p>
+        <p>먼저 옛날 방식으로 해 봐요. 이메일마다 숫자를 두 개 줘요. 링크가 몇 개인지, 느낌표가 몇 개인지요. 첫 번째 규칙: 링크가 5개보다 많으면 스팸이에요. 꽤 많이 잡아내지만, 전부는 아니에요. 그래서 규칙을 하나 더 더해요. 그 규칙의 예외도 더하고요. 그 예외의 예외도 더해요. 실제 이메일에는 이런 경우가 수천 가지나 있어요. 그걸 전부 규칙으로 쓸 수 있는 사람은 없어요.</p>
+        <p>다른 방법이 있어요. 규칙을 쓰지 말고, 예시를 모아요. 예시 하나는 그 두 숫자와 정답이에요. 그다음 규칙의 모양을 간단하게 정해요. 여기서는 직선이에요. 한쪽은 스팸, 반대쪽은 정상 메일이에요. 숫자 세 개가 직선의 위치를 정해요. 이걸 노브라고 생각해 보세요. 이게 모델의 전부예요. 노브가 달린 공식이죠. 학습이란 이 노브를 조금씩 돌려서, 직선이 틀리는 횟수를 점점 줄이는 거예요. 아무도 규칙을 알려 주지 않았어요. 예시만으로 직선을 스스로 찾아냈죠. 노브를 어느 쪽으로 돌려야 하는지 아는 방법은 다음 두 화에서 다뤄요.</p>
+        <p>그런데 정말 배운 걸까요, 아니면 이 이메일들을 외운 것뿐일까요? 훈련하기 전에 예시 일부를 따로 숨겨 뒀어요. 이제 그걸 다시 꺼내요. 모델은 한 번도 본 적 없는 예시예요. 이것도 맞히면, 패턴을 배운 거예요. 배우는 데 쓴 예시는 훈련 세트, 숨겨 둔 예시는 테스트 세트라고 해요.</p>
+        <p>방금 한 것은 지도 학습이에요. 모든 예시에 정답이 붙어 있었죠. 정답이 전혀 없어서, 기계가 스스로 무리를 찾아야 할 때도 있어요. 이건 비지도 학습이고, 6화에서 다뤄요. 또 어떤 때는 점수만 받아요. 좋은 수인지, 나쁜 수인지요. 이건 강화 학습이고, 7화에서 다뤄요.</p>
+        <p>머신러닝을 한 줄로 말하면, 손으로 쓴 규칙은 없어요. 예시와, 노브가 달린 공식과, 노브를 돌리는 방법만 있으면 돼요. 다음 화에서는 직선이 얼마나 틀렸는지 어떻게 재는지 알아봐요. 손실이라는 숫자 하나로 재요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 선이 얼마나 틀렸는지를 &#x27;손실&#x27;이라는 숫자 하나로 재는 방법이에요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><div class="ep-pg next soon"><span>다음 편</span><b>2편은 <time datetime="2026-12-08T21:00:00+08:00" data-at="2026-12-08T21:00:00+08:00" data-fmt="when">12-08 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
