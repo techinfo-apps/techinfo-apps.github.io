@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dibuja la mejor línea: regresión lineal y pérdida — De una línea recta a un modelo de lenguaje #2</title>
+<meta name="description" content="Treinta puntos y una línea buscando su mejor lugar entre ellos. Fíjate en el número de la esquina: la línea se detiene cuando ese número toca fondo. Al final de este video sabrás cómo convertir «¿cuánto se equivoca esta línea?» en un solo número, la pérdida, y por qué la mejor línea es la que tiene la menor pérdida. Predecimos la velocidad de tecleo a partir del tiempo de práctica diario (datos inventados; el método se llama regresión lineal), dibujamos cada error como un cuadradito y sumamos las áreas, vemos por qué elevar al cuadrado es mejor que sumar sin más, y deslizamos y giramos la línea hasta que la pérdida baja de 29 850 a 644. Después añadimos una segunda entrada, que suma una perilla más, y vemos que para una línea recta existe una fórmula que da la mejor respuesta, mientras que casi todos los modelos más grandes no la tienen.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/02/es/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/02/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/02/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/02/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/02/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/02/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/02/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/02/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/02/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Dibuja la mejor línea: regresión lineal y pérdida — De una línea recta a un modelo de lenguaje #2">
+<meta property="og:description" content="Treinta puntos y una línea buscando su mejor lugar entre ellos. Fíjate en el número de la esquina: la línea se detiene cuando ese número toca fondo. Al final de este video sabrás cómo convertir «¿cuánto se equivoca esta línea?» en un solo número, la pérdida, y por qué la mejor línea es la que tiene la menor pérdida. Predecimos la velocidad de tecleo a partir del tiempo de práctica diario (datos inventados; el método se llama regresión lineal), dibujamos cada error como un cuadradito y sumamos las áreas, vemos por qué elevar al cuadrado es mejor que sumar sin más, y deslizamos y giramos la línea hasta que la pérdida baja de 29 850 a 644. Después añadimos una segunda entrada, que suma una perilla más, y vemos que para una línea recta existe una fórmula que da la mejor respuesta, mientras que casi todos los modelos más grandes no la tienen.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-02.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/02/es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Dibuja la mejor línea: regresión lineal y pérdida", "description": "Treinta puntos y una línea buscando su mejor lugar entre ellos. Fíjate en el número de la esquina: la línea se detiene cuando ese número toca fondo. Al final de este video sabrás cómo convertir «¿cuánto se equivoca esta línea?» en un solo número, la pérdida, y por qué la mejor línea es la que tiene la menor pérdida. Predecimos la velocidad de tecleo a partir del tiempo de práctica diario (datos inventados; el método se llama regresión lineal), dibujamos cada error como un cuadradito y sumamos las áreas, vemos por qué elevar al cuadrado es mejor que sumar sin más, y deslizamos y giramos la línea hasta que la pérdida baja de 29 850 a 644. Después añadimos una segunda entrada, que suma una perilla más, y vemos que para una línea recta existe una fórmula que da la mejor respuesta, mientras que casi todos los modelos más grandes no la tienen.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-02.webp"], "uploadDate": "2026-12-08T21:00:00+08:00", "duration": "PT3M37S", "embedUrl": "https://www.youtube.com/embed/DL27aZKon9w", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="es">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Todos los episodios</a> · De una línea recta a un modelo de lenguaje · Episodio 2</p>
+      <h1 class="ep-title">Dibuja la mejor línea: regresión lineal y pérdida</h1>
+      <div class="vplayer" data-yt="DL27aZKon9w" data-title="Dibuja la mejor línea: regresión lineal y pérdida">
+        <button type="button" class="vplay" aria-label="Reproducir: Dibuja la mejor línea: regresión lineal y pérdida">
+          <img src="../../../../assets/img/videos/ai-02.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Al pulsar reproducir, el video se carga desde YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/DL27aZKon9w" rel="noopener">Ver en YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Suscribirse en YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Treinta puntos y una línea buscando su mejor lugar entre ellos. Fíjate en el número de la esquina: la línea se detiene cuando ese número toca fondo. Al final de este video sabrás cómo convertir «¿cuánto se equivoca esta línea?» en un solo número, la pérdida, y por qué la mejor línea es la que tiene la menor pérdida.<br>Predecimos la velocidad de tecleo a partir del tiempo de práctica diario (datos inventados; el método se llama regresión lineal), dibujamos cada error como un cuadradito y sumamos las áreas, vemos por qué elevar al cuadrado es mejor que sumar sin más, y deslizamos y giramos la línea hasta que la pérdida baja de 29 850 a 644. Después añadimos una segunda entrada, que suma una perilla más, y vemos que para una línea recta existe una fórmula que da la mejor respuesta, mientras que casi todos los modelos más grandes no la tienen.</p>
+      <p class="ep-ai">Todas las animaciones de este video están dibujadas con código, y la narración es una voz de IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Capítulos</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/DL27aZKon9w?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>¿La mejor línea?</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>Datos de tecleo y una línea</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=68" data-t="68" rel="noopener"><span class="t">1:08</span>¿Cuánto se equivoca una línea? La pérdida</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>Buscar la pérdida más baja</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=156" data-t="156" rel="noopener"><span class="t">2:36</span>Más entradas y una fórmula</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=197" data-t="197" rel="noopener"><span class="t">3:17</span>Qué sigue</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcripción</h2>
+        <div class="ep-text">
+        <p>Treinta puntos, y una línea que busca el mejor lugar entre ellos. Fíjate en el número de la esquina: la línea se detiene cuando ese número llega al fondo. Ese número mide cuánto se equivoca la línea. Cuando el error es un solo número, «mejor» tiene un significado exacto. Hoy: cómo dibujar la mejor línea y cómo medir un error con un solo número, llamado pérdida.</p>
+        <p>Aquí hay datos inventados. Cada punto es una persona: cuántos minutos practica mecanografía cada día y qué tan rápido escribe. Más práctica, más velocidad, más o menos. Una línea recta que atraviese la nube puede captar eso y predecir una velocidad para cualquier cantidad de práctica. Una línea solo necesita dos perillas. La pendiente define qué tan empinada sube. La ordenada en el origen define dónde empieza, sin nada de práctica. Predecir un número así se llama regresión. Con una línea recta, es regresión lineal.</p>
+        <p>Pero ¿cuál es la mejor línea? Primero necesitamos una forma de decir cuánto se equivoca una línea. Para cada punto, mide la distancia en vertical, hacia arriba o hacia abajo, hasta la línea, porque lo que predecimos es la velocidad. Ese es el error. Ahora eleva cada distancia al cuadrado: dibújala como un cuadradito. Suma las áreas de todos los cuadrados, y ese total es la pérdida. ¿Por qué al cuadrado? Si solo sumáramos las distancias, los errores por encima y por debajo se cancelarían. Una línea plana pésima podría sacar un cero perfecto. Elevar al cuadrado también encarece los errores grandes: una distancia el doble de larga cuesta cuatro veces más.</p>
+        <p>Ahora «mejor» tiene un significado exacto: la mejor línea es la que tiene la pérdida más pequeña. Así que busquemos. Desliza la línea hacia arriba y los cuadrados se encogen. Si te pasas, vuelven a crecer. Luego gírala. La pérdida sigue bajando, hasta que la línea encaja en el único punto donde ya no puede bajar más. Ese es nuestro modelo. Elige cualquier tiempo de práctica, sube hasta la línea y lee la velocidad prevista.</p>
+        <p>Tener más entradas no cambia la idea. Si añades cuántas semanas lleva alguien practicando, la fórmula solo gana una perilla más. La línea de los correos del episodio 1 funcionaba igual: dos entradas, así que tres perillas. Para una línea recta, incluso existe una fórmula que salta a la mejor línea en un solo paso. Pero la mayoría de los modelos más grandes, como las redes neuronales que veremos más adelante en esta temporada, no tienen esa fórmula. Tenemos que ir a buscar el fondo.</p>
+        <p>La regresión lineal, en una línea: mide cada error, elévalo al cuadrado, súmalos y busca la línea que haga ese total lo más pequeño posible. La próxima vez: sin fórmula, ¿cómo encontramos la pérdida más baja? Siente hacia dónde va la bajada y da un paso pequeño. Nos vemos allí.</p>
+        </div>
+        <p class="ep-close">Próximo episodio: el descenso de gradiente, cómo encontrar la pérdida más baja sin fórmula, notando hacia dónde baja el terreno y dando un pequeño paso.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../01/es/"><span>Anterior · Episodio 1</span><b>¿Cómo aprende una máquina con ejemplos?</b></a><div class="ep-pg next soon"><span>Siguiente</span><b>El episodio 3 sale el <time datetime="2026-12-09T21:00:00+08:00" data-at="2026-12-09T21:00:00+08:00" data-fmt="when">12-09 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

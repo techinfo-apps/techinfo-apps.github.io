@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>画一条最合适的线：线性回归和损失 — 从一条直线到大语言模型 #2</title>
+<meta name="description" content="三十个点，一条线在里面找最合适的位置。盯着角上那个数：它降到最低，线就停住。看完这个视频，你就会知道怎么把“这条线错了多少”变成一个数，也就是损失，以及为什么损失最小的那条线就是最合适的。 我们用每天的练习时间来预测打字速度（数据是编出来的，这种方法叫线性回归），把每个差距画成一个小方块、再把面积加起来，看看为什么平方比直接相加更好，再把线平移、转动，直到损失从 29,850 降到 644。然后再加一个输入，公式就多一个旋钮；还会看到，直线有现成的公式能一步算出最好的答案，可大多数更大的模型没有。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/02/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/02/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/02/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/02/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/02/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/02/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/02/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/02/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/02/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="画一条最合适的线：线性回归和损失 — 从一条直线到大语言模型 #2">
+<meta property="og:description" content="三十个点，一条线在里面找最合适的位置。盯着角上那个数：它降到最低，线就停住。看完这个视频，你就会知道怎么把“这条线错了多少”变成一个数，也就是损失，以及为什么损失最小的那条线就是最合适的。 我们用每天的练习时间来预测打字速度（数据是编出来的，这种方法叫线性回归），把每个差距画成一个小方块、再把面积加起来，看看为什么平方比直接相加更好，再把线平移、转动，直到损失从 29,850 降到 644。然后再加一个输入，公式就多一个旋钮；还会看到，直线有现成的公式能一步算出最好的答案，可大多数更大的模型没有。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-02.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/02/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "画一条最合适的线：线性回归和损失", "description": "三十个点，一条线在里面找最合适的位置。盯着角上那个数：它降到最低，线就停住。看完这个视频，你就会知道怎么把“这条线错了多少”变成一个数，也就是损失，以及为什么损失最小的那条线就是最合适的。 我们用每天的练习时间来预测打字速度（数据是编出来的，这种方法叫线性回归），把每个差距画成一个小方块、再把面积加起来，看看为什么平方比直接相加更好，再把线平移、转动，直到损失从 29,850 降到 644。然后再加一个输入，公式就多一个旋钮；还会看到，直线有现成的公式能一步算出最好的答案，可大多数更大的模型没有。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-02.webp"], "uploadDate": "2026-12-08T21:00:00+08:00", "duration": "PT3M37S", "embedUrl": "https://www.youtube.com/embed/DL27aZKon9w", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一条直线到大语言模型 · 第 2 集</p>
+      <h1 class="ep-title">画一条最合适的线：线性回归和损失</h1>
+      <div class="vplayer" data-yt="DL27aZKon9w" data-title="画一条最合适的线：线性回归和损失">
+        <button type="button" class="vplay" aria-label="播放: 画一条最合适的线：线性回归和损失">
+          <img src="../../../../assets/img/videos/ai-02.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/DL27aZKon9w" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">三十个点，一条线在里面找最合适的位置。盯着角上那个数：它降到最低，线就停住。看完这个视频，你就会知道怎么把“这条线错了多少”变成一个数，也就是损失，以及为什么损失最小的那条线就是最合适的。<br>我们用每天的练习时间来预测打字速度（数据是编出来的，这种方法叫线性回归），把每个差距画成一个小方块、再把面积加起来，看看为什么平方比直接相加更好，再把线平移、转动，直到损失从 29,850 降到 644。然后再加一个输入，公式就多一个旋钮；还会看到，直线有现成的公式能一步算出最好的答案，可大多数更大的模型没有。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/DL27aZKon9w?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>最合适的线？</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>打字数据和一条线</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=68" data-t="68" rel="noopener"><span class="t">1:08</span>一条线错了多少？损失</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>找到最低的损失</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=156" data-t="156" rel="noopener"><span class="t">2:36</span>更多输入，还有公式</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=197" data-t="197" rel="noopener"><span class="t">3:17</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>三十个点，一条线在里面找最合适的位置。盯着角上那个数：它降到最低，线就停住。角上这个数，就是这条线错了多少。错误一旦变成一个数，“最合适”就有了确切的意思。今天讲：画一条最合适的线，用一个数来量错误，这个数叫“损失”。</p>
+        <p>这是一份编出来的数据。每个点是一个人：每天练几分钟打字，打字有多快。练得越多，打得越快，大致如此。穿过这团点画一条直线，就能抓住这一点，练多久都能预测出速度。一条线只要两个旋钮：斜率管它爬得多陡，截距管它从哪儿起步，也就是一点不练时的速度。像这样预测一个数，叫“回归”。用一条直线来做，就叫线性回归。</p>
+        <p>可哪条线最合适？先得有个办法，说清一条线错了多少。每个点往上或往下量到线的距离，因为我们猜的是速度。这就是猜差了多少。再把每个差距平方，也就是画成一个小方块。所有方块的面积加起来，这个总数就是“损失”。为什么要平方？直接把差距加起来，线上面的和下面的会互相抵消，一条很糟的平线也能得个完美的零分。平方还让大错很贵：差距长一倍，罚四倍。</p>
+        <p>现在“最合适”有了确切的意思：损失最小的那条线，就是最合适的。那就找一找。把线往上挪，方块变小；挪过头，方块又变大。再转一转。损失一路往下掉，直到线“咔”地停在再也降不下去的位置。这就是我们的模型。随便挑一个练习时间，往上碰到线，就读出一个预测的速度。</p>
+        <p>输入多了，道理也不变。再加一个“已经练了几周”，公式只是多一个旋钮。第 1 集那条分邮件的线也是这样：两个输入，所以三个旋钮。直线这种情况，甚至有现成的公式，一步就算出最好的那条线。可大多数更大的模型，比如这一季后面的神经网络，都没有这种公式，只能自己去找最低的地方。</p>
+        <p>线性回归一句话：量出每个差距，平方，加起来，再找让这个总数最小的那条线。下一集：没有公式，怎么找到最低的损失？摸清哪边是下坡，走一小步。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：梯度下降。没有公式时，怎么找到最低的损失？摸清哪边是下坡，走一小步。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../01/zh-cn/"><span>上一集 · 第 1 集</span><b>机器怎么从例子里学</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 3 集 <time datetime="2026-12-09T21:00:00+08:00" data-at="2026-12-09T21:00:00+08:00" data-fmt="when">12-09 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

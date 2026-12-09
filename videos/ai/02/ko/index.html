@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가장 알맞은 선 긋기: 선형 회귀와 손실 — 직선 하나에서 언어 모델까지 #2</title>
+<meta name="description" content="점 30개, 그리고 그 사이에서 가장 알맞은 자리를 찾는 선 하나. 구석에 있는 숫자를 보세요. 그 숫자가 바닥에 닿으면 선이 멈춰요. 이 영상을 다 보고 나면, &#x27;이 선이 얼마나 틀렸는가&#x27;를 손실이라는 숫자 하나로 바꾸는 방법과, 손실이 가장 작은 선이 왜 가장 알맞은 선인지 알게 돼요. 하루 연습 시간으로 타자 속도를 예측하고(지어낸 데이터이고, 이 방법을 선형 회귀라고 해요), 빗나간 만큼을 작은 정사각형으로 그려 넓이를 모두 더하고, 왜 그냥 더하는 것보다 제곱하는 편이 나은지 살펴본 다음, 손실이 29,850에서 644로 내려갈 때까지 선을 옮기고 돌려요. 입력을 하나 더하면 노브가 하나 늘어나는 것도 보고, 직선에는 가장 좋은 답을 한 번에 구하는 공식이 있지만 더 큰 모델 대부분에는 그런 공식이 없다는 것도 알아봐요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/02/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/02/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/02/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/02/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/02/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/02/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/02/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/02/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/02/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="가장 알맞은 선 긋기: 선형 회귀와 손실 — 직선 하나에서 언어 모델까지 #2">
+<meta property="og:description" content="점 30개, 그리고 그 사이에서 가장 알맞은 자리를 찾는 선 하나. 구석에 있는 숫자를 보세요. 그 숫자가 바닥에 닿으면 선이 멈춰요. 이 영상을 다 보고 나면, &#x27;이 선이 얼마나 틀렸는가&#x27;를 손실이라는 숫자 하나로 바꾸는 방법과, 손실이 가장 작은 선이 왜 가장 알맞은 선인지 알게 돼요. 하루 연습 시간으로 타자 속도를 예측하고(지어낸 데이터이고, 이 방법을 선형 회귀라고 해요), 빗나간 만큼을 작은 정사각형으로 그려 넓이를 모두 더하고, 왜 그냥 더하는 것보다 제곱하는 편이 나은지 살펴본 다음, 손실이 29,850에서 644로 내려갈 때까지 선을 옮기고 돌려요. 입력을 하나 더하면 노브가 하나 늘어나는 것도 보고, 직선에는 가장 좋은 답을 한 번에 구하는 공식이 있지만 더 큰 모델 대부분에는 그런 공식이 없다는 것도 알아봐요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-02.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/02/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "가장 알맞은 선 긋기: 선형 회귀와 손실", "description": "점 30개, 그리고 그 사이에서 가장 알맞은 자리를 찾는 선 하나. 구석에 있는 숫자를 보세요. 그 숫자가 바닥에 닿으면 선이 멈춰요. 이 영상을 다 보고 나면, '이 선이 얼마나 틀렸는가'를 손실이라는 숫자 하나로 바꾸는 방법과, 손실이 가장 작은 선이 왜 가장 알맞은 선인지 알게 돼요. 하루 연습 시간으로 타자 속도를 예측하고(지어낸 데이터이고, 이 방법을 선형 회귀라고 해요), 빗나간 만큼을 작은 정사각형으로 그려 넓이를 모두 더하고, 왜 그냥 더하는 것보다 제곱하는 편이 나은지 살펴본 다음, 손실이 29,850에서 644로 내려갈 때까지 선을 옮기고 돌려요. 입력을 하나 더하면 노브가 하나 늘어나는 것도 보고, 직선에는 가장 좋은 답을 한 번에 구하는 공식이 있지만 더 큰 모델 대부분에는 그런 공식이 없다는 것도 알아봐요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-02.webp"], "uploadDate": "2026-12-08T21:00:00+08:00", "duration": "PT3M37S", "embedUrl": "https://www.youtube.com/embed/DL27aZKon9w", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 2편</p>
+      <h1 class="ep-title">가장 알맞은 선 긋기: 선형 회귀와 손실</h1>
+      <div class="vplayer" data-yt="DL27aZKon9w" data-title="가장 알맞은 선 긋기: 선형 회귀와 손실">
+        <button type="button" class="vplay" aria-label="재생: 가장 알맞은 선 긋기: 선형 회귀와 손실">
+          <img src="../../../../assets/img/videos/ai-02.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/DL27aZKon9w" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">점 30개, 그리고 그 사이에서 가장 알맞은 자리를 찾는 선 하나. 구석에 있는 숫자를 보세요. 그 숫자가 바닥에 닿으면 선이 멈춰요. 이 영상을 다 보고 나면, &#x27;이 선이 얼마나 틀렸는가&#x27;를 손실이라는 숫자 하나로 바꾸는 방법과, 손실이 가장 작은 선이 왜 가장 알맞은 선인지 알게 돼요.<br>하루 연습 시간으로 타자 속도를 예측하고(지어낸 데이터이고, 이 방법을 선형 회귀라고 해요), 빗나간 만큼을 작은 정사각형으로 그려 넓이를 모두 더하고, 왜 그냥 더하는 것보다 제곱하는 편이 나은지 살펴본 다음, 손실이 29,850에서 644로 내려갈 때까지 선을 옮기고 돌려요. 입력을 하나 더하면 노브가 하나 늘어나는 것도 보고, 직선에는 가장 좋은 답을 한 번에 구하는 공식이 있지만 더 큰 모델 대부분에는 그런 공식이 없다는 것도 알아봐요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/DL27aZKon9w?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>가장 알맞은 선은?</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>타자 데이터와 선 하나</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=68" data-t="68" rel="noopener"><span class="t">1:08</span>선은 얼마나 틀렸을까? 손실</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>가장 낮은 손실 찾기</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=156" data-t="156" rel="noopener"><span class="t">2:36</span>입력을 늘리기, 그리고 공식</a></li>
+        <li><a href="https://youtu.be/DL27aZKon9w?t=197" data-t="197" rel="noopener"><span class="t">3:17</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>점 30개, 그리고 그 사이에서 가장 알맞은 자리를 찾는 직선 하나. 구석에 있는 숫자를 보세요. 그 숫자가 바닥에 닿으면 직선이 멈춰요. 그 숫자는 직선이 얼마나 틀렸는지를 재요. 틀린 정도가 숫자 하나가 되면, &#x27;가장 좋다&#x27;는 말에 정확한 뜻이 생겨요. 오늘은 가장 좋은 직선을 그리는 방법과, 틀린 정도를 손실이라는 숫자 하나로 재는 방법을 알아봐요.</p>
+        <p>지어낸 데이터예요. 점 하나는 사람 한 명이에요. 하루에 타자 연습을 몇 분 하는지, 그리고 타자를 얼마나 빨리 치는지를 나타내요. 대체로 연습할수록 더 빨리 쳐요. 이 점들 사이를 지나는 직선이 이런 경향을 잡아내서, 연습 시간이 얼마든 속도를 예측할 수 있어요. 직선에는 노브가 딱 두 개 필요해요. 기울기는 얼마나 가파르게 올라가는지를 정하고, 절편은 연습을 전혀 안 했을 때 어디서 시작하는지를 정해요. 이렇게 숫자를 예측하는 걸 회귀라고 해요. 직선으로 하면 선형 회귀예요.</p>
+        <p>그런데 어떤 직선이 가장 좋을까요? 먼저 직선이 얼마나 틀렸는지 말할 방법이 필요해요. 점마다 직선까지 위나 아래로 곧게 차이를 재요. 우리가 예측하려는 건 속도니까요. 이게 오차예요. 이제 차이를 하나씩 제곱해요. 작은 정사각형으로 그려 볼게요. 모든 정사각형의 넓이를 더하면, 그 합이 손실이에요. 왜 제곱할까요? 차이를 그냥 더하면, 직선 위쪽 오차와 아래쪽 오차가 서로 상쇄돼요. 형편없는 수평선도 합이 완벽한 0이 될 수 있어요. 제곱하면 큰 오차의 비용도 커져요. 차이가 두 배 길면, 비용은 네 배예요.</p>
+        <p>이제 &#x27;가장 좋다&#x27;에 정확한 뜻이 생겼어요. 가장 좋은 직선은 손실이 가장 작은 직선이에요. 그럼 찾아봐요. 직선을 위로 밀면 정사각형이 작아져요. 너무 많이 밀면 다시 커져요. 그다음 직선을 돌려요. 손실은 계속 줄어들다가, 더는 내려갈 수 없는 단 한 자리에 직선이 쏙 들어맞아요. 이게 우리 모델이에요. 연습 시간을 아무거나 골라서 직선까지 올라가면, 예측한 속도를 읽을 수 있어요.</p>
+        <p>입력이 늘어나도 원리는 같아요. 몇 주째 연습하고 있는지를 더하면, 공식에 노브가 하나 더 생길 뿐이에요. 1화에서 이메일을 가르던 직선도 똑같았어요. 입력이 두 개라서 노브가 세 개였죠. 직선이라면 가장 좋은 직선을 한 번에 구해 주는 공식도 있어요. 하지만 이번 시즌 뒤에 나오는 신경망 같은 더 큰 모델은 대부분 그런 공식이 없어요. 바닥을 직접 찾아 나서야 해요.</p>
+        <p>선형 회귀를 한 줄로 말하면, 오차를 전부 재고, 제곱하고, 더해서, 그 합이 가장 작은 직선을 찾는 거예요. 다음 화에서는 공식이 없을 때 가장 낮은 손실을 어떻게 찾는지 알아봐요. 어느 쪽이 내리막인지 느끼고, 작게 한 걸음 내디뎌요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 경사 하강법. 공식이 없을 때 가장 낮은 손실을 찾는 방법이에요. 어느 쪽이 내리막인지 느끼고 작은 한 걸음을 내디뎌요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../01/ko/"><span>이전 편 · 1편</span><b>기계는 예시에서 어떻게 배울까</b></a><div class="ep-pg next soon"><span>다음 편</span><b>3편은 <time datetime="2026-12-09T21:00:00+08:00" data-at="2026-12-09T21:00:00+08:00" data-fmt="when">12-09 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
