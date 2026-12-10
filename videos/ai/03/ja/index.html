@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>霧の中を下る：勾配降下法 — 一本の直線から言語モデルまで #3</title>
+<meta name="description" content="同じ丘に3つのボール。1つはのろのろと進み、1つは谷から跳ね出し、1つは底まで転がり落ちます。違いは歩幅の大きさだけで、しかもどのボールにも丘は見えません。この動画を見終わるころには、モデルが地形の全体を見られないまま、損失がいちばん低いところをどう見つけるのかがわかります。 前回の2つのつまみを、高さが損失になる地図に変えます。足もとの地面がどちらへ傾いているかを感じ取り（これが勾配です）、逆向きに一歩進みます。学習率が小さすぎる場合、ちょうどよい場合、大きすぎる場合の3つも比べます。次に、1歩ごとに、架空のタイピング練習者30人のうち5人だけを使う方法（確率的勾配降下法）を試し、でこぼこの地形ではボールが小さなくぼみ（局所最小値）にはまってしまうこともあるのを見ます。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/03/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/03/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/03/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/03/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/03/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/03/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/03/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/03/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/03/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="霧の中を下る：勾配降下法 — 一本の直線から言語モデルまで #3">
+<meta property="og:description" content="同じ丘に3つのボール。1つはのろのろと進み、1つは谷から跳ね出し、1つは底まで転がり落ちます。違いは歩幅の大きさだけで、しかもどのボールにも丘は見えません。この動画を見終わるころには、モデルが地形の全体を見られないまま、損失がいちばん低いところをどう見つけるのかがわかります。 前回の2つのつまみを、高さが損失になる地図に変えます。足もとの地面がどちらへ傾いているかを感じ取り（これが勾配です）、逆向きに一歩進みます。学習率が小さすぎる場合、ちょうどよい場合、大きすぎる場合の3つも比べます。次に、1歩ごとに、架空のタイピング練習者30人のうち5人だけを使う方法（確率的勾配降下法）を試し、でこぼこの地形ではボールが小さなくぼみ（局所最小値）にはまってしまうこともあるのを見ます。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-03.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/03/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "霧の中を下る：勾配降下法", "description": "同じ丘に3つのボール。1つはのろのろと進み、1つは谷から跳ね出し、1つは底まで転がり落ちます。違いは歩幅の大きさだけで、しかもどのボールにも丘は見えません。この動画を見終わるころには、モデルが地形の全体を見られないまま、損失がいちばん低いところをどう見つけるのかがわかります。 前回の2つのつまみを、高さが損失になる地図に変えます。足もとの地面がどちらへ傾いているかを感じ取り（これが勾配です）、逆向きに一歩進みます。学習率が小さすぎる場合、ちょうどよい場合、大きすぎる場合の3つも比べます。次に、1歩ごとに、架空のタイピング練習者30人のうち5人だけを使う方法（確率的勾配降下法）を試し、でこぼこの地形ではボールが小さなくぼみ（局所最小値）にはまってしまうこともあるのを見ます。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-03.webp"], "uploadDate": "2026-12-09T21:00:00+08:00", "duration": "PT4M6S", "embedUrl": "https://www.youtube.com/embed/_0FcYSdgFac", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 一本の直線から言語モデルまで · 第3話</p>
+      <h1 class="ep-title">霧の中を下る：勾配降下法</h1>
+      <div class="vplayer" data-yt="_0FcYSdgFac" data-title="霧の中を下る：勾配降下法">
+        <button type="button" class="vplay" aria-label="再生: 霧の中を下る：勾配降下法">
+          <img src="../../../../assets/img/videos/ai-03.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_0FcYSdgFac" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">同じ丘に3つのボール。1つはのろのろと進み、1つは谷から跳ね出し、1つは底まで転がり落ちます。違いは歩幅の大きさだけで、しかもどのボールにも丘は見えません。この動画を見終わるころには、モデルが地形の全体を見られないまま、損失がいちばん低いところをどう見つけるのかがわかります。<br>前回の2つのつまみを、高さが損失になる地図に変えます。足もとの地面がどちらへ傾いているかを感じ取り（これが勾配です）、逆向きに一歩進みます。学習率が小さすぎる場合、ちょうどよい場合、大きすぎる場合の3つも比べます。次に、1歩ごとに、架空のタイピング練習者30人のうち5人だけを使う方法（確率的勾配降下法）を試し、でこぼこの地形ではボールが小さなくぼみ（局所最小値）にはまってしまうこともあるのを見ます。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>1つの丘に3つのボール</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=25" data-t="25" rel="noopener"><span class="t">0:25</span>損失の地形</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>傾きを感じ取る</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=126" data-t="126" rel="noopener"><span class="t">2:06</span>歩幅はどれくらい？</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=168" data-t="168" rel="noopener"><span class="t">2:48</span>1歩ごとにランダムなひとにぎり</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=206" data-t="206" rel="noopener"><span class="t">3:26</span>でこぼこの地形</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=226" data-t="226" rel="noopener"><span class="t">3:46</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>同じ丘の上に、ボールが3つ。1つはのろのろ進み、1つは谷から飛び出し、1つは底まで転がり落ちます。違いは、一歩の大きさだけ。しかも、どのボールにも、この丘は見えていません。今日は勾配降下法。モデルが小さな一歩ずつ、底を見つける方法を見ていきます。</p>
+        <p>前回、私たちの線には、傾きと切片という2つのつまみがありました。2つのつまみの設定は、1本の線であり、地図上の1か所でもあります。すべての場所に高さをつけます。その線の損失です。悪い線は高い所に、いい線は低い所にあります。直線の場合、この地形はなめらかなお椀の形です。細長い谷で、いちばん低い点はちょうど1つだけです。式があれば、そこへ一直線に行けます。でも、式がないふりをしましょう。私たちは濃い霧の中の、丘の斜面に立っています。</p>
+        <p>底は見えません。でも、足元の地面がどちらへ傾いているかは、感じ取れます。数で言うと、各つまみをほんの少し動かして、損失がどれだけ速く上がるか下がるかを見ます。その答えをまとめたものが、勾配です。勾配は、いちばん急な上り坂の向きを指します。そこで逆向き、つまり下り坂へ小さく一歩進み、もう一度足元を感じ取ります。一歩ずつ、ボールは転がり落ち、左の線も所定の位置に収まります。前回の式が示した位置と、ぴったり同じです。底に近づくほど、歩幅が短くなることに注目してください。地面が平らになるので勾配が小さくなり、一歩も小さくなるのです。つまみが2つなら、勾配は簡単に求まります。ニューラルネットワークにはつまみが何百万個もあり、そのためのコツは第10話で扱います。</p>
+        <p>一歩の大きさはどれくらいでしょう。学習率という数で決まり、これがとても大切です。小さすぎると、ボールはのろのろ進みます。向きは合っているのに、たどり着くまでにとても長い時間がかかります。大きすぎると、行きすぎます。谷の向こう側へ跳び、元より高い所に着地して、跳ぶたびにどんどん高くなります。ちょうどいいと、素早く滑り降りて、底で落ち着きます。完璧な値を教えてくれるルールはありません。実際には、いくつか試して、一歩ごとに損失を見守ります。</p>
+        <p>このデータは30人分です。実際のデータには何百万もの例があり、一歩ごとにそのすべてを調べていたら遅すぎます。そこで、一歩ごとに、ランダムに選んだ少数だけを見ます。感じ取る傾きは毎回少しずれるので、道筋はふらつきます。一歩あたりの手間はずっと少なく、それでもボールは底の近くにたどり着きます。これが確率的勾配降下法です。「確率的」とは、ランダムという意味です。</p>
+        <p>最後にもう1つ。このお椀の底は1つだけです。もっと大きなモデルの地形は凸凹で、小さなくぼみだらけです。そこでは、ボールが、いちばん低くはない小さなくぼみに収まってしまうことがあります。これが局所最小値です。</p>
+        <p>勾配降下法とは、傾きを感じ取り、下り坂へ小さく一歩進み、損失が下がらなくなるまで繰り返すことです。次回は、イエスかノーか。数を予測する代わりに、モデルは合計を0から1の間の確率に押し込めます。また次回。</p>
+        </div>
+        <p class="ep-close">次回：分類。モデルがスコアを、0から1のあいだの確率に押し込める方法です。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../02/ja/"><span>前の回 · 第2話</span><b>最適な直線を引く：線形回帰と損失</b></a><div class="ep-pg next soon"><span>次の回</span><b>第4話は <time datetime="2026-12-10T21:00:00+08:00" data-at="2026-12-10T21:00:00+08:00" data-fmt="when">12-10 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

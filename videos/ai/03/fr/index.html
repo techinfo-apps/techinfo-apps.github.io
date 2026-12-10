@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dans le brouillard : la descente de gradient — D&#x27;une ligne droite à un modèle de langage #3</title>
+<meta name="description" content="Trois billes sur la même colline : l&#x27;une avance à petits pas, l&#x27;autre est éjectée de la vallée en rebondissant, et la dernière roule jusqu&#x27;au fond. La seule différence, c&#x27;est la taille de leurs pas, et aucune ne voit la colline. À la fin de cette vidéo, vous saurez comment un modèle trouve la perte la plus basse sans jamais voir tout le paysage. Nous transformons les deux boutons de réglage de l&#x27;épisode précédent en une carte où la hauteur est la perte, nous sentons de quel côté le sol penche sous nos pieds (le gradient) et nous faisons un pas dans l&#x27;autre sens, puis nous comparons trois taux d&#x27;apprentissage : trop petit, juste bien, trop grand. Ensuite, chaque pas ne regarde que 5 des 30 personnes inventées qui s&#x27;exercent à la frappe (descente de gradient stochastique), et nous voyons comment un terrain bosselé peut piéger une bille dans un petit creux, un minimum local.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/03/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/03/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/03/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/03/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/03/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/03/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/03/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/03/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/03/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Dans le brouillard : la descente de gradient — D&#x27;une ligne droite à un modèle de langage #3">
+<meta property="og:description" content="Trois billes sur la même colline : l&#x27;une avance à petits pas, l&#x27;autre est éjectée de la vallée en rebondissant, et la dernière roule jusqu&#x27;au fond. La seule différence, c&#x27;est la taille de leurs pas, et aucune ne voit la colline. À la fin de cette vidéo, vous saurez comment un modèle trouve la perte la plus basse sans jamais voir tout le paysage. Nous transformons les deux boutons de réglage de l&#x27;épisode précédent en une carte où la hauteur est la perte, nous sentons de quel côté le sol penche sous nos pieds (le gradient) et nous faisons un pas dans l&#x27;autre sens, puis nous comparons trois taux d&#x27;apprentissage : trop petit, juste bien, trop grand. Ensuite, chaque pas ne regarde que 5 des 30 personnes inventées qui s&#x27;exercent à la frappe (descente de gradient stochastique), et nous voyons comment un terrain bosselé peut piéger une bille dans un petit creux, un minimum local.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-03.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/03/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Dans le brouillard : la descente de gradient", "description": "Trois billes sur la même colline : l'une avance à petits pas, l'autre est éjectée de la vallée en rebondissant, et la dernière roule jusqu'au fond. La seule différence, c'est la taille de leurs pas, et aucune ne voit la colline. À la fin de cette vidéo, vous saurez comment un modèle trouve la perte la plus basse sans jamais voir tout le paysage. Nous transformons les deux boutons de réglage de l'épisode précédent en une carte où la hauteur est la perte, nous sentons de quel côté le sol penche sous nos pieds (le gradient) et nous faisons un pas dans l'autre sens, puis nous comparons trois taux d'apprentissage : trop petit, juste bien, trop grand. Ensuite, chaque pas ne regarde que 5 des 30 personnes inventées qui s'exercent à la frappe (descente de gradient stochastique), et nous voyons comment un terrain bosselé peut piéger une bille dans un petit creux, un minimum local.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-03.webp"], "uploadDate": "2026-12-09T21:00:00+08:00", "duration": "PT4M6S", "embedUrl": "https://www.youtube.com/embed/_0FcYSdgFac", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 3</p>
+      <h1 class="ep-title">Dans le brouillard : la descente de gradient</h1>
+      <div class="vplayer" data-yt="_0FcYSdgFac" data-title="Dans le brouillard : la descente de gradient">
+        <button type="button" class="vplay" aria-label="Lire: Dans le brouillard : la descente de gradient">
+          <img src="../../../../assets/img/videos/ai-03.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_0FcYSdgFac" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Trois billes sur la même colline : l&#x27;une avance à petits pas, l&#x27;autre est éjectée de la vallée en rebondissant, et la dernière roule jusqu&#x27;au fond. La seule différence, c&#x27;est la taille de leurs pas, et aucune ne voit la colline. À la fin de cette vidéo, vous saurez comment un modèle trouve la perte la plus basse sans jamais voir tout le paysage.<br>Nous transformons les deux boutons de réglage de l&#x27;épisode précédent en une carte où la hauteur est la perte, nous sentons de quel côté le sol penche sous nos pieds (le gradient) et nous faisons un pas dans l&#x27;autre sens, puis nous comparons trois taux d&#x27;apprentissage : trop petit, juste bien, trop grand. Ensuite, chaque pas ne regarde que 5 des 30 personnes inventées qui s&#x27;exercent à la frappe (descente de gradient stochastique), et nous voyons comment un terrain bosselé peut piéger une bille dans un petit creux, un minimum local.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Trois billes sur une colline</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=25" data-t="25" rel="noopener"><span class="t">0:25</span>Le paysage de la perte</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>Sentir la pente</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=126" data-t="126" rel="noopener"><span class="t">2:06</span>Quelle taille de pas ?</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=168" data-t="168" rel="noopener"><span class="t">2:48</span>Une poignée au hasard à chaque pas</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=206" data-t="206" rel="noopener"><span class="t">3:26</span>Un terrain bosselé</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=226" data-t="226" rel="noopener"><span class="t">3:46</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Trois billes sur la même colline. L&#x27;une avance à pas lents, une autre rebondit hors de la vallée, et la dernière roule jusqu&#x27;au fond. La seule différence, c&#x27;est la taille de leurs pas. Et aucune ne voit la colline. Aujourd&#x27;hui : la descente de gradient, ou comment un modèle trouve le fond, un petit pas à la fois.</p>
+        <p>La dernière fois, notre droite avait deux boutons : la pente et l&#x27;ordonnée à l&#x27;origine. Chaque réglage des deux boutons donne une droite, et un point sur une carte. Donnons à chaque point une hauteur : la perte de sa droite. Les mauvaises droites sont en haut. Les bonnes, en bas. Pour une droite, le paysage est un bol lisse : une longue vallée avec un seul point le plus bas. Une formule pourrait nous y mener tout droit. Faisons maintenant comme si nous n&#x27;en avions pas, et que nous étions sur le flanc de la colline, dans un épais brouillard.</p>
+        <p>Vous ne voyez pas le fond. Mais vous sentez de quel côté le sol penche, juste sous vos pieds. En chiffres : tournez chaque bouton d&#x27;un tout petit peu, et regardez à quelle vitesse la perte monte ou descend. Ensemble, ces réponses forment le gradient. Le gradient pointe vers la montée la plus raide. Alors faites un petit pas dans le sens opposé, vers le bas, puis sentez de nouveau le sol. Pas après pas, la bille roule vers le bas, et la droite de gauche se met en place, exactement là où la formule de l&#x27;épisode précédent l&#x27;avait placée. Remarquez que les pas raccourcissent près du fond. Le sol s&#x27;aplatit, donc le gradient diminue, et chaque pas aussi. Avec deux boutons, le gradient est facile à calculer. Un réseau de neurones en a des millions, et l&#x27;astuce pour cela, c&#x27;est l&#x27;épisode 10.</p>
+        <p>Quelle taille fait chaque pas ? Un nombre appelé taux d&#x27;apprentissage en décide, et il est important. Trop petit, et la bille avance à pas de fourmi. Elle va dans la bonne direction, mais mettrait un temps fou à arriver. Trop grand, et elle dépasse le but. Elle saute de l&#x27;autre côté de la vallée, retombe plus haut, et rebondit plus haut à chaque fois. Juste comme il faut, et elle glisse vite vers le bas avant de se stabiliser au fond. Aucune règle ne donne la valeur parfaite. En pratique, on en essaie quelques-unes, et on surveille la perte après chaque pas.</p>
+        <p>Nos données comptent trente personnes. Des données réelles peuvent contenir des millions d&#x27;exemples, et les parcourir tous avant chaque pas est lent. Alors chaque pas ne regarde qu&#x27;une petite poignée prise au hasard. L&#x27;inclinaison perçue est un peu faussée à chaque fois, donc le chemin zigzague. Chaque pas coûte bien moins cher, et la bille finit quand même près du fond. C&#x27;est la descente de gradient stochastique : « stochastique » veut simplement dire aléatoire.</p>
+        <p>Une dernière chose. Notre bol n&#x27;a qu&#x27;un seul fond. Les modèles plus grands ont des paysages accidentés, pleins de petits creux. Là, la bille peut se poser dans un petit creux qui n&#x27;est pas le point le plus bas. C&#x27;est ce qu&#x27;on appelle un minimum local.</p>
+        <p>La descente de gradient : sentir l&#x27;inclinaison, faire un petit pas vers le bas, et recommencer, jusqu&#x27;à ce que la perte cesse de baisser. La prochaine fois : oui ou non. Au lieu de prédire un nombre, le modèle écrase sa somme en une probabilité comprise entre zéro et un. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : la classification, où un modèle écrase son score en une probabilité entre zéro et un.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../02/fr/"><span>Précédent · Épisode 2</span><b>La meilleure droite : régression linéaire et perte</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 4 sort le <time datetime="2026-12-10T21:00:00+08:00" data-at="2026-12-10T21:00:00+08:00" data-fmt="when">12-10 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

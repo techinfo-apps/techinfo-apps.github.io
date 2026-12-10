@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>안개 속 내리막길: 경사 하강법 — 직선 하나에서 언어 모델까지 #3</title>
+<meta name="description" content="같은 언덕 위의 공 세 개. 하나는 느릿느릿 기어가고, 하나는 골짜기 밖으로 튕겨 나가고, 하나는 바닥까지 굴러 내려가요. 다른 점은 걸음 크기뿐이고, 어느 공도 언덕 전체를 보지 못해요. 이 영상을 다 보고 나면, 모델이 전체 지형을 보지 못하면서도 가장 낮은 손실을 어떻게 찾는지 알게 돼요. 지난 화의 노브 두 개를 높이가 손실인 지도로 바꾸고, 발밑의 땅이 어느 쪽으로 기울었는지 느껴서(이것이 경사예요) 반대쪽으로 한 걸음 내디뎌요. 그리고 학습률이 너무 작을 때, 딱 알맞을 때, 너무 클 때를 비교해요. 이어서 한 걸음마다 지어낸 타자 연습자 30명 중 5명만 보는 방법(확률적 경사 하강법)을 써 보고, 울퉁불퉁한 지형에서는 공이 작은 구덩이, 즉 지역 최솟값에 갇힐 수 있다는 것도 살펴봐요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/03/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/03/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/03/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/03/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/03/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/03/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/03/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/03/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/03/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="안개 속 내리막길: 경사 하강법 — 직선 하나에서 언어 모델까지 #3">
+<meta property="og:description" content="같은 언덕 위의 공 세 개. 하나는 느릿느릿 기어가고, 하나는 골짜기 밖으로 튕겨 나가고, 하나는 바닥까지 굴러 내려가요. 다른 점은 걸음 크기뿐이고, 어느 공도 언덕 전체를 보지 못해요. 이 영상을 다 보고 나면, 모델이 전체 지형을 보지 못하면서도 가장 낮은 손실을 어떻게 찾는지 알게 돼요. 지난 화의 노브 두 개를 높이가 손실인 지도로 바꾸고, 발밑의 땅이 어느 쪽으로 기울었는지 느껴서(이것이 경사예요) 반대쪽으로 한 걸음 내디뎌요. 그리고 학습률이 너무 작을 때, 딱 알맞을 때, 너무 클 때를 비교해요. 이어서 한 걸음마다 지어낸 타자 연습자 30명 중 5명만 보는 방법(확률적 경사 하강법)을 써 보고, 울퉁불퉁한 지형에서는 공이 작은 구덩이, 즉 지역 최솟값에 갇힐 수 있다는 것도 살펴봐요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-03.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/03/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "안개 속 내리막길: 경사 하강법", "description": "같은 언덕 위의 공 세 개. 하나는 느릿느릿 기어가고, 하나는 골짜기 밖으로 튕겨 나가고, 하나는 바닥까지 굴러 내려가요. 다른 점은 걸음 크기뿐이고, 어느 공도 언덕 전체를 보지 못해요. 이 영상을 다 보고 나면, 모델이 전체 지형을 보지 못하면서도 가장 낮은 손실을 어떻게 찾는지 알게 돼요. 지난 화의 노브 두 개를 높이가 손실인 지도로 바꾸고, 발밑의 땅이 어느 쪽으로 기울었는지 느껴서(이것이 경사예요) 반대쪽으로 한 걸음 내디뎌요. 그리고 학습률이 너무 작을 때, 딱 알맞을 때, 너무 클 때를 비교해요. 이어서 한 걸음마다 지어낸 타자 연습자 30명 중 5명만 보는 방법(확률적 경사 하강법)을 써 보고, 울퉁불퉁한 지형에서는 공이 작은 구덩이, 즉 지역 최솟값에 갇힐 수 있다는 것도 살펴봐요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-03.webp"], "uploadDate": "2026-12-09T21:00:00+08:00", "duration": "PT4M6S", "embedUrl": "https://www.youtube.com/embed/_0FcYSdgFac", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 3편</p>
+      <h1 class="ep-title">안개 속 내리막길: 경사 하강법</h1>
+      <div class="vplayer" data-yt="_0FcYSdgFac" data-title="안개 속 내리막길: 경사 하강법">
+        <button type="button" class="vplay" aria-label="재생: 안개 속 내리막길: 경사 하강법">
+          <img src="../../../../assets/img/videos/ai-03.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_0FcYSdgFac" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">같은 언덕 위의 공 세 개. 하나는 느릿느릿 기어가고, 하나는 골짜기 밖으로 튕겨 나가고, 하나는 바닥까지 굴러 내려가요. 다른 점은 걸음 크기뿐이고, 어느 공도 언덕 전체를 보지 못해요. 이 영상을 다 보고 나면, 모델이 전체 지형을 보지 못하면서도 가장 낮은 손실을 어떻게 찾는지 알게 돼요.<br>지난 화의 노브 두 개를 높이가 손실인 지도로 바꾸고, 발밑의 땅이 어느 쪽으로 기울었는지 느껴서(이것이 경사예요) 반대쪽으로 한 걸음 내디뎌요. 그리고 학습률이 너무 작을 때, 딱 알맞을 때, 너무 클 때를 비교해요. 이어서 한 걸음마다 지어낸 타자 연습자 30명 중 5명만 보는 방법(확률적 경사 하강법)을 써 보고, 울퉁불퉁한 지형에서는 공이 작은 구덩이, 즉 지역 최솟값에 갇힐 수 있다는 것도 살펴봐요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>한 언덕 위의 공 세 개</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=25" data-t="25" rel="noopener"><span class="t">0:25</span>손실 지형</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=65" data-t="65" rel="noopener"><span class="t">1:05</span>경사를 느껴 보기</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=126" data-t="126" rel="noopener"><span class="t">2:06</span>한 걸음을 얼마나 크게?</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=168" data-t="168" rel="noopener"><span class="t">2:48</span>한 걸음마다 무작위로 한 줌</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=206" data-t="206" rel="noopener"><span class="t">3:26</span>울퉁불퉁한 지형</a></li>
+        <li><a href="https://youtu.be/_0FcYSdgFac?t=226" data-t="226" rel="noopener"><span class="t">3:46</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>같은 언덕 위에 공이 세 개 있어요. 하나는 느릿느릿 기어가고, 하나는 골짜기 밖으로 튕겨 나가고, 하나는 바닥까지 굴러 내려가요. 다른 점은 한 걸음의 크기뿐이에요. 게다가 어느 공도 언덕이 보이지 않아요. 오늘은 경사 하강법이에요. 모델이 한 걸음씩 조금씩 바닥을 찾는 방법이죠.</p>
+        <p>지난 화에서 우리 직선에는 노브가 두 개 있었어요. 기울기와 절편이요. 두 노브를 어떻게 맞추든 그건 직선 하나이자, 지도 위의 한 지점이에요. 모든 지점에 높이를 줘요. 그 직선의 손실이에요. 나쁜 직선은 높은 곳에, 좋은 직선은 낮은 곳에 있어요. 직선의 경우, 이 지형은 매끄러운 그릇 모양이에요. 길쭉한 골짜기에 가장 낮은 점이 딱 하나 있어요. 공식이 있으면 곧장 거기로 갈 수 있어요. 이제 공식이 없다고 해 봐요. 우리는 짙은 안개 속 언덕 비탈에 서 있어요.</p>
+        <p>바닥은 보이지 않아요. 하지만 발밑의 땅이 어느 쪽으로 기울었는지는 느낄 수 있어요. 숫자로 말하면, 노브를 하나씩 아주 조금 돌려 보고, 손실이 얼마나 빨리 오르거나 내리는지 봐요. 그 답을 모두 합친 것이 경사예요. 경사는 가장 가파른 오르막 방향을 가리켜요. 그러니 반대 방향, 내리막으로 한 걸음 작게 내딛고, 다시 땅을 느껴 봐요. 한 걸음씩, 공은 굴러 내려가고 왼쪽 직선도 제자리를 찾아가요. 지난 화의 공식이 알려 준 바로 그 자리예요. 바닥에 가까워질수록 걸음이 짧아지는 걸 보세요. 땅이 평평해져서 경사가 작아지고, 한 걸음도 따라서 작아져요. 노브가 두 개면 경사는 쉽게 구해요. 신경망에는 노브가 수백만 개 있고, 그 요령은 10화에서 다뤄요.</p>
+        <p>한 걸음은 얼마나 클까요? 학습률이라는 숫자가 정하고, 이게 아주 중요해요. 너무 작으면 공은 느릿느릿 기어가요. 방향은 맞지만 도착하려면 아주 오래 걸려요. 너무 크면 지나쳐 버려요. 골짜기 건너편으로 뛰어올라 더 높은 곳에 떨어지고, 튕길 때마다 점점 더 높이 튕겨요. 딱 알맞으면 빠르게 미끄러져 내려가서 바닥에 자리 잡아요. 완벽한 값을 알려 주는 규칙은 없어요. 실제로는 몇 가지를 시험해 보고, 한 걸음마다 손실을 지켜봐요.</p>
+        <p>우리 데이터는 30명이에요. 실제 데이터에는 예시가 수백만 개 있을 수 있고, 한 걸음마다 전부 훑어보면 너무 느려요. 그래서 한 걸음마다 무작위로 뽑은 소수만 봐요. 느끼는 경사가 매번 조금씩 어긋나서, 길이 흔들려요. 한 걸음이 훨씬 가벼워지고, 공은 그래도 바닥 근처에 도착해요. 이게 확률적 경사 하강법이에요. &#x27;확률적&#x27;은 그냥 무작위라는 뜻이에요.</p>
+        <p>마지막으로 하나 더요. 우리 그릇에는 바닥이 하나뿐이에요. 더 큰 모델의 지형은 울퉁불퉁하고 작은 웅덩이가 가득해요. 거기서는 공이 가장 낮지 않은 작은 웅덩이에 자리 잡을 수 있어요. 이걸 지역 최솟값이라고 해요.</p>
+        <p>경사 하강법이란, 경사를 느끼고, 내리막으로 한 걸음 작게 내딛고, 손실이 더는 줄지 않을 때까지 되풀이하는 거예요. 다음 화는 &#x27;예, 아니오&#x27;예요. 숫자를 예측하는 대신, 모델이 합계를 0과 1 사이의 확률로 눌러 담아요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 분류, 모델이 점수를 0과 1 사이의 확률로 바꾸는 방법이에요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../02/ko/"><span>이전 편 · 2편</span><b>가장 알맞은 선 긋기: 선형 회귀와 손실</b></a><div class="ep-pg next soon"><span>다음 편</span><b>4편은 <time datetime="2026-12-10T21:00:00+08:00" data-at="2026-12-10T21:00:00+08:00" data-fmt="when">12-10 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
