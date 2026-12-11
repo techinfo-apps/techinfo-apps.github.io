@@ -405,6 +405,9 @@ details p { margin: 12px 0 0; color: var(--fg-2); }
 .mac-window .bar i + i + i { background: #28c840; }
 .mac-window .screen { position: relative; aspect-ratio: 780 / 680; background: #ececec; }
 .mac-window .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mac-window.wide { background: #0a1420; }
+.mac-window.wide .bar { background: #1e2024; border-bottom-color: rgba(255,255,255,.08); }
+.mac-window.wide .screen { aspect-ratio: 16 / 9; background: #040c16; }
 .sw-stage { position: relative; width: min(760px, 90vw); margin: 56px auto 0; }
 .sw-stage .halo { position: absolute; inset: 6% 0 -4%; border-radius: 50%; z-index: 0; pointer-events: none;
   background: radial-gradient(closest-side, rgba(46,203,192,.32), rgba(43,107,234,.16) 60%, transparent); filter: blur(28px); }
@@ -447,7 +450,9 @@ details p { margin: 12px 0 0; color: var(--fg-2); }
   .reveal, .rise, .combo .phone { opacity: 1 !important; transform: none !important; transition: none !important; }
   .scene { height: auto !important; --p: 1 !important; }
   .scene .stick { position: relative; height: auto; padding: 60px 0; }
-  .uc-hero .copy { position: relative; top: 0; }
+  .uc-hero .copy { position: relative; top: 0; opacity: 1 !important; transform: none !important; }
+  .uc-hero .copy .lead { opacity: 1 !important; }
+  .uc-ask[data-step="3"] .tap-allow { animation: none; }
   .uc-hero .stage { margin-top: 30px; }
   .uc-hero .after { position: relative; top: 0; margin-top: 30px; }
   .steps li { opacity: 1; color: var(--fg); }
