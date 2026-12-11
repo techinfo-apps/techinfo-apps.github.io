@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>是還是不是：分類與決策邊界 — 從一條直線到大型語言模型 #4</title>
+<meta name="description" content="還記得第 1 集那些虛構的郵件嗎？這回，圖上每個位置都上了色：落在這裡的郵件，有多大機率是垃圾郵件。顏色深就是有把握，顏色淡就是拿不準，正中間對半開的地方，是一條直線。看完這支影片，你就會知道模型怎麼把加權總和變成機率，還有為什麼它的決策邊界永遠是一條直線。 我們把第 1 集那條線拆開，看看它到底在算什麼：加權總和，再送進一條 S 形曲線（sigmoid）。我們會弄明白，為什麼在叫做交叉熵的損失之下，有把握卻答錯的代價最大；看著顏色一點一點流到該在的地方，160 封訓練郵件裡答錯的從 41 封降到 7 封；最後認識 softmax：答案不只兩種時，它會把分數變成機率。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/04/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/04/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/04/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/04/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/04/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/04/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/04/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/04/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/04/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="是還是不是：分類與決策邊界 — 從一條直線到大型語言模型 #4">
+<meta property="og:description" content="還記得第 1 集那些虛構的郵件嗎？這回，圖上每個位置都上了色：落在這裡的郵件，有多大機率是垃圾郵件。顏色深就是有把握，顏色淡就是拿不準，正中間對半開的地方，是一條直線。看完這支影片，你就會知道模型怎麼把加權總和變成機率，還有為什麼它的決策邊界永遠是一條直線。 我們把第 1 集那條線拆開，看看它到底在算什麼：加權總和，再送進一條 S 形曲線（sigmoid）。我們會弄明白，為什麼在叫做交叉熵的損失之下，有把握卻答錯的代價最大；看著顏色一點一點流到該在的地方，160 封訓練郵件裡答錯的從 41 封降到 7 封；最後認識 softmax：答案不只兩種時，它會把分數變成機率。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-04.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/04/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "是還是不是：分類與決策邊界", "description": "還記得第 1 集那些虛構的郵件嗎？這回，圖上每個位置都上了色：落在這裡的郵件，有多大機率是垃圾郵件。顏色深就是有把握，顏色淡就是拿不準，正中間對半開的地方，是一條直線。看完這支影片，你就會知道模型怎麼把加權總和變成機率，還有為什麼它的決策邊界永遠是一條直線。 我們把第 1 集那條線拆開，看看它到底在算什麼：加權總和，再送進一條 S 形曲線（sigmoid）。我們會弄明白，為什麼在叫做交叉熵的損失之下，有把握卻答錯的代價最大；看著顏色一點一點流到該在的地方，160 封訓練郵件裡答錯的從 41 封降到 7 封；最後認識 softmax：答案不只兩種時，它會把分數變成機率。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-04.webp"], "uploadDate": "2026-12-10T21:00:00+08:00", "duration": "PT4M10S", "embedUrl": "https://www.youtube.com/embed/y-3zW86zHx4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一條直線到大型語言模型 · 第 4 集</p>
+      <h1 class="ep-title">是還是不是：分類與決策邊界</h1>
+      <div class="vplayer" data-yt="y-3zW86zHx4" data-title="是還是不是：分類與決策邊界">
+        <button type="button" class="vplay" aria-label="播放: 是還是不是：分類與決策邊界">
+          <img src="../../../../assets/img/videos/ai-04.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/y-3zW86zHx4" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">還記得第 1 集那些虛構的郵件嗎？這回，圖上每個位置都上了色：落在這裡的郵件，有多大機率是垃圾郵件。顏色深就是有把握，顏色淡就是拿不準，正中間對半開的地方，是一條直線。看完這支影片，你就會知道模型怎麼把加權總和變成機率，還有為什麼它的決策邊界永遠是一條直線。<br>我們把第 1 集那條線拆開，看看它到底在算什麼：加權總和，再送進一條 S 形曲線（sigmoid）。我們會弄明白，為什麼在叫做交叉熵的損失之下，有把握卻答錯的代價最大；看著顏色一點一點流到該在的地方，160 封訓練郵件裡答錯的從 41 封降到 7 封；最後認識 softmax：答案不只兩種時，它會把分數變成機率。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>是還是不是？</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>從分數到機率</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=101" data-t="101" rel="noopener"><span class="t">1:41</span>決策邊界</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=149" data-t="149" rel="noopener"><span class="t">2:29</span>交叉熵</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=200" data-t="200" rel="noopener"><span class="t">3:20</span>不只兩種答案</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=230" data-t="230" rel="noopener"><span class="t">3:50</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>還記得這些郵件嗎？這次，圖上的每個位置都有顏色：落在那裡的郵件，有多大機率是垃圾郵件。顏色深，代表有把握；顏色淺，代表沒把握。正中間五五對半的地方，有一條直線。今天要講：分類，以及模型怎麼把加權總和變成機率。</p>
+        <p>第 1 集裡，有一條線學會了把這些郵件分開。今天我們來把它拆開，看看它到底在算什麼。拿一封郵件來看。把它的連結數乘上一個旋鈕，驚嘆號數乘上另一個，再加上第三個。這樣就得到一個分數。那兩個乘數叫做權重，加上去的那個數叫做偏差（bias）。合在一起，就是加權總和。分數可以是任何數字：越像垃圾郵件，分數就是越大的正數；越像正常郵件，就是越大的負數。但我們要的是機率，介於 0 和 1 之間。所以我們讓分數通過一條 S 形曲線。很大的正分數，出來會接近 1；很大的負分數，會接近 0；剛好是 0 的分數，出來就是二分之一。這條曲線叫做 sigmoid。整個模型的名字有點怪，叫邏輯迴歸，但它回答的是「是」或「不是」。</p>
+        <p>現在替圖上的每個位置都算出機率，並且上色。這就是你一開始看到的背景。機率剛好是二分之一的地方，分數就是 0。那是一條直線：決策邊界。在一邊，模型說是垃圾郵件；在另一邊，說是正常郵件。離這條線越遠，它就越有把握。因為分數是加權總和，所以這條邊界永遠是一條直線。記住這個小模型。到了第 8 集，它會換上新名字回來，叫做神經元，而那條直線會變成一個問題。</p>
+        <p>要訓練它，我們又需要一個損失。對機率來說，常用的那種只看一件事：模型給正確答案的機率。如果那個機率接近 1，損失就幾乎是 0。當它往 0 掉，損失就會暴衝上去。所以有把握卻答錯，代價最大。少數幾個很有自信的錯誤，就佔了總損失的一大塊。這種損失叫做交叉熵。接著用第 3 集的梯度下降來轉動旋鈕，讓它變小。一步一步，線慢慢移動，顏色也流向它該在的位置。</p>
+        <p>如果答案不只兩種呢？比方說，每封郵件不是垃圾郵件，就是工作信件，或是私人信件。那麼每個類別都有自己的加權總和，自己的分數。一個叫 softmax 的函數，會把這些分數變成加起來剛好是 1 的機率。分數最高的拿到最大的份額，但每個類別都會分到一點。之後語言模型挑選下一個詞的時候，還會再遇到 softmax。</p>
+        <p>分類，一句話說完：加權總和，經過 S 形曲線壓成機率，再以二分之一為界。下一集：兩種更老的方法，完全不用加權總和。問問最近的範例，或是問幾個是非題。下集見。</p>
+        </div>
+        <p class="ep-close">下一集：最近鄰和決策樹，兩種老方法，完全不用加權總和。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../03/zh-tw/"><span>上一集 · 第 3 集</span><b>霧裡下山：梯度下降</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 5 集 <time datetime="2026-12-11T21:00:00+08:00" data-at="2026-12-11T21:00:00+08:00" data-fmt="when">12-11 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

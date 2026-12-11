@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>맞을까, 아닐까: 분류와 결정 경계 — 직선 하나에서 언어 모델까지 #4</title>
+<meta name="description" content="1화의 지어낸 이메일을 기억하시나요? 이번에는 차트의 모든 자리에 색이 칠해져요. 그 자리에 있는 이메일이 스팸일 가능성이 얼마나 되는지를 나타내요. 색이 진하면 확신이 있다는 뜻이고, 연하면 잘 모르겠다는 뜻이에요. 그리고 정확히 반반인 한가운데에는 직선이 하나 지나가요. 이 영상을 다 보고 나면, 모델이 가중합을 확률로 바꾸는 방법과 결정 경계가 왜 늘 직선인지 알게 돼요. 1화에서 본 선을 열어서 그 안에서 실제로 무엇을 계산하는지 살펴봐요. 가중합을 S자 곡선(시그모이드)에 통과시키는 거예요. 교차 엔트로피라는 손실에서는 확신하면서 틀렸을 때 대가가 가장 크다는 것을 배우고, 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄어들면서 색이 제자리로 흘러가는 모습을 보고, 답이 둘보다 많을 때 점수를 확률로 바꿔 주는 소프트맥스도 만나요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/04/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/04/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/04/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/04/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/04/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/04/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/04/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/04/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/04/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="맞을까, 아닐까: 분류와 결정 경계 — 직선 하나에서 언어 모델까지 #4">
+<meta property="og:description" content="1화의 지어낸 이메일을 기억하시나요? 이번에는 차트의 모든 자리에 색이 칠해져요. 그 자리에 있는 이메일이 스팸일 가능성이 얼마나 되는지를 나타내요. 색이 진하면 확신이 있다는 뜻이고, 연하면 잘 모르겠다는 뜻이에요. 그리고 정확히 반반인 한가운데에는 직선이 하나 지나가요. 이 영상을 다 보고 나면, 모델이 가중합을 확률로 바꾸는 방법과 결정 경계가 왜 늘 직선인지 알게 돼요. 1화에서 본 선을 열어서 그 안에서 실제로 무엇을 계산하는지 살펴봐요. 가중합을 S자 곡선(시그모이드)에 통과시키는 거예요. 교차 엔트로피라는 손실에서는 확신하면서 틀렸을 때 대가가 가장 크다는 것을 배우고, 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄어들면서 색이 제자리로 흘러가는 모습을 보고, 답이 둘보다 많을 때 점수를 확률로 바꿔 주는 소프트맥스도 만나요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-04.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/04/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "맞을까, 아닐까: 분류와 결정 경계", "description": "1화의 지어낸 이메일을 기억하시나요? 이번에는 차트의 모든 자리에 색이 칠해져요. 그 자리에 있는 이메일이 스팸일 가능성이 얼마나 되는지를 나타내요. 색이 진하면 확신이 있다는 뜻이고, 연하면 잘 모르겠다는 뜻이에요. 그리고 정확히 반반인 한가운데에는 직선이 하나 지나가요. 이 영상을 다 보고 나면, 모델이 가중합을 확률로 바꾸는 방법과 결정 경계가 왜 늘 직선인지 알게 돼요. 1화에서 본 선을 열어서 그 안에서 실제로 무엇을 계산하는지 살펴봐요. 가중합을 S자 곡선(시그모이드)에 통과시키는 거예요. 교차 엔트로피라는 손실에서는 확신하면서 틀렸을 때 대가가 가장 크다는 것을 배우고, 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄어들면서 색이 제자리로 흘러가는 모습을 보고, 답이 둘보다 많을 때 점수를 확률로 바꿔 주는 소프트맥스도 만나요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-04.webp"], "uploadDate": "2026-12-10T21:00:00+08:00", "duration": "PT4M10S", "embedUrl": "https://www.youtube.com/embed/y-3zW86zHx4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 4편</p>
+      <h1 class="ep-title">맞을까, 아닐까: 분류와 결정 경계</h1>
+      <div class="vplayer" data-yt="y-3zW86zHx4" data-title="맞을까, 아닐까: 분류와 결정 경계">
+        <button type="button" class="vplay" aria-label="재생: 맞을까, 아닐까: 분류와 결정 경계">
+          <img src="../../../../assets/img/videos/ai-04.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/y-3zW86zHx4" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">1화의 지어낸 이메일을 기억하시나요? 이번에는 차트의 모든 자리에 색이 칠해져요. 그 자리에 있는 이메일이 스팸일 가능성이 얼마나 되는지를 나타내요. 색이 진하면 확신이 있다는 뜻이고, 연하면 잘 모르겠다는 뜻이에요. 그리고 정확히 반반인 한가운데에는 직선이 하나 지나가요. 이 영상을 다 보고 나면, 모델이 가중합을 확률로 바꾸는 방법과 결정 경계가 왜 늘 직선인지 알게 돼요.<br>1화에서 본 선을 열어서 그 안에서 실제로 무엇을 계산하는지 살펴봐요. 가중합을 S자 곡선(시그모이드)에 통과시키는 거예요. 교차 엔트로피라는 손실에서는 확신하면서 틀렸을 때 대가가 가장 크다는 것을 배우고, 훈련용 이메일 160통 중 틀린 것이 41통에서 7통으로 줄어들면서 색이 제자리로 흘러가는 모습을 보고, 답이 둘보다 많을 때 점수를 확률로 바꿔 주는 소프트맥스도 만나요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>맞을까, 아닐까?</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>점수에서 확률로</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=101" data-t="101" rel="noopener"><span class="t">1:41</span>결정 경계</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=149" data-t="149" rel="noopener"><span class="t">2:29</span>교차 엔트로피</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=200" data-t="200" rel="noopener"><span class="t">3:20</span>답이 둘보다 많을 때</a></li>
+        <li><a href="https://youtu.be/y-3zW86zHx4?t=230" data-t="230" rel="noopener"><span class="t">3:50</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>이 이메일들 기억나요? 이번에는 차트 위의 모든 자리에 색이 칠해져 있어요. 그 자리에 오는 이메일이 스팸일 가능성이 얼마나 되는지를 나타내요. 색이 진하면 확신한다는 뜻이고, 연하면 잘 모르겠다는 뜻이에요. 그리고 정확히 반반인 한가운데에는 직선이 하나 있어요. 오늘은 분류, 그리고 모델이 가중합을 확률로 바꾸는 방법을 알아봐요.</p>
+        <p>1화에서 직선 하나가 이 이메일들을 나누는 법을 배웠어요. 오늘은 그 안을 열어서 실제로 무엇을 계산하는지 볼게요. 이메일 한 통을 골라요. 링크 수에 노브 하나를 곱하고, 느낌표 수에 다른 노브를 곱한 다음, 세 번째 노브를 더해요. 그러면 점수가 나와요. 곱하는 두 수는 가중치, 더하는 수는 편향이라고 해요. 합쳐서 가중합이에요. 점수는 어떤 숫자든 될 수 있어요. 스팸처럼 보이는 메일은 큰 양수, 정상처럼 보이는 메일은 큰 음수가 나와요. 하지만 우리가 원하는 건 0과 1 사이의 확률이에요. 그래서 점수를 S자 모양 곡선에 통과시켜요. 큰 양수 점수는 1 가까이로 나와요. 큰 음수 점수는 0 가까이로 나오고요. 정확히 0인 점수는 2분의 1로 나와요. 이 곡선이 시그모이드예요. 모델 전체의 이름은 조금 이상한데, 로지스틱 회귀예요. 하지만 &#x27;예, 아니오&#x27;를 답하는 모델이에요.</p>
+        <p>이제 차트 위의 모든 자리에서 확률을 계산해서 색을 칠해요. 처음에 본 배경이 바로 이거예요. 확률이 정확히 2분의 1인 곳에서는 점수가 0이에요. 그게 직선이고, 결정 경계예요. 한쪽에서는 모델이 스팸이라고 말하고, 반대쪽에서는 정상이라고 말해요. 그리고 직선에서 멀수록 더 확신해요. 점수가 가중합이라서, 이 경계는 언제나 직선이에요. 이 작은 모델을 기억해 두세요. 8화에서 뉴런이라는 새 이름으로 돌아오고, 그때 이 직선이 문제가 돼요.</p>
+        <p>이걸 훈련하려면 다시 손실이 필요해요. 확률에는 흔히 쓰는 손실이 있는데, 딱 한 가지만 봐요. 정답에 준 확률이에요. 그 확률이 1에 가까우면 손실은 거의 없어요. 0으로 떨어질수록 손실은 치솟아요. 그래서 확신하고 틀리면 비용이 가장 커요. 자신 있게 틀린 몇 개가 전체 손실의 큰 몫을 차지해요. 이 손실을 교차 엔트로피라고 해요. 그다음 3화의 경사 하강법으로 노브를 돌려서 손실을 줄여요. 한 걸음씩 직선이 움직이고, 색이 알맞은 자리로 흘러가요.</p>
+        <p>답이 두 가지가 넘으면 어떨까요? 이메일이 스팸, 업무, 개인 중 하나라고 해 봐요. 그러면 클래스마다 자기만의 가중합, 자기만의 점수를 가져요. 소프트맥스라는 함수가 그 점수들을 합이 1인 확률로 바꿔요. 점수가 가장 큰 클래스가 가장 큰 몫을 가져가지만, 모든 클래스가 조금씩은 가져요. 언어 모델이 다음 단어를 고를 때 소프트맥스를 또 만나요.</p>
+        <p>분류를 한 줄로 말하면, 가중합을 S자 곡선에 통과시켜 확률로 누르고, 2분의 1을 기준으로 나누는 거예요. 다음 화에서는 가중합을 전혀 쓰지 않는 오래된 방법 두 가지를 알아봐요. 가장 가까운 예시에게 묻거나, 예·아니오 질문 몇 개를 던져요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 가중합을 전혀 쓰지 않는 오래된 두 가지 방법, 최근접 이웃과 결정 트리예요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../03/ko/"><span>이전 편 · 3편</span><b>안개 속 내리막길: 경사 하강법</b></a><div class="ep-pg next soon"><span>다음 편</span><b>5편은 <time datetime="2026-12-11T21:00:00+08:00" data-at="2026-12-11T21:00:00+08:00" data-fmt="when">12-11 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
