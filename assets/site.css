@@ -10,6 +10,7 @@
   --accent-a: #2ecbc0;
   --accent-b: #2b6bea;
   --accent: #1f7ae0;
+  --btn-bg: #146ce0; --btn-fg: #ffffff;
   --grad: linear-gradient(100deg, var(--accent-a), var(--accent-b));
   --nav-bg: rgba(251, 251, 253, .72);
   --radius: 28px;
@@ -20,12 +21,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #000; --bg-2: #0d0d0f; --fg: #f5f5f7; --fg-2: #a1a1a6;
-    --line: rgba(255, 255, 255, .14); --card: #141416; --accent: #49a6ff; --nav-bg: rgba(0, 0, 0, .66);
+    --line: rgba(255, 255, 255, .14); --card: #141416; --accent: #49a6ff; --btn-bg: #49a6ff; --btn-fg: #06121f; --nav-bg: rgba(0, 0, 0, .66);
   }
 }
 :root[data-theme="dark"] {
   --bg: #000; --bg-2: #0d0d0f; --fg: #f5f5f7; --fg-2: #a1a1a6;
-  --line: rgba(255, 255, 255, .14); --card: #141416; --accent: #49a6ff; --nav-bg: rgba(0, 0, 0, .66);
+  --line: rgba(255, 255, 255, .14); --card: #141416; --accent: #49a6ff; --btn-bg: #49a6ff; --btn-fg: #06121f; --nav-bg: rgba(0, 0, 0, .66);
 }
 :lang(zh-TW) { --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
 :lang(ja) { --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; }
@@ -45,7 +46,7 @@ a:hover { text-decoration: underline; }
 .muted { color: var(--fg-2); }
 
 /* Always-dark sections (hero scenes look like a product launch in both themes) */
-.dark { --bg: #000; --fg: #f5f5f7; --fg-2: #a1a1a6; --line: rgba(255,255,255,.14); --card: #141416; --accent: #49a6ff;
+.dark { --bg: #000; --fg: #f5f5f7; --fg-2: #a1a1a6; --line: rgba(255,255,255,.14); --card: #141416; --accent: #49a6ff; --btn-bg: #49a6ff; --btn-fg: #06121f;
   background: #000; color: #f5f5f7; }
 
 /* ---------- beta banner + nav ---------- */
@@ -81,10 +82,10 @@ a:hover { text-decoration: underline; }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 12px 22px; border-radius: 999px; font-size: 17px;
-  background: var(--accent); color: #fff; font-weight: 500;
+  background: var(--btn-bg); color: var(--btn-fg); font-weight: 500;
 }
 .btn:hover { text-decoration: none; filter: brightness(1.08); }
-.btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.btn.ghost { background: transparent; color: var(--btn-bg); box-shadow: inset 0 0 0 1px var(--btn-bg); }
 .link-more::after { content: " ›"; }
 
 /* ---------- headings ---------- */
@@ -161,7 +162,7 @@ a:hover { text-decoration: underline; }
 .app-id img { width: 56px; height: 56px; border-radius: 13px; }
 .app-id span { font-size: 21px; font-weight: 600; }
 .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px;
-  color: #fff; background: var(--grad); text-transform: uppercase; vertical-align: middle; }
+  color: #fff; background: linear-gradient(100deg, #0f766e, #1d5fd6); text-transform: uppercase; vertical-align: middle; }
 :lang(zh-CN) .badge, :lang(zh-TW) .badge, :lang(ja) .badge { text-transform: none; letter-spacing: .02em; }
 .combo { position: relative; width: min(920px, 92%); margin: 56px auto 0; }
 .combo .laptop { width: 78%; margin: 0 auto; }
