@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plus proches voisins et arbres de décision — D&#x27;une ligne droite à un modèle de langage #5</title>
+<meta name="description" content="Regardez ce graphique se couper en cases, une question à la fois, pendant qu&#x27;un arbre pousse ses branches à côté. Pas de sommes pondérées, pas de courbes en S : seulement des voisins et des questions, deux des plus anciennes façons dont une machine peut apprendre. À la fin de cette vidéo, vous saurez comment fonctionnent les plus proches voisins et les arbres de décision, où chacun se trompe, et pourquoi une forêt entière est plus stable qu&#x27;un seul arbre. Nous utilisons 150 plantes en pot inventées (eau par semaine, soleil par jour, plante épanouie ou fanée), nous laissons voter les k plantes les plus proches et nous comparons k = 1, 7 et 41 sur 1000 plantes nouvelles (89,0 %, 90,7 % et 89,4 % de réussite). Nous faisons pousser un arbre de décision avec la meilleure question à chaque étape, en commençant par « plus de 7,6 tasses d&#x27;eau ? », nous voyons qu&#x27;un arbre qui pousse jusqu&#x27;à ce que chaque case soit pure finit par apprendre ses plantes par cœur (100 % sur elles, 88,3 % sur les nouvelles), puis nous plantons une forêt de 50 arbres : si l&#x27;on remplace 15 plantes dans les données, la carte de la forêt change de 2,7 %, contre 6,2 % pour un arbre seul.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/05/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/05/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/05/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/05/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/05/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/05/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/05/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/05/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/05/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Plus proches voisins et arbres de décision — D&#x27;une ligne droite à un modèle de langage #5">
+<meta property="og:description" content="Regardez ce graphique se couper en cases, une question à la fois, pendant qu&#x27;un arbre pousse ses branches à côté. Pas de sommes pondérées, pas de courbes en S : seulement des voisins et des questions, deux des plus anciennes façons dont une machine peut apprendre. À la fin de cette vidéo, vous saurez comment fonctionnent les plus proches voisins et les arbres de décision, où chacun se trompe, et pourquoi une forêt entière est plus stable qu&#x27;un seul arbre. Nous utilisons 150 plantes en pot inventées (eau par semaine, soleil par jour, plante épanouie ou fanée), nous laissons voter les k plantes les plus proches et nous comparons k = 1, 7 et 41 sur 1000 plantes nouvelles (89,0 %, 90,7 % et 89,4 % de réussite). Nous faisons pousser un arbre de décision avec la meilleure question à chaque étape, en commençant par « plus de 7,6 tasses d&#x27;eau ? », nous voyons qu&#x27;un arbre qui pousse jusqu&#x27;à ce que chaque case soit pure finit par apprendre ses plantes par cœur (100 % sur elles, 88,3 % sur les nouvelles), puis nous plantons une forêt de 50 arbres : si l&#x27;on remplace 15 plantes dans les données, la carte de la forêt change de 2,7 %, contre 6,2 % pour un arbre seul.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-05.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/05/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Plus proches voisins et arbres de décision", "description": "Regardez ce graphique se couper en cases, une question à la fois, pendant qu'un arbre pousse ses branches à côté. Pas de sommes pondérées, pas de courbes en S : seulement des voisins et des questions, deux des plus anciennes façons dont une machine peut apprendre. À la fin de cette vidéo, vous saurez comment fonctionnent les plus proches voisins et les arbres de décision, où chacun se trompe, et pourquoi une forêt entière est plus stable qu'un seul arbre. Nous utilisons 150 plantes en pot inventées (eau par semaine, soleil par jour, plante épanouie ou fanée), nous laissons voter les k plantes les plus proches et nous comparons k = 1, 7 et 41 sur 1000 plantes nouvelles (89,0 %, 90,7 % et 89,4 % de réussite). Nous faisons pousser un arbre de décision avec la meilleure question à chaque étape, en commençant par « plus de 7,6 tasses d'eau ? », nous voyons qu'un arbre qui pousse jusqu'à ce que chaque case soit pure finit par apprendre ses plantes par cœur (100 % sur elles, 88,3 % sur les nouvelles), puis nous plantons une forêt de 50 arbres : si l'on remplace 15 plantes dans les données, la carte de la forêt change de 2,7 %, contre 6,2 % pour un arbre seul.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-05.webp"], "uploadDate": "2026-12-11T21:00:00+08:00", "duration": "PT4M23S", "embedUrl": "https://www.youtube.com/embed/RsrJlzEPI7E", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 5</p>
+      <h1 class="ep-title">Plus proches voisins et arbres de décision</h1>
+      <div class="vplayer" data-yt="RsrJlzEPI7E" data-title="Plus proches voisins et arbres de décision">
+        <button type="button" class="vplay" aria-label="Lire: Plus proches voisins et arbres de décision">
+          <img src="../../../../assets/img/videos/ai-05.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/RsrJlzEPI7E" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Regardez ce graphique se couper en cases, une question à la fois, pendant qu&#x27;un arbre pousse ses branches à côté. Pas de sommes pondérées, pas de courbes en S : seulement des voisins et des questions, deux des plus anciennes façons dont une machine peut apprendre. À la fin de cette vidéo, vous saurez comment fonctionnent les plus proches voisins et les arbres de décision, où chacun se trompe, et pourquoi une forêt entière est plus stable qu&#x27;un seul arbre.<br>Nous utilisons 150 plantes en pot inventées (eau par semaine, soleil par jour, plante épanouie ou fanée), nous laissons voter les k plantes les plus proches et nous comparons k = 1, 7 et 41 sur 1000 plantes nouvelles (89,0 %, 90,7 % et 89,4 % de réussite). Nous faisons pousser un arbre de décision avec la meilleure question à chaque étape, en commençant par « plus de 7,6 tasses d&#x27;eau ? », nous voyons qu&#x27;un arbre qui pousse jusqu&#x27;à ce que chaque case soit pure finit par apprendre ses plantes par cœur (100 % sur elles, 88,3 % sur les nouvelles), puis nous plantons une forêt de 50 arbres : si l&#x27;on remplace 15 plantes dans les données, la carte de la forêt change de 2,7 %, contre 6,2 % pour un arbre seul.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Des voisins et des questions</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=29" data-t="29" rel="noopener"><span class="t">0:29</span>Une zone au milieu</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=56" data-t="56" rel="noopener"><span class="t">0:56</span>Plus proches voisins</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=123" data-t="123" rel="noopener"><span class="t">2:03</span>Arbres de décision</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=186" data-t="186" rel="noopener"><span class="t">3:06</span>Des arbres trop profonds</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=208" data-t="208" rel="noopener"><span class="t">3:28</span>Forêts aléatoires</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=240" data-t="240" rel="noopener"><span class="t">4:00</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Regardez ce graphique se découper en boîtes, une question à la fois. Chaque coupe est une branche de l&#x27;arbre à côté. Pas de sommes pondérées, pas de courbes en S. Seulement des voisins et des questions : deux des plus anciennes façons dont une machine peut apprendre. Aujourd&#x27;hui : les k plus proches voisins et les arbres de décision, et pourquoi toute une forêt est plus stable qu&#x27;un seul arbre.</p>
+        <p>Voici des données inventées sur des plantes en pot : la quantité d&#x27;eau reçue par semaine, la quantité de soleil par jour, et si la plante s&#x27;est bien développée. Trop peu d&#x27;eau, ou trop, et elle se fane. Pareil pour le soleil. Les plantes qui s&#x27;épanouissent se regroupent dans une zone au milieu. La droite de l&#x27;épisode précédent ne peut pas enfermer une zone pareille. Il nous faut une autre forme.</p>
+        <p>La première idée est presque trop simple. Une nouvelle plante arrive : on cherche les plantes qui lui ressemblent le plus, les points les plus proches, et on les fait voter. C&#x27;est la méthode des k plus proches voisins, où k est le nombre de voisins qui votent. Et le choix de k compte. Avec k égal à un, la plante la plus proche décide seule. Une plante bizarre dessine son propre petit îlot. Avec un k trop grand, les plantes lointaines votent aussi. Les bords s&#x27;estompent, et la zone du milieu commence à perdre face à la majorité. Quelque part entre les deux, comme sept, la zone ressort bien lisse. Il n&#x27;y a aucun entraînement : on garde simplement tous les exemples. Mais chaque nouvelle question oblige à mesurer la distance jusqu&#x27;à chacun d&#x27;eux. Avec un million d&#x27;exemples, cela fait un million de distances pour chaque réponse : le genre de coût que nous avons compté à l&#x27;épisode 1 de la saison 2.</p>
+        <p>La deuxième idée pose des questions à la place. Reçoit-elle plus d&#x27;eau qu&#x27;une certaine quantité ? Moins de soleil qu&#x27;une certaine quantité ? Chaque réponse sépare les plantes en deux. Quelle question d&#x27;abord ? L&#x27;arbre essaie toutes les coupes possibles, et garde celle qui rend chaque côté le plus pur. Pur veut dire d&#x27;une seule couleur. Ici, la première question retenue est « trop d&#x27;eau ? », et toutes les plantes de ce côté se sont fanées. Ensuite, chaque côté reçoit sa propre meilleure question, et ainsi de suite. À quatre questions de profondeur, la boîte du milieu contient surtout des plantes qui se sont bien développées. C&#x27;est un arbre de décision : le même genre d&#x27;arbre à branches que dans la saison 2, avec une question à chaque embranchement. Et on peut le lire. Suivez les réponses vers le bas, et vous savez exactement pourquoi il a décidé ce qu&#x27;il a décidé.</p>
+        <p>Mais ne le laissez pas grandir sans fin. Si on continue de poser des questions jusqu&#x27;à ce que chaque boîte soit pure, il enferme même les plantes bizarres, une minuscule boîte à la fois. Il classe correctement toutes les plantes sur lesquelles il a appris, et se trompe plus souvent sur les nouvelles. Il les a mémorisées. C&#x27;est l&#x27;épisode 11.</p>
+        <p>Il y a un autre défaut : un arbre est instable. Changez quelques plantes dans les données, et les boîtes peuvent sortir très différentes. Alors on fait pousser toute une forêt. Chaque arbre apprend sur son propre échantillon aléatoire de plantes, donc deux arbres ne sont jamais tout à fait identiques. Puis ils votent tous. Les bizarreries de chaque arbre s&#x27;annulent, et la réponse de la forêt est bien plus stable. C&#x27;est une forêt aléatoire.</p>
+        <p>Les voisins votent, les arbres posent des questions, et une forêt d&#x27;arbres vote ensemble. Rien de tout cela n&#x27;a besoin d&#x27;un réseau de neurones. La prochaine fois : et s&#x27;il n&#x27;y avait aucune réponse ? La machine range les choses en groupes, et trouve la direction principale, toute seule. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : apprendre sans réponses, où la machine range les données en groupes et trouve toute seule la direction principale.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../04/fr/"><span>Précédent · Épisode 4</span><b>Oui ou non ? Classification et frontière de décision</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 6 sort le <time datetime="2026-12-12T21:00:00+08:00" data-at="2026-12-12T21:00:00+08:00" data-fmt="when">12-12 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

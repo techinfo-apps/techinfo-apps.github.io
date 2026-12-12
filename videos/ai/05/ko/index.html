@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이웃에게 묻고, 질문으로 가르기: 최근접 이웃과 결정 트리 — 직선 하나에서 언어 모델까지 #5</title>
+<meta name="description" content="이 차트가 질문 하나씩 따라 네모난 칸으로 잘려 나가고, 그 옆에서 나무가 가지를 뻗는 모습을 보세요. 가중합도 S자 곡선도 없이, 이웃과 질문만 써요. 기계가 배우는 가장 오래된 방법 두 가지예요. 이 영상을 다 보고 나면, 최근접 이웃과 결정 트리가 어떻게 작동하는지, 각각 어디서 틀리는지, 그리고 숲 전체가 나무 한 그루보다 왜 더 안정적인지 알게 돼요. 지어낸 화분 식물 150개(주당 물의 양, 하루 햇빛 시간, 잘 자랐는지 시들었는지)를 쓰고, 가장 가까운 k개가 투표하게 해서 새 식물 1000개로 k = 1, 7, 41을 비교해요(정답률은 각각 89.0%, 90.7%, 89.4%예요). 결정 트리는 가장 좋은 질문을 하나씩 골라 자라요(첫 질문은 &#x27;물이 일주일에 7.6컵보다 많은가?&#x27;예요). 모든 칸이 순수해질 때까지 자란 나무가 배운 식물을 통째로 외워 버리는 모습(배운 식물은 100%, 새 식물은 88.3%)도 보고, 나무 50그루로 숲도 만들어요. 데이터에서 식물 15개를 바꾸면, 나무 한 그루의 지도는 6.2% 달라지지만 숲의 지도는 2.7%만 달라져요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/05/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/05/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/05/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/05/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/05/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/05/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/05/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/05/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/05/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="이웃에게 묻고, 질문으로 가르기: 최근접 이웃과 결정 트리 — 직선 하나에서 언어 모델까지 #5">
+<meta property="og:description" content="이 차트가 질문 하나씩 따라 네모난 칸으로 잘려 나가고, 그 옆에서 나무가 가지를 뻗는 모습을 보세요. 가중합도 S자 곡선도 없이, 이웃과 질문만 써요. 기계가 배우는 가장 오래된 방법 두 가지예요. 이 영상을 다 보고 나면, 최근접 이웃과 결정 트리가 어떻게 작동하는지, 각각 어디서 틀리는지, 그리고 숲 전체가 나무 한 그루보다 왜 더 안정적인지 알게 돼요. 지어낸 화분 식물 150개(주당 물의 양, 하루 햇빛 시간, 잘 자랐는지 시들었는지)를 쓰고, 가장 가까운 k개가 투표하게 해서 새 식물 1000개로 k = 1, 7, 41을 비교해요(정답률은 각각 89.0%, 90.7%, 89.4%예요). 결정 트리는 가장 좋은 질문을 하나씩 골라 자라요(첫 질문은 &#x27;물이 일주일에 7.6컵보다 많은가?&#x27;예요). 모든 칸이 순수해질 때까지 자란 나무가 배운 식물을 통째로 외워 버리는 모습(배운 식물은 100%, 새 식물은 88.3%)도 보고, 나무 50그루로 숲도 만들어요. 데이터에서 식물 15개를 바꾸면, 나무 한 그루의 지도는 6.2% 달라지지만 숲의 지도는 2.7%만 달라져요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-05.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/05/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "이웃에게 묻고, 질문으로 가르기: 최근접 이웃과 결정 트리", "description": "이 차트가 질문 하나씩 따라 네모난 칸으로 잘려 나가고, 그 옆에서 나무가 가지를 뻗는 모습을 보세요. 가중합도 S자 곡선도 없이, 이웃과 질문만 써요. 기계가 배우는 가장 오래된 방법 두 가지예요. 이 영상을 다 보고 나면, 최근접 이웃과 결정 트리가 어떻게 작동하는지, 각각 어디서 틀리는지, 그리고 숲 전체가 나무 한 그루보다 왜 더 안정적인지 알게 돼요. 지어낸 화분 식물 150개(주당 물의 양, 하루 햇빛 시간, 잘 자랐는지 시들었는지)를 쓰고, 가장 가까운 k개가 투표하게 해서 새 식물 1000개로 k = 1, 7, 41을 비교해요(정답률은 각각 89.0%, 90.7%, 89.4%예요). 결정 트리는 가장 좋은 질문을 하나씩 골라 자라요(첫 질문은 '물이 일주일에 7.6컵보다 많은가?'예요). 모든 칸이 순수해질 때까지 자란 나무가 배운 식물을 통째로 외워 버리는 모습(배운 식물은 100%, 새 식물은 88.3%)도 보고, 나무 50그루로 숲도 만들어요. 데이터에서 식물 15개를 바꾸면, 나무 한 그루의 지도는 6.2% 달라지지만 숲의 지도는 2.7%만 달라져요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-05.webp"], "uploadDate": "2026-12-11T21:00:00+08:00", "duration": "PT4M23S", "embedUrl": "https://www.youtube.com/embed/RsrJlzEPI7E", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 5편</p>
+      <h1 class="ep-title">이웃에게 묻고, 질문으로 가르기: 최근접 이웃과 결정 트리</h1>
+      <div class="vplayer" data-yt="RsrJlzEPI7E" data-title="이웃에게 묻고, 질문으로 가르기: 최근접 이웃과 결정 트리">
+        <button type="button" class="vplay" aria-label="재생: 이웃에게 묻고, 질문으로 가르기: 최근접 이웃과 결정 트리">
+          <img src="../../../../assets/img/videos/ai-05.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/RsrJlzEPI7E" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">이 차트가 질문 하나씩 따라 네모난 칸으로 잘려 나가고, 그 옆에서 나무가 가지를 뻗는 모습을 보세요. 가중합도 S자 곡선도 없이, 이웃과 질문만 써요. 기계가 배우는 가장 오래된 방법 두 가지예요. 이 영상을 다 보고 나면, 최근접 이웃과 결정 트리가 어떻게 작동하는지, 각각 어디서 틀리는지, 그리고 숲 전체가 나무 한 그루보다 왜 더 안정적인지 알게 돼요.<br>지어낸 화분 식물 150개(주당 물의 양, 하루 햇빛 시간, 잘 자랐는지 시들었는지)를 쓰고, 가장 가까운 k개가 투표하게 해서 새 식물 1000개로 k = 1, 7, 41을 비교해요(정답률은 각각 89.0%, 90.7%, 89.4%예요). 결정 트리는 가장 좋은 질문을 하나씩 골라 자라요(첫 질문은 &#x27;물이 일주일에 7.6컵보다 많은가?&#x27;예요). 모든 칸이 순수해질 때까지 자란 나무가 배운 식물을 통째로 외워 버리는 모습(배운 식물은 100%, 새 식물은 88.3%)도 보고, 나무 50그루로 숲도 만들어요. 데이터에서 식물 15개를 바꾸면, 나무 한 그루의 지도는 6.2% 달라지지만 숲의 지도는 2.7%만 달라져요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>이웃과 질문</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=29" data-t="29" rel="noopener"><span class="t">0:29</span>가운데의 한 구역</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=56" data-t="56" rel="noopener"><span class="t">0:56</span>최근접 이웃</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=123" data-t="123" rel="noopener"><span class="t">2:03</span>결정 트리</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=186" data-t="186" rel="noopener"><span class="t">3:06</span>너무 깊이 자란 트리</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=208" data-t="208" rel="noopener"><span class="t">3:28</span>랜덤 포레스트</a></li>
+        <li><a href="https://youtu.be/RsrJlzEPI7E?t=240" data-t="240" rel="noopener"><span class="t">4:00</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>이 차트가 질문 하나씩 따라 상자로 쪼개지는 걸 보세요. 자르는 선마다 옆에 있는 트리의 가지 하나예요. 가중합도, S자 곡선도 없어요. 이웃과 질문뿐이에요. 기계가 배우는 가장 오래된 두 가지 방법이에요. 오늘은 k-최근접 이웃과 결정 트리, 그리고 숲 전체가 나무 한 그루보다 더 안정적인 이유를 알아봐요.</p>
+        <p>화분 식물에 대한 지어낸 데이터예요. 식물마다 일주일에 물을 얼마나 받는지, 하루에 햇빛을 얼마나 받는지, 그리고 잘 자랐는지를 담았어요. 물이 너무 적거나 너무 많으면 시들어요. 햇빛도 마찬가지예요. 잘 자란 식물은 한가운데 한 구역에 모여 있어요. 지난 화의 직선으로는 이런 구역을 둘러쌀 수 없어요. 다른 모양이 필요해요.</p>
+        <p>첫 번째 아이디어는 너무 간단해서 어이없을 정도예요. 새 식물이 오면, 가장 닮은 식물들, 즉 가장 가까운 점들을 찾아서 투표하게 해요. 이게 k-최근접 이웃이에요. k는 투표할 수 있는 이웃의 수예요. 그리고 k를 얼마로 정하느냐가 중요해요. k가 1이면 가장 가까운 식물 하나가 결정해요. 이상한 식물 하나가 자기만의 작은 섬을 그려 버려요. k가 너무 크면 멀리 있는 식물도 투표해요. 가장자리가 흐려지고, 한가운데 구역은 다수에게 밀리기 시작해요. 그 중간, 예를 들어 7쯤이면 구역이 매끄럽게 나와요. 훈련은 전혀 필요 없어요. 예시를 전부 그냥 가지고 있어요. 하지만 새 질문이 올 때마다 모든 예시까지의 거리를 재야 해요. 예시가 100만 개면 답할 때마다 거리를 100만 번 재요. 시즌 2의 1화에서 세어 본 바로 그런 비용이에요.</p>
+        <p>두 번째 아이디어는 대신 질문을 해요. 물이 어떤 양보다 많은가? 햇빛이 어떤 양보다 적은가? 대답마다 식물이 둘로 나뉘어요. 어떤 질문을 먼저 할까요? 트리는 가능한 모든 자르는 방법을 시험해 보고, 양쪽이 가장 &#x27;순수&#x27;해지는 방법을 골라요. 순수하다는 건 전부 같은 색이라는 뜻이에요. 여기서 가장 먼저 고른 질문은 &#x27;물이 너무 많은가?&#x27;이고, 그쪽 식물은 전부 시들었어요. 그다음 양쪽이 각자 가장 좋은 질문을 고르고, 이걸 반복해요. 질문을 네 번 내려가면, 한가운데 상자에는 잘 자란 식물이 대부분이에요. 이게 결정 트리예요. 시즌 2에서 본 것과 같은 가지치기 나무로, 갈림길마다 질문이 있어요. 게다가 읽을 수 있어요. 답을 따라 내려가면, 왜 그렇게 판단했는지 정확히 알 수 있어요.</p>
+        <p>하지만 끝없이 자라게 두면 안 돼요. 모든 상자가 순수해질 때까지 계속 질문하면, 이상한 식물까지 작은 상자 하나씩에 가둬 버려요. 배운 식물은 전부 맞히지만, 새 식물은 더 자주 틀려요. 예시를 외워 버린 거예요. 이건 11화에서 다뤄요.</p>
+        <p>문제가 하나 더 있어요. 나무 한 그루는 변덕스러워요. 데이터에서 식물 몇 개만 바꿔도 상자 모양이 꽤 달라질 수 있어요. 그래서 숲 전체를 키워요. 나무마다 식물 중에서 무작위로 뽑은 자기만의 표본으로 배우니까, 똑같은 나무는 하나도 없어요. 그런 다음 모두 투표해요. 나무 하나하나의 이상한 버릇은 서로 상쇄되고, 숲의 답은 훨씬 안정적이에요. 이게 랜덤 포레스트예요.</p>
+        <p>이웃은 투표하고, 나무는 질문하고, 나무들의 숲은 함께 투표해요. 이 중 어느 것도 신경망이 필요 없어요. 다음 화에서는 정답이 전혀 없으면 어떻게 되는지 알아봐요. 기계가 스스로 사물을 무리로 나누고, 주된 방향도 찾아내요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 정답이 없어도 배우는 방법이에요. 기계가 스스로 데이터를 몇 개의 무리로 나누고 주된 방향도 찾아내요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../04/ko/"><span>이전 편 · 4편</span><b>맞을까, 아닐까: 분류와 결정 경계</b></a><div class="ep-pg next soon"><span>다음 편</span><b>6편은 <time datetime="2026-12-12T21:00:00+08:00" data-at="2026-12-12T21:00:00+08:00" data-fmt="when">12-12 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
