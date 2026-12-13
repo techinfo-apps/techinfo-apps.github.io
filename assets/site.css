@@ -78,6 +78,19 @@ a:hover { text-decoration: underline; }
 .lang option { color: #1d1d1f; background: #fff; }
 @media (max-width: 560px) { .nav .links { display: none; } .nav .wrap { gap: 8px; } .brand { margin-right: auto; } }
 
+/* Mobile nav drawer: button and panel are built by site.js (so the generated
+   tutorial pages get them too); they appear only where .links is hidden. */
+.nav-toggle { display: none; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--fg); cursor: pointer; flex: none; }
+.nav-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.nav-panel { display: none; }
+@media (max-width: 560px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-panel { display: block; border-top: 1px solid var(--line); padding: 8px 0 12px; }
+  .nav-panel[hidden] { display: none; }
+  .nav-panel a { display: block; padding: 10px 24px; font-size: 15px; color: var(--fg-2); }
+  .nav-panel a:hover { color: var(--fg); text-decoration: none; }
+}
+
 /* ---------- buttons ---------- */
 .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .btn {
@@ -177,6 +190,9 @@ a:hover { text-decoration: underline; }
 .combo.in .phone { --in: 1; }
 
 .more { padding: 120px 0 140px; text-align: center; }
+.more-card { max-width: 560px; margin: 48px auto 0; padding: 26px 28px 28px; border: 1px solid var(--line); border-radius: 18px; }
+.more-card .app-id { margin-bottom: 6px; }
+.more-card p { margin: 0; color: var(--fg-2); }
 
 /* ---------- home: the story, one sentence per screen (site.js sets .now / .past from data-steps) ---------- */
 .story { height: 700svh; }

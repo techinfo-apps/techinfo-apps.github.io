@@ -153,4 +153,45 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   update();
+
+  /* Mobile nav drawer: under 560px CSS hides the link row, so build a menu
+     button and a drop-down panel holding the same links. Built in JS so every
+     page gets it without markup changes, tutorial pages included. The panel
+     is re-filled from the live links on every open, so its text always
+     matches the current language. */
+  (function () {
+    var nav = document.querySelector(".nav");
+    var links = nav && nav.querySelector(".links");
+    var wrap = nav && nav.querySelector(".wrap");
+    if (!nav || !links || !wrap) return;
+    var btn = document.createElement("button");
+    btn.className = "nav-toggle";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Menu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>";
+    var panel = document.createElement("nav");
+    panel.className = "nav-panel";
+    panel.hidden = true;
+    function fill() {
+      panel.innerHTML = "";
+      links.querySelectorAll("a").forEach(function (a) {
+        var c = a.cloneNode(true);
+        c.removeAttribute("data-i18n");
+        panel.appendChild(c);
+      });
+    }
+    function setOpen(open) {
+      if (open) fill();
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function () { setOpen(panel.hidden); });
+    panel.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+    var lang = wrap.querySelector(".lang");
+    if (lang) wrap.insertBefore(btn, lang); else wrap.appendChild(btn);
+    nav.appendChild(panel);
+  })();
 })();
