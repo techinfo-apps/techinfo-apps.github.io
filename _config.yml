@@ -1,0 +1,8 @@
+# GitHub Pages build config.
+# videos/_data/ holds the Tutorials pipeline source data (schedules and
+# scripts for episodes that are not public yet). It must stay in the repo --
+# tools/build_videos.py reads it in the daily workflow -- but it must never
+# be published. Same for the build script itself under tools/.
+exclude:
+  - videos/_data
+  - tools
