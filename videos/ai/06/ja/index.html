@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>答えがなくても学べる：クラスタリングと次元削減 — 一本の直線から言語モデルまで #6</title>
+<meta name="description" content="300枚の葉っぱと、どんな種類があるのかを教わっていない機械。3つの中心が自分でグループを見つけていくようすを見ます。この動画を見終わるころには、答えがなくても機械がグループを見つけられるしくみ（k平均法）、グループをいくつにするかはやはり人が決める必要があること、そして主成分分析が2つの数をほとんど何も失わずに1つにまとめるしくみがわかります。 架空の葉っぱ300枚（それぞれ長さと幅だけ）に3つの中心を置き、どの葉っぱも最も近い中心につき、どの中心も自分のグループの真ん中へ動いて、何も変わらなくなるまで（ここでは5回）繰り返すようすを見ます。中心が1個から6個のとき、グループがどれだけまとまっているかも測ります。出発点が悪いと同じ種類の葉っぱが2つに割れてしまうことも確かめます。そのあと、1つのグループに線を回しながら当てて、データがいちばん広がる方向を探します。その方向だけを残すと広がりの97.4%が残り、いちばん狭い方向では2.6%しか残りません。最後に、グループ分けとデータの圧縮がどこで使われるかを見ます。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/06/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/06/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/06/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/06/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/06/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/06/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/06/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/06/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/06/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="答えがなくても学べる：クラスタリングと次元削減 — 一本の直線から言語モデルまで #6">
+<meta property="og:description" content="300枚の葉っぱと、どんな種類があるのかを教わっていない機械。3つの中心が自分でグループを見つけていくようすを見ます。この動画を見終わるころには、答えがなくても機械がグループを見つけられるしくみ（k平均法）、グループをいくつにするかはやはり人が決める必要があること、そして主成分分析が2つの数をほとんど何も失わずに1つにまとめるしくみがわかります。 架空の葉っぱ300枚（それぞれ長さと幅だけ）に3つの中心を置き、どの葉っぱも最も近い中心につき、どの中心も自分のグループの真ん中へ動いて、何も変わらなくなるまで（ここでは5回）繰り返すようすを見ます。中心が1個から6個のとき、グループがどれだけまとまっているかも測ります。出発点が悪いと同じ種類の葉っぱが2つに割れてしまうことも確かめます。そのあと、1つのグループに線を回しながら当てて、データがいちばん広がる方向を探します。その方向だけを残すと広がりの97.4%が残り、いちばん狭い方向では2.6%しか残りません。最後に、グループ分けとデータの圧縮がどこで使われるかを見ます。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-06.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/06/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "答えがなくても学べる：クラスタリングと次元削減", "description": "300枚の葉っぱと、どんな種類があるのかを教わっていない機械。3つの中心が自分でグループを見つけていくようすを見ます。この動画を見終わるころには、答えがなくても機械がグループを見つけられるしくみ（k平均法）、グループをいくつにするかはやはり人が決める必要があること、そして主成分分析が2つの数をほとんど何も失わずに1つにまとめるしくみがわかります。 架空の葉っぱ300枚（それぞれ長さと幅だけ）に3つの中心を置き、どの葉っぱも最も近い中心につき、どの中心も自分のグループの真ん中へ動いて、何も変わらなくなるまで（ここでは5回）繰り返すようすを見ます。中心が1個から6個のとき、グループがどれだけまとまっているかも測ります。出発点が悪いと同じ種類の葉っぱが2つに割れてしまうことも確かめます。そのあと、1つのグループに線を回しながら当てて、データがいちばん広がる方向を探します。その方向だけを残すと広がりの97.4%が残り、いちばん狭い方向では2.6%しか残りません。最後に、グループ分けとデータの圧縮がどこで使われるかを見ます。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-06.webp"], "uploadDate": "2026-12-12T21:00:00+08:00", "duration": "PT4M17S", "embedUrl": "https://www.youtube.com/embed/24OxVLEJrDk", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 一本の直線から言語モデルまで · 第6話</p>
+      <h1 class="ep-title">答えがなくても学べる：クラスタリングと次元削減</h1>
+      <div class="vplayer" data-yt="24OxVLEJrDk" data-title="答えがなくても学べる：クラスタリングと次元削減">
+        <button type="button" class="vplay" aria-label="再生: 答えがなくても学べる：クラスタリングと次元削減">
+          <img src="../../../../assets/img/videos/ai-06.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/24OxVLEJrDk" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">300枚の葉っぱと、どんな種類があるのかを教わっていない機械。3つの中心が自分でグループを見つけていくようすを見ます。この動画を見終わるころには、答えがなくても機械がグループを見つけられるしくみ（k平均法）、グループをいくつにするかはやはり人が決める必要があること、そして主成分分析が2つの数をほとんど何も失わずに1つにまとめるしくみがわかります。<br>架空の葉っぱ300枚（それぞれ長さと幅だけ）に3つの中心を置き、どの葉っぱも最も近い中心につき、どの中心も自分のグループの真ん中へ動いて、何も変わらなくなるまで（ここでは5回）繰り返すようすを見ます。中心が1個から6個のとき、グループがどれだけまとまっているかも測ります。出発点が悪いと同じ種類の葉っぱが2つに割れてしまうことも確かめます。そのあと、1つのグループに線を回しながら当てて、データがいちばん広がる方向を探します。その方向だけを残すと広がりの97.4%が残り、いちばん狭い方向では2.6%しか残りません。最後に、グループ分けとデータの圧縮がどこで使われるかを見ます。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/24OxVLEJrDk?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>答えがなくても学べる</a></li>
+        <li><a href="https://youtu.be/24OxVLEJrDk?t=33" data-t="33" rel="noopener"><span class="t">0:33</span>k平均法でグループを見つける</a></li>
+        <li><a href="https://youtu.be/24OxVLEJrDk?t=92" data-t="92" rel="noopener"><span class="t">1:32</span>いくつのグループ？</a></li>
+        <li><a href="https://youtu.be/24OxVLEJrDk?t=142" data-t="142" rel="noopener"><span class="t">2:22</span>主な方向</a></li>
+        <li><a href="https://youtu.be/24OxVLEJrDk?t=204" data-t="204" rel="noopener"><span class="t">3:24</span>どこで使われるか</a></li>
+        <li><a href="https://youtu.be/24OxVLEJrDk?t=235" data-t="235" rel="noopener"><span class="t">3:55</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>300枚の葉があり、機械は、それが何種類なのかを誰からも教わっていません。3つの中心が、自分でグループを見つけていく様子を見てください。学ぶための答えはありません。あるのは、データの形だけ。そして、何も動かなくなるまで繰り返す、2つの簡単なルールです。今日は、答えなしの学習です。グループを見つけ、いちばん大切な方向を見つけます。</p>
+        <p>点は1枚の葉を表し、長さと幅を示します。今回は、ラベルがありません。第1話で出てきた、教師なし学習です。3つのグループに分けたいとします。まず、3つの中心を適当に置きます。ここでは、ランダムに選んだ3枚の葉の上です。ステップ1：どの葉も、いちばん近い中心に加わり、その中心の色になります。ステップ2：どの中心も、自分のグループの真ん中、つまり葉の平均の位置へ動きます。あとは繰り返します。何枚かの葉が色を変え、中心がまた動き、数回のうちに、何も変わらなくなります。これがk平均法です。k個の中心が、それぞれ自分のグループの平均にいます。3種類の葉があることを教わらないまま、それを見つけ出しました。</p>
+        <p>でも、3つと決めたのは誰でしょう。私たちです。この方法は、グループがいくつあるべきかを自分では判断できません。その選択は、こちらの仕事です。うまく選ぶには、グループがどれだけまとまっているかを測ります。各葉から自分の中心までの距離を2乗して足し合わせます。損失とよく似ています。グループを増やせば、いつでもまとまりは良くなります。でも、大きな改善は3つで止まります。それ以降は、1つ増やしても少ししか良くなりません。ランダムな出発点も影響します。悪い出発点だと、2つの中心が1種類の葉を分けてしまい、3つ目が残りの2種類をまとめて取ってしまうことがあります。そのため普通は、出発点を変えて何回か実行し、いちばんまとまった結果を残します。</p>
+        <p>ここで、別の問いです。1つのグループ、大きくて幅の広い葉を取り出します。長い葉は幅も広いことが多いので、点の集まりは斜めに傾いています。真ん中を通る線を引き、すべての葉を、影のように、その線へ真っすぐ落とします。線を回すと、影は伸びたり縮んだりします。影がいちばん広がる向きが、主な方向です。ここでは、葉のだいたいの大きさを意味します。今度は、各葉の、その線上での位置だけを残します。2つの数が1つになり、広がりのほとんどが残ります。代わりにいちばん狭い向きを選ぶと、影は1か所に固まります。ほとんど何も残りません。こうした方向を見つける方法を、主成分分析（PCA）と呼びます。主な方向が、主成分です。</p>
+        <p>グループ分けは、同じ仲間のものを見つけます。たとえば、似た響きの曲や、同じ習慣の買い物客です。実際のデータでは、1つのものに何百個もの数があることがよくあります。主な方向だけを残せばデータが小さくなり、次に使う方法が速く動きます。第14話では、すべての単語が長い数のリストになります。それを平らな画面に描くために、このように押しつぶします。</p>
+        <p>答えは要りません。k平均法がグループを見つけ、主成分が大切な方向を見つけます。次回は、3つ目の学び方です。誰もやり方を教えてくれず、得られるのは、良い、悪いというスコアだけ。また次回。</p>
+        </div>
+        <p class="ep-close">次回：強化学習。3つめの学び方で、機械が受け取るのは「よい」か「悪い」かの点数だけです。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../05/ja/"><span>前の回 · 第5話</span><b>似た例に聞く、質問で決める：k近傍法と決定木</b></a><div class="ep-pg next soon"><span>次の回</span><b>第7話は <time datetime="2026-12-13T21:00:00+08:00" data-at="2026-12-13T21:00:00+08:00" data-fmt="when">12-13 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
