@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning by Trial and Reward: Reinforcement Learning — From a Straight Line to a Language Model #7</title>
+<meta name="description" content="At first, this little robot falls into a pit. Again, and again, and again. Nobody shows it the way: it gains a point at the exit and loses one in a pit. Yet before long, it walks the shortest route. By the end of this video you&#x27;ll know how a machine can learn from nothing but trial and reward. We meet the agent, the environment, the actions and the rewards in a 5 by 5 grid with four pits and one exit, give every square four little arrows with a score each (Q-learning), and watch the good news spread backward from the exit until, after 200 runs, the robot walks the 8-step shortest route. We also see why a robot that never tries anything new gets stuck on a 12-step detour (explore versus exploit), and where this idea is used.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/07/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/07/" data-lang="en" data-href="./">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/07/zh-cn/" data-lang="zh-CN" data-href="./zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/07/zh-tw/" data-lang="zh-TW" data-href="./zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/07/ja/" data-lang="ja" data-href="./ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/07/ko/" data-lang="ko" data-href="./ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/07/es/" data-lang="es" data-href="./es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/07/fr/" data-lang="fr" data-href="./fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/07/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Learning by Trial and Reward: Reinforcement Learning — From a Straight Line to a Language Model #7">
+<meta property="og:description" content="At first, this little robot falls into a pit. Again, and again, and again. Nobody shows it the way: it gains a point at the exit and loses one in a pit. Yet before long, it walks the shortest route. By the end of this video you&#x27;ll know how a machine can learn from nothing but trial and reward. We meet the agent, the environment, the actions and the rewards in a 5 by 5 grid with four pits and one exit, give every square four little arrows with a score each (Q-learning), and watch the good news spread backward from the exit until, after 200 runs, the robot walks the 8-step shortest route. We also see why a robot that never tries anything new gets stuck on a 12-step detour (explore versus exploit), and where this idea is used.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-07.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/07/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Learning by Trial and Reward: Reinforcement Learning", "description": "At first, this little robot falls into a pit. Again, and again, and again. Nobody shows it the way: it gains a point at the exit and loses one in a pit. Yet before long, it walks the shortest route. By the end of this video you'll know how a machine can learn from nothing but trial and reward. We meet the agent, the environment, the actions and the rewards in a 5 by 5 grid with four pits and one exit, give every square four little arrows with a score each (Q-learning), and watch the good news spread backward from the exit until, after 200 runs, the robot walks the 8-step shortest route. We also see why a robot that never tries anything new gets stuck on a 12-step detour (explore versus exploit), and where this idea is used.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-07.webp"], "uploadDate": "2026-12-13T21:00:00+08:00", "duration": "PT4M31S", "embedUrl": "https://www.youtube.com/embed/wqm4nOh_eDg", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../" data-page-lang="en">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../videos/">All episodes</a> · From a Straight Line to a Language Model · Episode 7</p>
+      <h1 class="ep-title">Learning by Trial and Reward: Reinforcement Learning</h1>
+      <div class="vplayer" data-yt="wqm4nOh_eDg" data-title="Learning by Trial and Reward: Reinforcement Learning">
+        <button type="button" class="vplay" aria-label="Play: Learning by Trial and Reward: Reinforcement Learning">
+          <img src="../../../assets/img/videos/ai-07.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Pressing play loads the video from YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/wqm4nOh_eDg" rel="noopener">Watch on YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">At first, this little robot falls into a pit. Again, and again, and again. Nobody shows it the way: it gains a point at the exit and loses one in a pit. Yet before long, it walks the shortest route. By the end of this video you&#x27;ll know how a machine can learn from nothing but trial and reward.<br>We meet the agent, the environment, the actions and the rewards in a 5 by 5 grid with four pits and one exit, give every square four little arrows with a score each (Q-learning), and watch the good news spread backward from the exit until, after 200 runs, the robot walks the 8-step shortest route. We also see why a robot that never tries anything new gets stuck on a 12-step detour (explore versus exploit), and where this idea is used.</p>
+      <p class="ep-ai">Every animation in this video is drawn by code, and the narration is an AI voice.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapters</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Learning by trial and reward</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=32" data-t="32" rel="noopener"><span class="t">0:32</span>Agent, environment, reward</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=80" data-t="80" rel="noopener"><span class="t">1:20</span>A score for every arrow</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=117" data-t="117" rel="noopener"><span class="t">1:57</span>Good news spreads backward</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=174" data-t="174" rel="noopener"><span class="t">2:54</span>Explore or exploit?</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=228" data-t="228" rel="noopener"><span class="t">3:48</span>Where it&#x27;s used</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=250" data-t="250" rel="noopener"><span class="t">4:10</span>What&#x27;s next</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcript</h2>
+        <div class="ep-text">
+        <p>At first, this little robot falls into a pit. Again, and again, and again. Nobody shows it the way. It just gains a point at the exit and loses one in a pit. Yet before long, it walks the shortest route. Today: learning by trial and reward, called reinforcement learning.</p>
+        <p>In this kind of learning, the learner is called the agent. Everything around it is the environment. Here, the environment is a five by five grid, with walls all around, four pits, and one exit. On each turn, the agent takes an action: up, down, left, or right. The environment answers with a new square and a reward. Reaching the exit is worth plus one. A pit is minus one, and the run starts over. Every other step is worth zero. That&#x27;s all it ever hears. Nobody tells it which way to go, only whether things went well or badly.</p>
+        <p>So how does it learn? It keeps a score for every square and every direction: four little arrows in each square. All the scores start at zero. Each time it uses an arrow, it nudges that arrow&#x27;s score toward a target. The target is the reward it just got, plus the best score in the square it landed in, trimmed a little. Every fall into a pit marks the arrow that led there as bad. Slowly, it learns where not to step.</p>
+        <p>Then one run finally reaches the exit, and the arrow that stepped into it turns good. The next time it passes nearby, the square before that one borrows some of the score. Then the square before that. The good news spreads backward from the exit, a little smaller each step back, so shorter routes end up with higher scores. So an arrow&#x27;s score counts everything still to come, not just the next reward. The greedy choices in season two, episode fifteen, only looked one step ahead. This method is called Q-learning. Its table is filled in bit by bit and reused, like the saved answers in season two, episode twenty-two.</p>
+        <p>There&#x27;s a catch. If it always follows its best arrow, it may never find a better route. This second robot only ever takes its best-scoring arrow. It settled on a long way round, and now it walks that detour every time. So ours starts out moving at random. As the scores fill in, it trusts them more, and only now and then tries something new. Trying something new is called exploring. Using what you already know is exploiting. Learning needs both. Switch off the random tries, and our robot takes the shortest route, straight to the exit.</p>
+        <p>Board games, video games, robots learning to walk: this idea works wherever you can score the result but can&#x27;t spell out each move. And this robot comes back in episode seventeen, when the same idea helps turn a text predictor into a helpful assistant.</p>
+        <p>Reinforcement learning, in one line: nobody shows it how. It tries, gets a score, and slowly learns which moves pay off. Next time: we leave the grid and build the basic part of every neural network, one artificial neuron. A weighted sum, then a gate. See you there.</p>
+        </div>
+        <p class="ep-close">Next episode: one artificial neuron, the building block of every neural network, made of a weighted sum and a gate.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../06/"><span>Previous · Episode 6</span><b>Learning Without Answers: Clustering and PCA</b></a><div class="ep-pg next soon"><span>Next</span><b>Episode 8 comes out <time datetime="2026-12-14T21:00:00+08:00" data-at="2026-12-14T21:00:00+08:00" data-fmt="when">12-14 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../assets/strings.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/videos.js"></script>
+</body>
+</html>

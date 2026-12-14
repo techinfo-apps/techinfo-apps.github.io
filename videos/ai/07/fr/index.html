@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apprentissage par renforcement : essai, récompense — D&#x27;une ligne droite à un modèle de langage #7</title>
+<meta name="description" content="Au début, ce petit robot tombe dans un trou. Encore, et encore, et encore. Personne ne lui montre le chemin : il gagne un point à la sortie et en perd un dans un trou. Pourtant, il ne tarde pas à suivre le chemin le plus court. À la fin de cette vidéo, vous saurez comment une machine peut apprendre avec pour seuls outils l&#x27;essai et la récompense. Nous faisons connaissance avec l&#x27;agent, l&#x27;environnement, les actions et les récompenses dans une grille de 5 sur 5 avec quatre trous et une sortie, nous donnons à chaque case quatre petites flèches avec un score chacune (Q-learning), et nous regardons la bonne nouvelle se propager à rebours depuis la sortie jusqu&#x27;à ce que, après 200 parcours, le robot suive le chemin le plus court, en 8 pas. Nous voyons aussi pourquoi un robot qui n&#x27;essaie jamais rien de nouveau reste coincé sur un détour de 12 pas (explorer ou exploiter), et où cette idée est utilisée.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/07/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/07/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/07/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/07/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/07/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/07/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/07/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/07/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/07/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Apprentissage par renforcement : essai, récompense — D&#x27;une ligne droite à un modèle de langage #7">
+<meta property="og:description" content="Au début, ce petit robot tombe dans un trou. Encore, et encore, et encore. Personne ne lui montre le chemin : il gagne un point à la sortie et en perd un dans un trou. Pourtant, il ne tarde pas à suivre le chemin le plus court. À la fin de cette vidéo, vous saurez comment une machine peut apprendre avec pour seuls outils l&#x27;essai et la récompense. Nous faisons connaissance avec l&#x27;agent, l&#x27;environnement, les actions et les récompenses dans une grille de 5 sur 5 avec quatre trous et une sortie, nous donnons à chaque case quatre petites flèches avec un score chacune (Q-learning), et nous regardons la bonne nouvelle se propager à rebours depuis la sortie jusqu&#x27;à ce que, après 200 parcours, le robot suive le chemin le plus court, en 8 pas. Nous voyons aussi pourquoi un robot qui n&#x27;essaie jamais rien de nouveau reste coincé sur un détour de 12 pas (explorer ou exploiter), et où cette idée est utilisée.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-07.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/07/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Apprentissage par renforcement : essai, récompense", "description": "Au début, ce petit robot tombe dans un trou. Encore, et encore, et encore. Personne ne lui montre le chemin : il gagne un point à la sortie et en perd un dans un trou. Pourtant, il ne tarde pas à suivre le chemin le plus court. À la fin de cette vidéo, vous saurez comment une machine peut apprendre avec pour seuls outils l'essai et la récompense. Nous faisons connaissance avec l'agent, l'environnement, les actions et les récompenses dans une grille de 5 sur 5 avec quatre trous et une sortie, nous donnons à chaque case quatre petites flèches avec un score chacune (Q-learning), et nous regardons la bonne nouvelle se propager à rebours depuis la sortie jusqu'à ce que, après 200 parcours, le robot suive le chemin le plus court, en 8 pas. Nous voyons aussi pourquoi un robot qui n'essaie jamais rien de nouveau reste coincé sur un détour de 12 pas (explorer ou exploiter), et où cette idée est utilisée.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-07.webp"], "uploadDate": "2026-12-13T21:00:00+08:00", "duration": "PT4M31S", "embedUrl": "https://www.youtube.com/embed/wqm4nOh_eDg", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 7</p>
+      <h1 class="ep-title">Apprentissage par renforcement : essai, récompense</h1>
+      <div class="vplayer" data-yt="wqm4nOh_eDg" data-title="Apprentissage par renforcement : essai, récompense">
+        <button type="button" class="vplay" aria-label="Lire: Apprentissage par renforcement : essai, récompense">
+          <img src="../../../../assets/img/videos/ai-07.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/wqm4nOh_eDg" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Au début, ce petit robot tombe dans un trou. Encore, et encore, et encore. Personne ne lui montre le chemin : il gagne un point à la sortie et en perd un dans un trou. Pourtant, il ne tarde pas à suivre le chemin le plus court. À la fin de cette vidéo, vous saurez comment une machine peut apprendre avec pour seuls outils l&#x27;essai et la récompense.<br>Nous faisons connaissance avec l&#x27;agent, l&#x27;environnement, les actions et les récompenses dans une grille de 5 sur 5 avec quatre trous et une sortie, nous donnons à chaque case quatre petites flèches avec un score chacune (Q-learning), et nous regardons la bonne nouvelle se propager à rebours depuis la sortie jusqu&#x27;à ce que, après 200 parcours, le robot suive le chemin le plus court, en 8 pas. Nous voyons aussi pourquoi un robot qui n&#x27;essaie jamais rien de nouveau reste coincé sur un détour de 12 pas (explorer ou exploiter), et où cette idée est utilisée.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Apprendre par essais et récompenses</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=32" data-t="32" rel="noopener"><span class="t">0:32</span>Agent, environnement, récompense</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=80" data-t="80" rel="noopener"><span class="t">1:20</span>Un score pour chaque flèche</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=117" data-t="117" rel="noopener"><span class="t">1:57</span>La bonne nouvelle remonte</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=174" data-t="174" rel="noopener"><span class="t">2:54</span>Explorer ou exploiter ?</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=228" data-t="228" rel="noopener"><span class="t">3:48</span>Où on l&#x27;utilise</a></li>
+        <li><a href="https://youtu.be/wqm4nOh_eDg?t=250" data-t="250" rel="noopener"><span class="t">4:10</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Au début, ce petit robot tombe dans un trou. Encore, et encore, et encore. Personne ne lui montre le chemin. Il gagne simplement un point à la sortie et en perd un dans un trou. Pourtant, avant longtemps, il suit le chemin le plus court. Aujourd&#x27;hui : apprendre par essais et récompenses, ce qu&#x27;on appelle l&#x27;apprentissage par renforcement.</p>
+        <p>Dans ce type d&#x27;apprentissage, celui qui apprend s&#x27;appelle l&#x27;agent. Tout ce qui l&#x27;entoure, c&#x27;est l&#x27;environnement. Ici, l&#x27;environnement est une grille de cinq sur cinq, avec des murs tout autour, quatre trous et une sortie. À chaque tour, l&#x27;agent effectue une action : haut, bas, gauche ou droite. L&#x27;environnement répond avec une nouvelle case et une récompense. Atteindre la sortie vaut +1. Un trou vaut −1, et l&#x27;essai recommence. Tout autre pas vaut 0. C&#x27;est tout ce qu&#x27;il entend. Personne ne lui dit où aller, seulement si les choses se sont bien ou mal passées.</p>
+        <p>Alors, comment apprend-il ? Il garde un score pour chaque case et chaque direction : quatre petites flèches dans chaque case. Tous les scores démarrent à zéro. Chaque fois qu&#x27;il utilise une flèche, il rapproche un peu son score d&#x27;une cible. La cible, c&#x27;est la récompense qu&#x27;il vient d&#x27;obtenir, plus le meilleur score de la case où il a atterri, légèrement réduit. Chaque chute dans un trou marque comme mauvaise la flèche qui y a mené. Peu à peu, il apprend où ne pas mettre le pied.</p>
+        <p>Puis, lors d&#x27;un essai, il atteint enfin la sortie, et la flèche qui y est entrée devient bonne. La fois suivante, quand il passe à proximité, la case d&#x27;avant emprunte une partie du score. Puis celle d&#x27;avant, et ainsi de suite. La bonne nouvelle se propage à rebours depuis la sortie, un peu plus faible à chaque pas en arrière, si bien que les chemins les plus courts finissent avec les meilleurs scores. Le score d&#x27;une flèche compte donc tout ce qui reste à venir, pas seulement la prochaine récompense. Les choix gloutons de l&#x27;épisode 15 de la saison 2 ne regardaient qu&#x27;un pas en avant. Cette méthode s&#x27;appelle le Q-learning. Sa table se remplit petit à petit et sert encore et encore, comme les réponses mises de côté dans l&#x27;épisode 22 de la saison 2.</p>
+        <p>Mais il y a un hic. S&#x27;il suit toujours sa meilleure flèche, il risque de ne jamais trouver un meilleur chemin. Ce second robot ne prend jamais que la flèche au meilleur score. Il s&#x27;est contenté d&#x27;un long détour, et il emprunte ce détour à chaque fois. Le nôtre commence donc par bouger au hasard. À mesure que les scores se remplissent, il leur fait davantage confiance, et n&#x27;essaie quelque chose de nouveau que de temps en temps. Essayer quelque chose de nouveau, c&#x27;est explorer. Utiliser ce qu&#x27;on sait déjà, c&#x27;est exploiter. Apprendre demande les deux. Coupez les essais au hasard, et notre robot prend le chemin le plus court, droit vers la sortie.</p>
+        <p>Jeux de société, jeux vidéo, robots qui apprennent à marcher : cette idée marche partout où l&#x27;on peut noter le résultat sans pouvoir détailler chaque mouvement. Et ce robot revient dans l&#x27;épisode 17, quand la même idée aide à transformer un prédicteur de texte en assistant utile.</p>
+        <p>L&#x27;apprentissage par renforcement, en une phrase : personne ne lui montre comment faire. Il essaie, reçoit un score, et apprend peu à peu quels coups sont payants. La prochaine fois : nous quittons la grille et construisons la pièce de base de tout réseau de neurones, un neurone artificiel. Une somme pondérée, puis une porte. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : un neurone artificiel, la pièce de base de tout réseau de neurones, composé d&#x27;une somme pondérée et d&#x27;une porte.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../06/fr/"><span>Précédent · Épisode 6</span><b>Apprendre sans réponses : regroupement et ACP</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 8 sort le <time datetime="2026-12-14T21:00:00+08:00" data-at="2026-12-14T21:00:00+08:00" data-fmt="when">12-14 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
