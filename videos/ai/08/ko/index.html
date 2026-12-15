@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인공 뉴런 하나 — 직선 하나에서 언어 모델까지 #8</title>
+<meta name="description" content="숫자 세 개를 알맞게 정하면, 이 뉴런 하나가 AND 게이트가 돼요. 그중 하나만 바꾸면 OR 게이트가 되고요. 그런데 똑같이 단순한데도 뉴런 하나로는 절대 배울 수 없는 패턴이 있어요. 이 영상을 다 보고 나면, 인공 뉴런이 무엇을 계산하는지, 무엇을 할 수 있는지, 그리고 왜 XOR은 못 하는지 알게 돼요. 가중치, 편향, 게이트(활성화 함수)로 뉴런을 만들어요. 가중치를 1과 1, 편향을 −1.5로 하면 AND 게이트가 되고, 편향을 −0.5로 옮기면 OR 게이트가 돼요. 시즌 1의 게이트와 같아요. 뉴런 하나는 직선 하나밖에 그을 수 없다는 것을 보고, XOR 정사각형의 네 꼭짓점에 2,883,600개나 되는 서로 다른 직선을 대 봐도 네 개를 모두 맞히지 못한다는 것도 확인해요. 그리고 XOR로 훈련한 뉴런이 포기하고 모든 꼭짓점에 0.5를 내놓는 모습도 지켜봐요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/08/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/08/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/08/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/08/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/08/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/08/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/08/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/08/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/08/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="인공 뉴런 하나 — 직선 하나에서 언어 모델까지 #8">
+<meta property="og:description" content="숫자 세 개를 알맞게 정하면, 이 뉴런 하나가 AND 게이트가 돼요. 그중 하나만 바꾸면 OR 게이트가 되고요. 그런데 똑같이 단순한데도 뉴런 하나로는 절대 배울 수 없는 패턴이 있어요. 이 영상을 다 보고 나면, 인공 뉴런이 무엇을 계산하는지, 무엇을 할 수 있는지, 그리고 왜 XOR은 못 하는지 알게 돼요. 가중치, 편향, 게이트(활성화 함수)로 뉴런을 만들어요. 가중치를 1과 1, 편향을 −1.5로 하면 AND 게이트가 되고, 편향을 −0.5로 옮기면 OR 게이트가 돼요. 시즌 1의 게이트와 같아요. 뉴런 하나는 직선 하나밖에 그을 수 없다는 것을 보고, XOR 정사각형의 네 꼭짓점에 2,883,600개나 되는 서로 다른 직선을 대 봐도 네 개를 모두 맞히지 못한다는 것도 확인해요. 그리고 XOR로 훈련한 뉴런이 포기하고 모든 꼭짓점에 0.5를 내놓는 모습도 지켜봐요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-08.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/08/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "인공 뉴런 하나", "description": "숫자 세 개를 알맞게 정하면, 이 뉴런 하나가 AND 게이트가 돼요. 그중 하나만 바꾸면 OR 게이트가 되고요. 그런데 똑같이 단순한데도 뉴런 하나로는 절대 배울 수 없는 패턴이 있어요. 이 영상을 다 보고 나면, 인공 뉴런이 무엇을 계산하는지, 무엇을 할 수 있는지, 그리고 왜 XOR은 못 하는지 알게 돼요. 가중치, 편향, 게이트(활성화 함수)로 뉴런을 만들어요. 가중치를 1과 1, 편향을 −1.5로 하면 AND 게이트가 되고, 편향을 −0.5로 옮기면 OR 게이트가 돼요. 시즌 1의 게이트와 같아요. 뉴런 하나는 직선 하나밖에 그을 수 없다는 것을 보고, XOR 정사각형의 네 꼭짓점에 2,883,600개나 되는 서로 다른 직선을 대 봐도 네 개를 모두 맞히지 못한다는 것도 확인해요. 그리고 XOR로 훈련한 뉴런이 포기하고 모든 꼭짓점에 0.5를 내놓는 모습도 지켜봐요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-08.webp"], "uploadDate": "2026-12-14T21:00:00+08:00", "duration": "PT3M53S", "embedUrl": "https://www.youtube.com/embed/mSTyXzKEL_g", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 8편</p>
+      <h1 class="ep-title">인공 뉴런 하나</h1>
+      <div class="vplayer" data-yt="mSTyXzKEL_g" data-title="인공 뉴런 하나">
+        <button type="button" class="vplay" aria-label="재생: 인공 뉴런 하나">
+          <img src="../../../../assets/img/videos/ai-08.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/mSTyXzKEL_g" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">숫자 세 개를 알맞게 정하면, 이 뉴런 하나가 AND 게이트가 돼요. 그중 하나만 바꾸면 OR 게이트가 되고요. 그런데 똑같이 단순한데도 뉴런 하나로는 절대 배울 수 없는 패턴이 있어요. 이 영상을 다 보고 나면, 인공 뉴런이 무엇을 계산하는지, 무엇을 할 수 있는지, 그리고 왜 XOR은 못 하는지 알게 돼요.<br>가중치, 편향, 게이트(활성화 함수)로 뉴런을 만들어요. 가중치를 1과 1, 편향을 −1.5로 하면 AND 게이트가 되고, 편향을 −0.5로 옮기면 OR 게이트가 돼요. 시즌 1의 게이트와 같아요. 뉴런 하나는 직선 하나밖에 그을 수 없다는 것을 보고, XOR 정사각형의 네 꼭짓점에 2,883,600개나 되는 서로 다른 직선을 대 봐도 네 개를 모두 맞히지 못한다는 것도 확인해요. 그리고 XOR로 훈련한 뉴런이 포기하고 모든 꼭짓점에 0.5를 내놓는 모습도 지켜봐요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>뉴런 하나, 게이트 두 가지</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>가중치, 편향, 게이트</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=73" data-t="73" rel="noopener"><span class="t">1:13</span>AND, OR, NOT</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=124" data-t="124" rel="noopener"><span class="t">2:04</span>뉴런 하나, 직선 하나</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=169" data-t="169" rel="noopener"><span class="t">2:49</span>XOR이 안 되는 이유</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=211" data-t="211" rel="noopener"><span class="t">3:31</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>숫자 세 개를 알맞게 정하면, 이 뉴런 하나가 AND 게이트가 돼요. 그중 하나만 바꾸면 OR 게이트가 되고요. 그런데 똑같이 간단한데도 뉴런 하나로는 절대 배울 수 없는 패턴이 있어요. 오늘은 인공 뉴런 하나로 할 수 있는 것과 할 수 없는 것을 알아봐요.</p>
+        <p>이름은 뇌의 신경 세포에서 왔지만, 아주 느슨한 비유일 뿐이에요. 인공 뉴런은 전혀 신비로운 게 아니라, 그저 간단한 계산일 뿐이에요. 입력마다 자기만의 가중치를 곱해요. 전부 더한 다음, 숫자 하나를 더 더하는데, 이걸 편향이라고 해요. 가중치가 크면 그 입력의 발언권이 커져요. 가중치가 음수이면 반대표를 던지는 셈이에요. 그다음 합계가 게이트를 하나 통과해요. 가장 간단한 게이트는 0보다 크면 1을 내보내고, 아니면 0을 내보내요. 이 게이트를 활성화 함수라고 해요. 그리고 편향은 뉴런이 얼마나 쉽게 켜지는지를 정해요.</p>
+        <p>시즌 1의 1화에 나온 AND 게이트 기억나요? 두 입력이 모두 1일 때만 출력이 1이 돼요. 두 입력의 가중치를 모두 1로 하고, 편향을 −1.5로 해요. 0을 넘는 건 1+1일 때뿐이에요. 이제 편향을 −0.5까지 올려요. 1이 하나만 있어도 켜지기에 충분해요. 바로 OR 게이트예요. NOT도 만들 수 있어요. 입력은 하나, 가중치는 −1, 편향은 0.5예요. 이제 1이 들어오면 0 아래로 눌려 내려가요. 같은 뉴런, 같은 계산이고, 숫자만 달라요. 좋은 숫자를 찾는 것이 학습의 전부예요.</p>
+        <p>이제 네 가지 입력 쌍을 평면 위에 정사각형의 네 꼭짓점으로 놓아요. (0, 0), (0, 1), (1, 0), (1, 1)이에요. 가중합이 정확히 0인 곳은 직선이 돼요. 한쪽에서는 1을 내보내고, 반대쪽에서는 0을 내보내요. AND에서는 그 선이 꼭짓점 하나를 잘라 내요. OR에서는 반대편 꼭짓점을 잘라 내고요. 딱딱한 계단을 4화의 부드러운 S자 곡선으로 바꾸면, 이 뉴런은 그 스팸 메일 필터가 돼요. 직선 경계 하나뿐인 필터요.</p>
+        <p>이제 시즌 1에도 나왔던 XOR을 해 볼게요. 두 입력이 서로 다를 때만 출력이 1이에요. 1인 곳은 서로 마주 보는 두 꼭짓점이고, 0인 곳은 나머지 두 꼭짓점이에요. 선을 어떻게 돌려도 적어도 한 꼭짓점은 잘못된 쪽에 남아요. 뉴런이 스스로 훈련하게 두면 결국 포기하고, 네 꼭짓점 모두에 똑같은 어중간한 답을 내놓아요. 뉴런 하나는 직선 하나를 그을 뿐이에요. 시즌 1에서는 XOR을 여러 게이트로 만들었죠. 거기에 힌트가 있어요.</p>
+        <p>뉴런 하나는 곱하고, 더하고, 게이트를 통과시켜요. AND와 OR에는 충분하지만 XOR에는 부족해요. 다음에는 뉴런들을 층으로 이어 볼 거예요. 뉴런마다 선을 하나씩 긋고, 다음 층이 그 선들을 합쳐 어떤 모양이든 만들어요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 뉴런을 층층이 이어요. 뉴런마다 선을 하나씩 긋고, 다음 층이 그 선들을 합쳐 어떤 모양이든 만들어 내요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../07/ko/"><span>이전 편 · 7편</span><b>시행착오와 보상으로 배우기: 강화 학습</b></a><div class="ep-pg next soon"><span>다음 편</span><b>9편은 <time datetime="2026-12-15T21:00:00+08:00" data-at="2026-12-15T21:00:00+08:00" data-fmt="when">12-15 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

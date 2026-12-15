@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一个人工神经元 — 从一条直线到大语言模型 #8</title>
+<meta name="description" content="三个数调对，这一个神经元就是与门。只改其中一个，它就成了或门。可有一个同样简单的规律，单个神经元怎么也学不会。看完这个视频，你就会知道人工神经元到底在算什么、它能做什么，以及它为什么做不出异或。 我们用权重、偏置和一道门（激活函数）搭出一个神经元：两个权重都是 1、偏置 −1.5，就是与门；把偏置挪到 −0.5，就成了或门，和第一季里的门一样。我们会看到，一个神经元只能画一条直线；再把 2,883,600 条不同的线在异或正方形的四个角上试一遍，没有一条能把四个角全分对；最后看一个拿异或来训练的神经元怎么干脆放弃，四个角都给出 0.5。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/08/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/08/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/08/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/08/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/08/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/08/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/08/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/08/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/08/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="一个人工神经元 — 从一条直线到大语言模型 #8">
+<meta property="og:description" content="三个数调对，这一个神经元就是与门。只改其中一个，它就成了或门。可有一个同样简单的规律，单个神经元怎么也学不会。看完这个视频，你就会知道人工神经元到底在算什么、它能做什么，以及它为什么做不出异或。 我们用权重、偏置和一道门（激活函数）搭出一个神经元：两个权重都是 1、偏置 −1.5，就是与门；把偏置挪到 −0.5，就成了或门，和第一季里的门一样。我们会看到，一个神经元只能画一条直线；再把 2,883,600 条不同的线在异或正方形的四个角上试一遍，没有一条能把四个角全分对；最后看一个拿异或来训练的神经元怎么干脆放弃，四个角都给出 0.5。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-08.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/08/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "一个人工神经元", "description": "三个数调对，这一个神经元就是与门。只改其中一个，它就成了或门。可有一个同样简单的规律，单个神经元怎么也学不会。看完这个视频，你就会知道人工神经元到底在算什么、它能做什么，以及它为什么做不出异或。 我们用权重、偏置和一道门（激活函数）搭出一个神经元：两个权重都是 1、偏置 −1.5，就是与门；把偏置挪到 −0.5，就成了或门，和第一季里的门一样。我们会看到，一个神经元只能画一条直线；再把 2,883,600 条不同的线在异或正方形的四个角上试一遍，没有一条能把四个角全分对；最后看一个拿异或来训练的神经元怎么干脆放弃，四个角都给出 0.5。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-08.webp"], "uploadDate": "2026-12-14T21:00:00+08:00", "duration": "PT3M53S", "embedUrl": "https://www.youtube.com/embed/mSTyXzKEL_g", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一条直线到大语言模型 · 第 8 集</p>
+      <h1 class="ep-title">一个人工神经元</h1>
+      <div class="vplayer" data-yt="mSTyXzKEL_g" data-title="一个人工神经元">
+        <button type="button" class="vplay" aria-label="播放: 一个人工神经元">
+          <img src="../../../../assets/img/videos/ai-08.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/mSTyXzKEL_g" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">三个数调对，这一个神经元就是与门。只改其中一个，它就成了或门。可有一个同样简单的规律，单个神经元怎么也学不会。看完这个视频，你就会知道人工神经元到底在算什么、它能做什么，以及它为什么做不出异或。<br>我们用权重、偏置和一道门（激活函数）搭出一个神经元：两个权重都是 1、偏置 −1.5，就是与门；把偏置挪到 −0.5，就成了或门，和第一季里的门一样。我们会看到，一个神经元只能画一条直线；再把 2,883,600 条不同的线在异或正方形的四个角上试一遍，没有一条能把四个角全分对；最后看一个拿异或来训练的神经元怎么干脆放弃，四个角都给出 0.5。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>一个神经元，两种门</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>权重、偏置和一道门</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=73" data-t="73" rel="noopener"><span class="t">1:13</span>与门、或门和非门</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=124" data-t="124" rel="noopener"><span class="t">2:04</span>一个神经元，一条线</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=169" data-t="169" rel="noopener"><span class="t">2:49</span>异或为什么不行</a></li>
+        <li><a href="https://youtu.be/mSTyXzKEL_g?t=211" data-t="211" rel="noopener"><span class="t">3:31</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>三个数调对，这一个神经元就是与门。只改其中一个，它就成了或门。可有一个同样简单的规律，单个神经元怎么也学不会。今天讲：一个人工神经元，它能做什么、做不了什么。</p>
+        <p>名字借自脑子里的神经细胞，可这只是个很粗的比方。人工神经元没什么神秘的，就是一点算术。每个输入乘上自己的权重，全部加起来，再加一个数，叫偏置。权重大，这个输入就说话算数；权重是负的，它就投反对票。然后总数过一道门。最简单的门：大于零出一，不然出零。这道门叫激活函数。偏置决定这个神经元多容易被点亮。</p>
+        <p>还记得第一季第 1 集的与门吗？两个输入都是 1，输出才是 1。两个输入的权重都给 1，偏置设成负一点五。只有一加一能超过零。现在把偏置拉到负零点五。只要有一个 1 就能点亮它：这就是或门。连非门都行：一个输入，权重负一，偏置零点五。这下进来一个 1，反而把它压到零以下。同一个神经元，同一道算术，只是数不一样。找出合适的数，正是“学”要做的事。</p>
+        <p>把四组输入放到平面上，当成正方形的四个角：零零、零一、一零、一一。加权和正好是零的地方，连成一条直线：一边出 1，另一边出 0。与门的线切下一个角，或门的线切下对面那个角。把硬台阶换成第 4 集那条平滑的 S 形曲线，这个神经元就是那个垃圾邮件分类器：一条直直的分界线。</p>
+        <p>再试异或，也是第一季讲过的：两个输入不一样，输出才是 1。两个 1 在一条对角线上，两个 0 在另一条上。这条线随你怎么转，总有至少一个角落在错的那边。让它自己去训练，它干脆放弃：四个角都给同一个不上不下的答案。一个神经元只能画一条直线，仅此而已。第一季里，异或是用好几个门拼出来的。提示就在这儿。</p>
+        <p>一个神经元：乘、加、过一道门。做与门、或门够了，做异或不够。下一集：把神经元一层层连起来。每个神经元画一条线，下一层把这些线拼成任何形状。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：把神经元一层层连起来，每个神经元画一条线，下一层把这些线拼成任何形状。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../07/zh-cn/"><span>上一集 · 第 7 集</span><b>试错中学：强化学习</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 9 集 <time datetime="2026-12-15T21:00:00+08:00" data-at="2026-12-15T21:00:00+08:00" data-fmt="when">12-15 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
