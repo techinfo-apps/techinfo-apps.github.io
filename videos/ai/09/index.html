@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wire Neurons Together: Layers, XOR and GPUs — From a Straight Line to a Language Model #9</title>
+<meta name="description" content="One neuron draws one straight line. Wire many together in layers, and the boundary winds between two tangled spirals. The neurons are the same simple ones; the only new idea is how they&#x27;re connected. By the end of this video you&#x27;ll know how layers of neurons solve problems a single neuron can&#x27;t, and why graphics chips run them so fast. We solve XOR with three neurons (an OR, a NOT-AND and an AND), see that a whole layer is one matrix multiplication, and find out why the gate can&#x27;t be left out: without it, a hundred layers still draw one straight line. Then we train small toy networks on two spirals of 100 points each: a single neuron gets 58.5% of the points right, two layers of 32 neurons reach 99.0%, and three layers of 64 reach 99.5% (all measured on the training points). Last, we see why a graphics chip (GPU) is so good at this work: even this small network does 8,384 multiply-adds for every point, and none has to wait for another.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/09/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/09/" data-lang="en" data-href="./">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/09/zh-cn/" data-lang="zh-CN" data-href="./zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/09/zh-tw/" data-lang="zh-TW" data-href="./zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/09/ja/" data-lang="ja" data-href="./ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/09/ko/" data-lang="ko" data-href="./ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/09/es/" data-lang="es" data-href="./es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/09/fr/" data-lang="fr" data-href="./fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/09/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Wire Neurons Together: Layers, XOR and GPUs — From a Straight Line to a Language Model #9">
+<meta property="og:description" content="One neuron draws one straight line. Wire many together in layers, and the boundary winds between two tangled spirals. The neurons are the same simple ones; the only new idea is how they&#x27;re connected. By the end of this video you&#x27;ll know how layers of neurons solve problems a single neuron can&#x27;t, and why graphics chips run them so fast. We solve XOR with three neurons (an OR, a NOT-AND and an AND), see that a whole layer is one matrix multiplication, and find out why the gate can&#x27;t be left out: without it, a hundred layers still draw one straight line. Then we train small toy networks on two spirals of 100 points each: a single neuron gets 58.5% of the points right, two layers of 32 neurons reach 99.0%, and three layers of 64 reach 99.5% (all measured on the training points). Last, we see why a graphics chip (GPU) is so good at this work: even this small network does 8,384 multiply-adds for every point, and none has to wait for another.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-09.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/09/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Wire Neurons Together: Layers, XOR and GPUs", "description": "One neuron draws one straight line. Wire many together in layers, and the boundary winds between two tangled spirals. The neurons are the same simple ones; the only new idea is how they're connected. By the end of this video you'll know how layers of neurons solve problems a single neuron can't, and why graphics chips run them so fast. We solve XOR with three neurons (an OR, a NOT-AND and an AND), see that a whole layer is one matrix multiplication, and find out why the gate can't be left out: without it, a hundred layers still draw one straight line. Then we train small toy networks on two spirals of 100 points each: a single neuron gets 58.5% of the points right, two layers of 32 neurons reach 99.0%, and three layers of 64 reach 99.5% (all measured on the training points). Last, we see why a graphics chip (GPU) is so good at this work: even this small network does 8,384 multiply-adds for every point, and none has to wait for another.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-09.webp"], "uploadDate": "2026-12-15T21:00:00+08:00", "duration": "PT4M32S", "embedUrl": "https://www.youtube.com/embed/hLskvCGyPoY", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../" data-page-lang="en">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../videos/">All episodes</a> · From a Straight Line to a Language Model · Episode 9</p>
+      <h1 class="ep-title">Wire Neurons Together: Layers, XOR and GPUs</h1>
+      <div class="vplayer" data-yt="hLskvCGyPoY" data-title="Wire Neurons Together: Layers, XOR and GPUs">
+        <button type="button" class="vplay" aria-label="Play: Wire Neurons Together: Layers, XOR and GPUs">
+          <img src="../../../assets/img/videos/ai-09.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Pressing play loads the video from YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/hLskvCGyPoY" rel="noopener">Watch on YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">One neuron draws one straight line. Wire many together in layers, and the boundary winds between two tangled spirals. The neurons are the same simple ones; the only new idea is how they&#x27;re connected. By the end of this video you&#x27;ll know how layers of neurons solve problems a single neuron can&#x27;t, and why graphics chips run them so fast.<br>We solve XOR with three neurons (an OR, a NOT-AND and an AND), see that a whole layer is one matrix multiplication, and find out why the gate can&#x27;t be left out: without it, a hundred layers still draw one straight line. Then we train small toy networks on two spirals of 100 points each: a single neuron gets 58.5% of the points right, two layers of 32 neurons reach 99.0%, and three layers of 64 reach 99.5% (all measured on the training points). Last, we see why a graphics chip (GPU) is so good at this work: even this small network does 8,384 multiply-adds for every point, and none has to wait for another.</p>
+      <p class="ep-ai">Every animation in this video is drawn by code, and the narration is an AI voice.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapters</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Spirals and layers</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>Two lines solve XOR</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=83" data-t="83" rel="noopener"><span class="t">1:23</span>A layer is a matrix</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=114" data-t="114" rel="noopener"><span class="t">1:54</span>Why the gate matters</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=159" data-t="159" rel="noopener"><span class="t">2:39</span>Untangling two spirals</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=198" data-t="198" rel="noopener"><span class="t">3:18</span>Why graphics chips are fast</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=249" data-t="249" rel="noopener"><span class="t">4:09</span>What&#x27;s next</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcript</h2>
+        <div class="ep-text">
+        <p>One neuron draws one straight line. Wire many together in layers, and the boundary winds between two tangled spirals. The neurons are the same simple ones. The only new idea is how they&#x27;re connected. Today: wiring neurons into layers, and why graphics chips run them so fast.</p>
+        <p>Last time, XOR beat a single neuron, because one line can&#x27;t split its four corners. So let&#x27;s use two lines, from two neurons side by side. The first switches on if either input is one. The second switches on unless both are one. A third neuron takes their two answers as its inputs, and switches on only when both say yes: an AND gate. What&#x27;s left is the strip between the two lines, exactly the two corners where XOR is one. It&#x27;s the same recipe as season one: an OR, a NOT-AND, then an AND. The neurons in the middle form a hidden layer.</p>
+        <p>Real networks have many neurons in each layer, and many layers in a row. Every neuron in a layer sees the same inputs, each with its own row of weights. Stack those rows, and you get a grid of numbers: a matrix. Running the whole layer is one matrix multiplication: each row times the inputs, multiply and add, multiply and add.</p>
+        <p>But leave out the gate, and each layer only multiplies and adds. Two rounds of multiply-and-add still collapse into one multiply-and-add. So a hundred layers without gates still draw only one straight line. The gate is what lets each layer bend. Today&#x27;s most common one is almost too simple: negative numbers become zero, and positive ones pass straight through. Each neuron adds a bend. With enough neurons and layers, the bends add up to curves of almost any shape.</p>
+        <p>Here are two spirals, wound around each other. A single neuron cuts straight across them, barely better than guessing. A layer of four neurons adds a few bends. Thirty-two in one layer do better, but the arms are still tangled. Add a second layer, then a third, and the boundary winds right between the arms, until each spiral sits on its own side.</p>
+        <p>Under the hood, it&#x27;s all matrix multiplication. Even this little network does thousands of multiply-adds for every single point. And none of them has to wait for another, so they can all happen at the same time. In season one, we built a multiplier out of gates, and met chips with several cores. A graphics chip, or GPU, takes that much further: thousands of small cores, all multiplying and adding at once. That&#x27;s why neural networks are usually trained on graphics chips. The work is huge, but it splits into tiny pieces that don&#x27;t depend on each other.</p>
+        <p>Layers, in one line: each neuron draws a line, the gates let it bend, and more layers combine the bends into any shape. Next time: when a network like this gets an answer wrong, how does each weight know its share of the blame? Backpropagation. See you there.</p>
+        </div>
+        <p class="ep-close">Next episode: backpropagation, how a network works out how much each weight is to blame when its answer is wrong.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../08/"><span>Previous · Episode 8</span><b>One Artificial Neuron</b></a><div class="ep-pg next soon"><span>Next</span><b>Episode 10 comes out <time datetime="2026-12-16T21:00:00+08:00" data-at="2026-12-16T21:00:00+08:00" data-fmt="when">12-16 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../assets/strings.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/videos.js"></script>
+</body>
+</html>

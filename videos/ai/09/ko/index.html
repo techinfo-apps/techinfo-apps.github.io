@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뉴런 연결하기: 층, XOR, GPU — 직선 하나에서 언어 모델까지 #9</title>
+<meta name="description" content="뉴런 하나는 직선 하나를 그어요. 여러 개를 층으로 이으면, 경계가 뒤엉킨 두 나선 사이를 굽이굽이 지나가요. 뉴런은 여전히 단순한 그대로이고, 새로운 것은 어떻게 이었느냐뿐이에요. 이 영상을 다 보고 나면, 층으로 쌓은 뉴런이 뉴런 하나로는 풀 수 없는 문제를 어떻게 푸는지, 그리고 그래픽 칩이 왜 이걸 그렇게 빠르게 계산하는지 알게 돼요. 뉴런 세 개(OR, NOT-AND, AND)로 XOR을 풀고, 한 층을 계산하는 것이 행렬 곱셈 한 번이라는 것을 확인하고, 게이트를 빼면 안 되는 이유, 즉 게이트가 없으면 백 층을 쌓아도 직선 하나밖에 못 긋는다는 것도 알아봐요. 그다음 점 100개씩인 두 나선으로 작은 장난감 신경망을 훈련해요. 뉴런 하나는 58.5%만 맞히고, 32개짜리 층 두 개는 99.0%, 64개짜리 층 세 개는 99.5%까지 올라가요(모두 훈련용 점으로 잰 값이에요). 마지막으로 그래픽 칩(GPU)이 이런 일을 왜 이렇게 잘하는지 살펴봐요. 이 작은 신경망도 점 하나마다 곱셈과 덧셈을 8384번 하고, 그 계산들은 서로 기다릴 필요가 없어요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/09/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/09/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/09/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/09/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/09/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/09/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/09/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/09/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/09/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="뉴런 연결하기: 층, XOR, GPU — 직선 하나에서 언어 모델까지 #9">
+<meta property="og:description" content="뉴런 하나는 직선 하나를 그어요. 여러 개를 층으로 이으면, 경계가 뒤엉킨 두 나선 사이를 굽이굽이 지나가요. 뉴런은 여전히 단순한 그대로이고, 새로운 것은 어떻게 이었느냐뿐이에요. 이 영상을 다 보고 나면, 층으로 쌓은 뉴런이 뉴런 하나로는 풀 수 없는 문제를 어떻게 푸는지, 그리고 그래픽 칩이 왜 이걸 그렇게 빠르게 계산하는지 알게 돼요. 뉴런 세 개(OR, NOT-AND, AND)로 XOR을 풀고, 한 층을 계산하는 것이 행렬 곱셈 한 번이라는 것을 확인하고, 게이트를 빼면 안 되는 이유, 즉 게이트가 없으면 백 층을 쌓아도 직선 하나밖에 못 긋는다는 것도 알아봐요. 그다음 점 100개씩인 두 나선으로 작은 장난감 신경망을 훈련해요. 뉴런 하나는 58.5%만 맞히고, 32개짜리 층 두 개는 99.0%, 64개짜리 층 세 개는 99.5%까지 올라가요(모두 훈련용 점으로 잰 값이에요). 마지막으로 그래픽 칩(GPU)이 이런 일을 왜 이렇게 잘하는지 살펴봐요. 이 작은 신경망도 점 하나마다 곱셈과 덧셈을 8384번 하고, 그 계산들은 서로 기다릴 필요가 없어요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-09.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/09/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "뉴런 연결하기: 층, XOR, GPU", "description": "뉴런 하나는 직선 하나를 그어요. 여러 개를 층으로 이으면, 경계가 뒤엉킨 두 나선 사이를 굽이굽이 지나가요. 뉴런은 여전히 단순한 그대로이고, 새로운 것은 어떻게 이었느냐뿐이에요. 이 영상을 다 보고 나면, 층으로 쌓은 뉴런이 뉴런 하나로는 풀 수 없는 문제를 어떻게 푸는지, 그리고 그래픽 칩이 왜 이걸 그렇게 빠르게 계산하는지 알게 돼요. 뉴런 세 개(OR, NOT-AND, AND)로 XOR을 풀고, 한 층을 계산하는 것이 행렬 곱셈 한 번이라는 것을 확인하고, 게이트를 빼면 안 되는 이유, 즉 게이트가 없으면 백 층을 쌓아도 직선 하나밖에 못 긋는다는 것도 알아봐요. 그다음 점 100개씩인 두 나선으로 작은 장난감 신경망을 훈련해요. 뉴런 하나는 58.5%만 맞히고, 32개짜리 층 두 개는 99.0%, 64개짜리 층 세 개는 99.5%까지 올라가요(모두 훈련용 점으로 잰 값이에요). 마지막으로 그래픽 칩(GPU)이 이런 일을 왜 이렇게 잘하는지 살펴봐요. 이 작은 신경망도 점 하나마다 곱셈과 덧셈을 8384번 하고, 그 계산들은 서로 기다릴 필요가 없어요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-09.webp"], "uploadDate": "2026-12-15T21:00:00+08:00", "duration": "PT4M32S", "embedUrl": "https://www.youtube.com/embed/hLskvCGyPoY", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 9편</p>
+      <h1 class="ep-title">뉴런 연결하기: 층, XOR, GPU</h1>
+      <div class="vplayer" data-yt="hLskvCGyPoY" data-title="뉴런 연결하기: 층, XOR, GPU">
+        <button type="button" class="vplay" aria-label="재생: 뉴런 연결하기: 층, XOR, GPU">
+          <img src="../../../../assets/img/videos/ai-09.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/hLskvCGyPoY" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">뉴런 하나는 직선 하나를 그어요. 여러 개를 층으로 이으면, 경계가 뒤엉킨 두 나선 사이를 굽이굽이 지나가요. 뉴런은 여전히 단순한 그대로이고, 새로운 것은 어떻게 이었느냐뿐이에요. 이 영상을 다 보고 나면, 층으로 쌓은 뉴런이 뉴런 하나로는 풀 수 없는 문제를 어떻게 푸는지, 그리고 그래픽 칩이 왜 이걸 그렇게 빠르게 계산하는지 알게 돼요.<br>뉴런 세 개(OR, NOT-AND, AND)로 XOR을 풀고, 한 층을 계산하는 것이 행렬 곱셈 한 번이라는 것을 확인하고, 게이트를 빼면 안 되는 이유, 즉 게이트가 없으면 백 층을 쌓아도 직선 하나밖에 못 긋는다는 것도 알아봐요. 그다음 점 100개씩인 두 나선으로 작은 장난감 신경망을 훈련해요. 뉴런 하나는 58.5%만 맞히고, 32개짜리 층 두 개는 99.0%, 64개짜리 층 세 개는 99.5%까지 올라가요(모두 훈련용 점으로 잰 값이에요). 마지막으로 그래픽 칩(GPU)이 이런 일을 왜 이렇게 잘하는지 살펴봐요. 이 작은 신경망도 점 하나마다 곱셈과 덧셈을 8384번 하고, 그 계산들은 서로 기다릴 필요가 없어요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>나선과 층</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>선 두 개로 XOR 풀기</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=83" data-t="83" rel="noopener"><span class="t">1:23</span>층은 하나의 행렬</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=114" data-t="114" rel="noopener"><span class="t">1:54</span>게이트가 꼭 필요한 이유</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=159" data-t="159" rel="noopener"><span class="t">2:39</span>두 나선 풀어내기</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=198" data-t="198" rel="noopener"><span class="t">3:18</span>그래픽 칩이 빠른 이유</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=249" data-t="249" rel="noopener"><span class="t">4:09</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>뉴런 하나는 직선 하나를 그어요. 여러 개를 층으로 이으면, 경계가 뒤엉킨 두 나선 사이를 굽이굽이 지나가요. 뉴런은 똑같이 단순한 뉴런이에요. 새로운 아이디어는 어떻게 연결하느냐뿐이에요. 오늘은 뉴런을 층으로 이어 붙이는 방법과, 그래픽 칩이 이걸 그토록 빠르게 돌리는 이유를 알아봐요.</p>
+        <p>지난 화에서 XOR은 뉴런 하나로는 풀 수 없었어요. 선 하나로는 네 꼭짓점을 나눌 수 없으니까요. 그러니 뉴런 두 개를 나란히 놓고 선을 두 개 써 볼게요. 첫 번째 뉴런은 입력 중 하나라도 1이면 켜져요. 두 번째 뉴런은 둘 다 1인 경우만 빼고 켜져요. 세 번째 뉴런은 그 두 답을 입력으로 받아서 둘 다 “예”라고 할 때만 켜져요. AND 게이트예요. 남는 건 두 선 사이의 띠 모양 영역이고, 바로 XOR이 1이 되는 두 꼭짓점이에요. 시즌 1과 똑같은 레시피예요. OR, NOT-AND, 그리고 AND요. 가운데 있는 뉴런들이 은닉층이 돼요.</p>
+        <p>실제 신경망은 층마다 뉴런이 많고, 그런 층이 여러 겹 이어져 있어요. 한 층의 뉴런은 모두 같은 입력을 보지만, 저마다 자기만의 가중치 한 줄을 가져요. 그 줄들을 쌓으면 숫자 표가 되는데, 이것이 행렬이에요. 한 층 전체를 계산하는 것은 행렬 곱셈 한 번이에요. 각 행에 입력을 곱하고, 곱해서 더하고, 곱해서 더해요.</p>
+        <p>하지만 게이트를 빼면, 각 층은 곱하고 더하기만 해요. 곱하고 더하는 걸 두 번 거쳐도 결국 곱하고 더하는 한 번으로 합쳐져 버려요. 그래서 게이트 없는 층을 100겹 쌓아도 그을 수 있는 건 직선 하나뿐이에요. 게이트가 있어야 각 층이 선을 구부릴 수 있어요. 요즘 가장 많이 쓰는 게이트는 너무 단순해서 놀라울 정도예요. 음수는 0이 되고, 양수는 그대로 통과해요. 뉴런 하나마다 굽은 곳이 하나씩 더해져요. 뉴런과 층이 충분하면, 그 굽이들이 쌓여서 거의 어떤 모양의 곡선도 만들어요.</p>
+        <p>서로 감겨 있는 나선 두 개가 있어요. 뉴런 하나는 그 위를 곧게 가르는 것뿐이라서 찍는 것보다 겨우 나을 정도예요. 뉴런 네 개로 된 층 하나는 굽이가 조금 생겨요. 한 층에 32개면 더 낫지만, 두 나선의 팔은 아직 뒤엉켜 있어요. 두 번째 층, 세 번째 층을 더하면 경계가 두 팔 사이로 정확히 굽이쳐 들어가서, 마침내 두 나선이 각자 자기 쪽에 놓여요.</p>
+        <p>내부를 들여다보면 전부 행렬 곱셈이에요. 이 작은 신경망조차 점 하나마다 곱하고 더하는 계산을 수천 번 해요. 게다가 그중 어느 것도 다른 계산을 기다릴 필요가 없어서 전부 동시에 할 수 있어요. 시즌 1에서는 게이트로 곱셈기를 만들었고, 코어가 여러 개 있는 칩도 만났어요. 그래픽 칩, 즉 GPU는 그걸 훨씬 더 밀고 나간 거예요. 작은 코어 수천 개가 한꺼번에 곱하고 더해요. 그래서 신경망은 보통 그래픽 칩에서 훈련해요. 일은 엄청나게 많지만, 서로 의존하지 않는 아주 작은 조각으로 나눌 수 있거든요.</p>
+        <p>층을 한 줄로 말하면, 뉴런마다 선을 하나씩 긋고, 게이트가 그 선을 구부리고, 층이 많아지면 그 굽이들이 합쳐져 어떤 모양이든 만들어요. 다음에는 이런 신경망이 답을 틀렸을 때, 가중치 하나하나가 자기 책임이 얼마나 되는지 어떻게 아는지 알아봐요. 역전파예요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 역전파. 신경망이 답을 틀렸을 때, 가중치 하나하나가 자기 책임이 얼마인지 어떻게 아는지 살펴봐요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../08/ko/"><span>이전 편 · 8편</span><b>인공 뉴런 하나</b></a><div class="ep-pg next soon"><span>다음 편</span><b>10편은 <time datetime="2026-12-16T21:00:00+08:00" data-at="2026-12-16T21:00:00+08:00" data-fmt="when">12-16 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

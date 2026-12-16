@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conectar neuronas: capas, XOR y GPU — De una línea recta a un modelo de lenguaje #9</title>
+<meta name="description" content="Una neurona traza una sola línea recta. Conecta muchas en capas y la frontera serpentea entre dos espirales enredadas. Las neuronas son las mismas, igual de simples; lo único nuevo es cómo se conectan. Al final de este video sabrás cómo las capas de neuronas resuelven problemas que una sola neurona no puede, y por qué los chips gráficos las ejecutan tan rápido. Resolvemos XOR con tres neuronas (una OR, una NOT-AND y una AND), vemos que una capa entera es una sola multiplicación de matrices y descubrimos por qué no se puede prescindir de la puerta: sin ella, cien capas siguen trazando una sola línea recta. Después entrenamos pequeñas redes de juguete con dos espirales de 100 puntos cada una: una sola neurona acierta el 58,5 % de los puntos, dos capas de 32 neuronas llegan al 99,0 % y tres capas de 64 llegan al 99,5 % (todo medido con los puntos de entrenamiento). Por último vemos por qué un chip gráfico (GPU) es tan bueno en este trabajo: incluso esta red pequeña hace 8384 multiplicaciones y sumas por cada punto, y ninguna tiene que esperar a otra.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/09/es/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/09/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/09/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/09/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/09/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/09/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/09/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/09/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/09/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Conectar neuronas: capas, XOR y GPU — De una línea recta a un modelo de lenguaje #9">
+<meta property="og:description" content="Una neurona traza una sola línea recta. Conecta muchas en capas y la frontera serpentea entre dos espirales enredadas. Las neuronas son las mismas, igual de simples; lo único nuevo es cómo se conectan. Al final de este video sabrás cómo las capas de neuronas resuelven problemas que una sola neurona no puede, y por qué los chips gráficos las ejecutan tan rápido. Resolvemos XOR con tres neuronas (una OR, una NOT-AND y una AND), vemos que una capa entera es una sola multiplicación de matrices y descubrimos por qué no se puede prescindir de la puerta: sin ella, cien capas siguen trazando una sola línea recta. Después entrenamos pequeñas redes de juguete con dos espirales de 100 puntos cada una: una sola neurona acierta el 58,5 % de los puntos, dos capas de 32 neuronas llegan al 99,0 % y tres capas de 64 llegan al 99,5 % (todo medido con los puntos de entrenamiento). Por último vemos por qué un chip gráfico (GPU) es tan bueno en este trabajo: incluso esta red pequeña hace 8384 multiplicaciones y sumas por cada punto, y ninguna tiene que esperar a otra.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-09.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/09/es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Conectar neuronas: capas, XOR y GPU", "description": "Una neurona traza una sola línea recta. Conecta muchas en capas y la frontera serpentea entre dos espirales enredadas. Las neuronas son las mismas, igual de simples; lo único nuevo es cómo se conectan. Al final de este video sabrás cómo las capas de neuronas resuelven problemas que una sola neurona no puede, y por qué los chips gráficos las ejecutan tan rápido. Resolvemos XOR con tres neuronas (una OR, una NOT-AND y una AND), vemos que una capa entera es una sola multiplicación de matrices y descubrimos por qué no se puede prescindir de la puerta: sin ella, cien capas siguen trazando una sola línea recta. Después entrenamos pequeñas redes de juguete con dos espirales de 100 puntos cada una: una sola neurona acierta el 58,5 % de los puntos, dos capas de 32 neuronas llegan al 99,0 % y tres capas de 64 llegan al 99,5 % (todo medido con los puntos de entrenamiento). Por último vemos por qué un chip gráfico (GPU) es tan bueno en este trabajo: incluso esta red pequeña hace 8384 multiplicaciones y sumas por cada punto, y ninguna tiene que esperar a otra.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-09.webp"], "uploadDate": "2026-12-15T21:00:00+08:00", "duration": "PT4M32S", "embedUrl": "https://www.youtube.com/embed/hLskvCGyPoY", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="es">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Todos los episodios</a> · De una línea recta a un modelo de lenguaje · Episodio 9</p>
+      <h1 class="ep-title">Conectar neuronas: capas, XOR y GPU</h1>
+      <div class="vplayer" data-yt="hLskvCGyPoY" data-title="Conectar neuronas: capas, XOR y GPU">
+        <button type="button" class="vplay" aria-label="Reproducir: Conectar neuronas: capas, XOR y GPU">
+          <img src="../../../../assets/img/videos/ai-09.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Al pulsar reproducir, el video se carga desde YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/hLskvCGyPoY" rel="noopener">Ver en YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Suscribirse en YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Una neurona traza una sola línea recta. Conecta muchas en capas y la frontera serpentea entre dos espirales enredadas. Las neuronas son las mismas, igual de simples; lo único nuevo es cómo se conectan. Al final de este video sabrás cómo las capas de neuronas resuelven problemas que una sola neurona no puede, y por qué los chips gráficos las ejecutan tan rápido.<br>Resolvemos XOR con tres neuronas (una OR, una NOT-AND y una AND), vemos que una capa entera es una sola multiplicación de matrices y descubrimos por qué no se puede prescindir de la puerta: sin ella, cien capas siguen trazando una sola línea recta. Después entrenamos pequeñas redes de juguete con dos espirales de 100 puntos cada una: una sola neurona acierta el 58,5 % de los puntos, dos capas de 32 neuronas llegan al 99,0 % y tres capas de 64 llegan al 99,5 % (todo medido con los puntos de entrenamiento). Por último vemos por qué un chip gráfico (GPU) es tan bueno en este trabajo: incluso esta red pequeña hace 8384 multiplicaciones y sumas por cada punto, y ninguna tiene que esperar a otra.</p>
+      <p class="ep-ai">Todas las animaciones de este video están dibujadas con código, y la narración es una voz de IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Capítulos</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Espirales y capas</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>Dos líneas resuelven XOR</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=83" data-t="83" rel="noopener"><span class="t">1:23</span>Una capa es una matriz</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=114" data-t="114" rel="noopener"><span class="t">1:54</span>Por qué importa la puerta</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=159" data-t="159" rel="noopener"><span class="t">2:39</span>Desenredar dos espirales</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=198" data-t="198" rel="noopener"><span class="t">3:18</span>Por qué los chips gráficos son rápidos</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=249" data-t="249" rel="noopener"><span class="t">4:09</span>Qué sigue</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcripción</h2>
+        <div class="ep-text">
+        <p>Una neurona traza una sola línea recta. Conecta muchas en capas, y la frontera serpentea entre dos espirales enredadas. Las neuronas son las mismas, igual de simples. La única idea nueva es cómo se conectan. Hoy: cómo conectar neuronas en capas, y por qué los chips gráficos las ejecutan tan rápido.</p>
+        <p>La vez pasada, XOR derrotó a una sola neurona, porque una línea no puede separar sus cuatro esquinas. Así que usemos dos líneas, trazadas por dos neuronas, una junto a la otra. La primera se enciende si alguna entrada es 1. La segunda se enciende salvo que las dos sean 1. Una tercera neurona toma sus dos respuestas como entradas, y se enciende solo cuando las dos dicen que sí: una puerta AND. Lo que queda es la franja entre las dos líneas, justo las dos esquinas donde XOR vale 1. Es la misma receta de la primera temporada: una OR, una NOT-AND y luego una AND. Las neuronas del medio forman una capa oculta.</p>
+        <p>Las redes reales tienen muchas neuronas en cada capa, y muchas capas seguidas. Todas las neuronas de una capa ven las mismas entradas, cada una con su propia fila de pesos. Apila esas filas y obtienes una cuadrícula de números: una matriz. Calcular toda la capa es una sola multiplicación de matrices: cada fila por las entradas, multiplicar y sumar, multiplicar y sumar.</p>
+        <p>Pero si quitas la puerta, cada capa solo multiplica y suma. Dos rondas de multiplicar y sumar se reducen, aun así, a una sola. Así que cien capas sin puertas siguen trazando una sola línea recta. La puerta es lo que permite que cada capa se doble. La más común hoy es casi demasiado simple: los números negativos pasan a cero, y los positivos pasan tal cual. Cada neurona añade una curva. Con suficientes neuronas y capas, las curvas se suman hasta formar casi cualquier forma.</p>
+        <p>Aquí hay dos espirales, enrolladas una en torno a la otra. Una sola neurona las corta en línea recta, apenas mejor que adivinar. Una capa de cuatro neuronas añade unas cuantas curvas. Treinta y dos en una capa lo hacen mejor, pero los brazos siguen enredados. Añade una segunda capa, luego una tercera, y la frontera serpentea justo entre los brazos, hasta que cada espiral queda de su lado.</p>
+        <p>Por dentro, todo es multiplicación de matrices. Hasta esta pequeña red hace miles de multiplicaciones y sumas por cada punto. Y ninguna tiene que esperar a otra, así que todas pueden ocurrir a la vez. En la primera temporada construimos un multiplicador con puertas, y conocimos chips con varios núcleos. Un chip gráfico, o GPU, lleva eso mucho más lejos: miles de núcleos pequeños, todos multiplicando y sumando a la vez. Por eso las redes neuronales suelen entrenarse en chips gráficos. El trabajo es enorme, pero se divide en piezas diminutas que no dependen unas de otras.</p>
+        <p>Las capas, en una línea: cada neurona traza una línea, las puertas le permiten doblarse, y más capas combinan las curvas en cualquier forma. La próxima vez: cuando una red como esta se equivoca, ¿cómo sabe cada peso su parte de la culpa? La retropropagación. Nos vemos allí.</p>
+        </div>
+        <p class="ep-close">Próximo episodio: la retropropagación, cómo una red averigua cuánta culpa tiene cada peso cuando su respuesta es incorrecta.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../08/es/"><span>Anterior · Episodio 8</span><b>Una neurona artificial</b></a><div class="ep-pg next soon"><span>Siguiente</span><b>El episodio 10 sale el <time datetime="2026-12-16T21:00:00+08:00" data-at="2026-12-16T21:00:00+08:00" data-fmt="when">12-16 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

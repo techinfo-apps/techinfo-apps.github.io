@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ニューロンをつなぐ：層、XOR、GPU — 一本の直線から言語モデルまで #9</title>
+<meta name="description" content="ニューロン1つが引けるのは直線1本です。たくさんを層にしてつなぐと、境界線は、からみ合う2本のらせんのあいだをぬって進みます。ニューロンは相変わらず単純なままで、新しいのは、つなぎ方だけです。この動画を見終わるころには、ニューロンを層にすると、1つでは解けない問題がなぜ解けるのか、そしてグラフィックスチップがそれをなぜこんなに速く計算できるのかがわかります。 3つのニューロン（OR、NOT-AND、AND）でXORを解き、1つの層の計算が行列の掛け算1回になることを見て、ゲートを省けない理由、つまりゲートがなければ100層重ねても直線1本しか引けないことを確かめます。そのあと、100点ずつの2本のらせんで、小さなおもちゃのネットワークを訓練します。ニューロン1つだと正解は58.5%、32個の層を2つ重ねると99.0%、64個の層を3つ重ねると99.5%です（どれも訓練用の点での結果）。最後に、グラフィックスチップ（GPU）がこの仕事に向いている理由を見ます。この小さなネットワークでも、点1つにつき8384回の掛け算と足し算が必要で、しかもそれらは互いを待つ必要がありません。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/09/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/09/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/09/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/09/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/09/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/09/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/09/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/09/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/09/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="ニューロンをつなぐ：層、XOR、GPU — 一本の直線から言語モデルまで #9">
+<meta property="og:description" content="ニューロン1つが引けるのは直線1本です。たくさんを層にしてつなぐと、境界線は、からみ合う2本のらせんのあいだをぬって進みます。ニューロンは相変わらず単純なままで、新しいのは、つなぎ方だけです。この動画を見終わるころには、ニューロンを層にすると、1つでは解けない問題がなぜ解けるのか、そしてグラフィックスチップがそれをなぜこんなに速く計算できるのかがわかります。 3つのニューロン（OR、NOT-AND、AND）でXORを解き、1つの層の計算が行列の掛け算1回になることを見て、ゲートを省けない理由、つまりゲートがなければ100層重ねても直線1本しか引けないことを確かめます。そのあと、100点ずつの2本のらせんで、小さなおもちゃのネットワークを訓練します。ニューロン1つだと正解は58.5%、32個の層を2つ重ねると99.0%、64個の層を3つ重ねると99.5%です（どれも訓練用の点での結果）。最後に、グラフィックスチップ（GPU）がこの仕事に向いている理由を見ます。この小さなネットワークでも、点1つにつき8384回の掛け算と足し算が必要で、しかもそれらは互いを待つ必要がありません。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-09.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/09/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "ニューロンをつなぐ：層、XOR、GPU", "description": "ニューロン1つが引けるのは直線1本です。たくさんを層にしてつなぐと、境界線は、からみ合う2本のらせんのあいだをぬって進みます。ニューロンは相変わらず単純なままで、新しいのは、つなぎ方だけです。この動画を見終わるころには、ニューロンを層にすると、1つでは解けない問題がなぜ解けるのか、そしてグラフィックスチップがそれをなぜこんなに速く計算できるのかがわかります。 3つのニューロン（OR、NOT-AND、AND）でXORを解き、1つの層の計算が行列の掛け算1回になることを見て、ゲートを省けない理由、つまりゲートがなければ100層重ねても直線1本しか引けないことを確かめます。そのあと、100点ずつの2本のらせんで、小さなおもちゃのネットワークを訓練します。ニューロン1つだと正解は58.5%、32個の層を2つ重ねると99.0%、64個の層を3つ重ねると99.5%です（どれも訓練用の点での結果）。最後に、グラフィックスチップ（GPU）がこの仕事に向いている理由を見ます。この小さなネットワークでも、点1つにつき8384回の掛け算と足し算が必要で、しかもそれらは互いを待つ必要がありません。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-09.webp"], "uploadDate": "2026-12-15T21:00:00+08:00", "duration": "PT4M32S", "embedUrl": "https://www.youtube.com/embed/hLskvCGyPoY", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 一本の直線から言語モデルまで · 第9話</p>
+      <h1 class="ep-title">ニューロンをつなぐ：層、XOR、GPU</h1>
+      <div class="vplayer" data-yt="hLskvCGyPoY" data-title="ニューロンをつなぐ：層、XOR、GPU">
+        <button type="button" class="vplay" aria-label="再生: ニューロンをつなぐ：層、XOR、GPU">
+          <img src="../../../../assets/img/videos/ai-09.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/hLskvCGyPoY" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">ニューロン1つが引けるのは直線1本です。たくさんを層にしてつなぐと、境界線は、からみ合う2本のらせんのあいだをぬって進みます。ニューロンは相変わらず単純なままで、新しいのは、つなぎ方だけです。この動画を見終わるころには、ニューロンを層にすると、1つでは解けない問題がなぜ解けるのか、そしてグラフィックスチップがそれをなぜこんなに速く計算できるのかがわかります。<br>3つのニューロン（OR、NOT-AND、AND）でXORを解き、1つの層の計算が行列の掛け算1回になることを見て、ゲートを省けない理由、つまりゲートがなければ100層重ねても直線1本しか引けないことを確かめます。そのあと、100点ずつの2本のらせんで、小さなおもちゃのネットワークを訓練します。ニューロン1つだと正解は58.5%、32個の層を2つ重ねると99.0%、64個の層を3つ重ねると99.5%です（どれも訓練用の点での結果）。最後に、グラフィックスチップ（GPU）がこの仕事に向いている理由を見ます。この小さなネットワークでも、点1つにつき8384回の掛け算と足し算が必要で、しかもそれらは互いを待つ必要がありません。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>らせんと層</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>2本の線でXORを解く</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=83" data-t="83" rel="noopener"><span class="t">1:23</span>層は行列</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=114" data-t="114" rel="noopener"><span class="t">1:54</span>ゲートが欠かせない理由</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=159" data-t="159" rel="noopener"><span class="t">2:39</span>2本のらせんをほどく</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=198" data-t="198" rel="noopener"><span class="t">3:18</span>グラフィックスチップが速い理由</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=249" data-t="249" rel="noopener"><span class="t">4:09</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>ニューロン1つが引けるのは直線1本です。たくさんを層にして結ぶと、境界線は、からみ合う2本のらせんのあいだをぬって進みます。ニューロンは、同じ単純なものです。新しいのは、つなぎ方だけです。今日は、ニューロンを層につなぐ方法と、グラフィックスチップがそれをとても速く計算できる理由です。</p>
+        <p>前回、XORは1つのニューロンには手に負えませんでした。1本の線では4つの角を分けられないからです。そこで、2つのニューロンを並べて、線を2本使いましょう。1つ目は、どちらかの入力が1ならオンになります。2つ目は、両方が1のとき以外はオンになります。3つ目のニューロンは、その2つの答えを入力として受け取り、両方が「はい」のときだけオンになります。ANDゲートです。残るのは、2本の線にはさまれた帯の部分で、ちょうどXORが1になる2つの角です。シーズン1とまったく同じレシピです。OR、NOT-AND、そしてAND。真ん中のニューロンたちが、隠れ層になります。</p>
+        <p>実際のネットワークでは、各層にたくさんのニューロンがあり、その層が何層も続きます。層の中のどのニューロンも同じ入力を受け取りますが、重みはそれぞれ自分専用の1行を持っています。その行を積み重ねると、数の表になります。これが行列です。層全体の計算は、行列の掛け算1回です。各行に入力をかけて、かけて足し、かけて足します。</p>
+        <p>ただし、ゲートを外すと、各層はかけて足すだけになります。かけて足す計算を2回重ねても、結局1回のかけて足す計算にまとまってしまいます。だから、ゲートのない層を100層重ねても、引ける線は直線1本だけです。ゲートがあるから、各層は線を曲げられます。今いちばんよく使われるゲートは、単純すぎるほどです。負の数は0になり、正の数はそのまま通ります。ニューロンが1つ増えるごとに、曲がりが1つ増えます。ニューロンと層が十分にあれば、その曲がりが重なって、ほとんどどんな形の曲線にもなります。</p>
+        <p>ここに、からみ合った2本のらせんがあります。ニューロン1つでは、まっすぐ横切るだけで、当てずっぽうとほとんど変わりません。4つのニューロンからなる層では、曲がりが少し増えます。1つの層に32個あれば、もっとよくなりますが、2本のらせんの腕はまだからみ合っています。2層目、3層目と足していくと、境界線は2本の腕のあいだをぴったりぬって進み、ついにそれぞれのらせんが自分の側に収まります。</p>
+        <p>中身はすべて行列の掛け算です。この小さなネットワークでさえ、1つの点を計算するのに、何千回ものかけて足す計算をしています。しかも、どの計算も他の計算を待つ必要がないので、すべて同時に進められます。シーズン1では、ゲートで乗算器を作り、コアがいくつもあるチップも見ました。グラフィックスチップ、つまりGPUは、それをさらに推し進めたものです。何千もの小さなコアが、いっせいにかけて、足します。だから、ニューラルネットワークの訓練には、たいていグラフィックスチップが使われます。作業量は膨大でも、お互いに頼り合わない小さな部分に分けられるからです。</p>
+        <p>層を一言でまとめると、ニューロンが1本ずつ線を引き、ゲートがそれを曲げ、層を増やせば、その曲がりが組み合わさってどんな形にもなります。次回は、こんなネットワークが答えを間違えたとき、それぞれの重みは、自分の責任の大きさをどうやって知るのか。誤差逆伝播法です。また次回。</p>
+        </div>
+        <p class="ep-close">次回：誤差逆伝播法。ネットワークが答えを間違えたとき、それぞれの重みが自分の責任の大きさをどう知るのかを見ます。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../08/ja/"><span>前の回 · 第8話</span><b>ひとつの人工ニューロン</b></a><div class="ep-pg next soon"><span>次の回</span><b>第10話は <time datetime="2026-12-16T21:00:00+08:00" data-at="2026-12-16T21:00:00+08:00" data-fmt="when">12-16 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

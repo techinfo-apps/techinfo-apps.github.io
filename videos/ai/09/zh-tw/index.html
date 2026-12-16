@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>把神經元連成網 — 從一條直線到大型語言模型 #9</title>
+<meta name="description" content="一個神經元只能畫一條直線。把很多個一層一層連起來，分界線就能繞進兩條纏在一起的螺旋中間。神經元還是那麼簡單，新東西只有一樣：怎麼把它們連起來。看完這支影片，你就會知道，一層一層的神經元怎麼解決單個神經元做不到的事，還有顯示晶片為什麼算它們特別快。 我們用三個神經元解開互斥或（一個或閘、一個反及閘、一個及閘），看到算一整層就是一次矩陣乘法，也弄明白為什麼那道閘門不能省：沒有它，一百層也只能畫一條直線。接著，我們在兩條各 100 個點的螺旋上訓練幾個小小的玩具神經網路：一個神經元只分對 58.5% 的點，兩層各 32 個神經元能到 99.0%，三層各 64 個能到 99.5%（都是在訓練用的點上算的）。最後看看顯示晶片（GPU）為什麼特別擅長這種工作：就這麼個小網路，每個點也要做 8384 次乘加，而且它們誰也不用等誰。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/09/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/09/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/09/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/09/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/09/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/09/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/09/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/09/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/09/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="把神經元連成網 — 從一條直線到大型語言模型 #9">
+<meta property="og:description" content="一個神經元只能畫一條直線。把很多個一層一層連起來，分界線就能繞進兩條纏在一起的螺旋中間。神經元還是那麼簡單，新東西只有一樣：怎麼把它們連起來。看完這支影片，你就會知道，一層一層的神經元怎麼解決單個神經元做不到的事，還有顯示晶片為什麼算它們特別快。 我們用三個神經元解開互斥或（一個或閘、一個反及閘、一個及閘），看到算一整層就是一次矩陣乘法，也弄明白為什麼那道閘門不能省：沒有它，一百層也只能畫一條直線。接著，我們在兩條各 100 個點的螺旋上訓練幾個小小的玩具神經網路：一個神經元只分對 58.5% 的點，兩層各 32 個神經元能到 99.0%，三層各 64 個能到 99.5%（都是在訓練用的點上算的）。最後看看顯示晶片（GPU）為什麼特別擅長這種工作：就這麼個小網路，每個點也要做 8384 次乘加，而且它們誰也不用等誰。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-09.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/09/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "把神經元連成網", "description": "一個神經元只能畫一條直線。把很多個一層一層連起來，分界線就能繞進兩條纏在一起的螺旋中間。神經元還是那麼簡單，新東西只有一樣：怎麼把它們連起來。看完這支影片，你就會知道，一層一層的神經元怎麼解決單個神經元做不到的事，還有顯示晶片為什麼算它們特別快。 我們用三個神經元解開互斥或（一個或閘、一個反及閘、一個及閘），看到算一整層就是一次矩陣乘法，也弄明白為什麼那道閘門不能省：沒有它，一百層也只能畫一條直線。接著，我們在兩條各 100 個點的螺旋上訓練幾個小小的玩具神經網路：一個神經元只分對 58.5% 的點，兩層各 32 個神經元能到 99.0%，三層各 64 個能到 99.5%（都是在訓練用的點上算的）。最後看看顯示晶片（GPU）為什麼特別擅長這種工作：就這麼個小網路，每個點也要做 8384 次乘加，而且它們誰也不用等誰。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-09.webp"], "uploadDate": "2026-12-15T21:00:00+08:00", "duration": "PT4M32S", "embedUrl": "https://www.youtube.com/embed/hLskvCGyPoY", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一條直線到大型語言模型 · 第 9 集</p>
+      <h1 class="ep-title">把神經元連成網</h1>
+      <div class="vplayer" data-yt="hLskvCGyPoY" data-title="把神經元連成網">
+        <button type="button" class="vplay" aria-label="播放: 把神經元連成網">
+          <img src="../../../../assets/img/videos/ai-09.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/hLskvCGyPoY" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一個神經元只能畫一條直線。把很多個一層一層連起來，分界線就能繞進兩條纏在一起的螺旋中間。神經元還是那麼簡單，新東西只有一樣：怎麼把它們連起來。看完這支影片，你就會知道，一層一層的神經元怎麼解決單個神經元做不到的事，還有顯示晶片為什麼算它們特別快。<br>我們用三個神經元解開互斥或（一個或閘、一個反及閘、一個及閘），看到算一整層就是一次矩陣乘法，也弄明白為什麼那道閘門不能省：沒有它，一百層也只能畫一條直線。接著，我們在兩條各 100 個點的螺旋上訓練幾個小小的玩具神經網路：一個神經元只分對 58.5% 的點，兩層各 32 個神經元能到 99.0%，三層各 64 個能到 99.5%（都是在訓練用的點上算的）。最後看看顯示晶片（GPU）為什麼特別擅長這種工作：就這麼個小網路，每個點也要做 8384 次乘加，而且它們誰也不用等誰。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>螺旋和層</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>兩條線解開互斥或</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=83" data-t="83" rel="noopener"><span class="t">1:23</span>一層就是一個矩陣</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=114" data-t="114" rel="noopener"><span class="t">1:54</span>閘門為什麼不能省</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=159" data-t="159" rel="noopener"><span class="t">2:39</span>解開兩條螺旋</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=198" data-t="198" rel="noopener"><span class="t">3:18</span>顯示晶片為什麼快</a></li>
+        <li><a href="https://youtu.be/hLskvCGyPoY?t=249" data-t="249" rel="noopener"><span class="t">4:09</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>一個神經元只能畫一條直線。把很多個神經元一層一層連起來，分界線就能彎彎曲曲地穿進兩條糾纏在一起的螺旋中間。神經元還是一樣簡單的那種。唯一的新點子，是它們怎麼連在一起。今天要講：怎麼把神經元連成一層一層，還有為什麼顯示晶片算起它們來這麼快。</p>
+        <p>上一集，互斥或難倒了一個神經元，因為一條線分不開它的四個角。那就用兩條線，由並排的兩個神經元來畫。第一個，只要任何一個輸入是 1 就會亮起來。第二個，除非兩個輸入都是 1，否則都會亮起來。第三個神經元把它們的兩個答案當成輸入，只有兩個都說「是」時才會亮起來：這就是一個及閘。剩下的，就是兩條線之間的那一條帶狀區域，剛好是互斥或等於 1 的那兩個角。這和第一季是同一個配方：一個或閘、一個反及閘（NOT-AND），再一個及閘。中間這排神經元，就組成了隱藏層。</p>
+        <p>真正的網路，每一層都有很多神經元，而且一層接著一層，排了很多層。同一層裡的每個神經元，看到的都是同樣的輸入，各自有一列自己的權重。把這些列疊起來，就得到一張數字表：矩陣。算一整層，就是做一次矩陣乘法：每一列乘上輸入，乘完再加，乘完再加。</p>
+        <p>但如果把那道閘門拿掉，每一層就只剩下相乘和相加。連做兩輪乘加，還是會縮成一次乘加。所以，一百層沒有閘門的網路，也只能畫出一條直線。有了閘門，每一層才能彎曲。現在最常用的那一種，簡單得有點過頭：負數變成 0，正數則原樣通過。每個神經元都會多加一個彎。神經元和層數夠多的時候，這些彎疊加起來，就能組成幾乎任何形狀的曲線。</p>
+        <p>這是兩條互相纏繞的螺旋。單一個神經元只能直直切過去，比亂猜好不了多少。一層放四個神經元，多了幾個彎。一層放 32 個，表現更好，不過兩條螺旋臂還是纏在一起。再加第二層、第三層，分界線就會直接蜿蜒穿進兩條螺旋臂中間，直到每條螺旋各佔一邊。</p>
+        <p>往底層看，全都是矩陣乘法。就連這個小小的網路，每算一個點，也要做幾千次乘加。而且它們誰都不必等誰，所以可以全部同時進行。在第一季，我們用閘搭出了乘法器，也認識了有好幾個核心的晶片。顯示晶片，也就是 GPU，把這件事推得更遠：幾千個小小的核心，同時一起相乘、相加。這就是神經網路通常都在顯示晶片上訓練的原因。工作量非常大，但可以拆成許多互不依賴的小塊。</p>
+        <p>多層網路，一句話說完：每個神經元畫一條線，閘門讓這條線能彎，更多層再把這些彎組合成任何形狀。下一集：像這樣的網路答錯時，每個權重要怎麼知道自己該扛多少責任？反向傳播。下集見。</p>
+        </div>
+        <p class="ep-close">下一集：反向傳播。網路答錯了，每個權重怎麼知道自己該負多少責任？</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../08/zh-tw/"><span>上一集 · 第 8 集</span><b>一個人工神經元</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 10 集 <time datetime="2026-12-16T21:00:00+08:00" data-at="2026-12-16T21:00:00+08:00" data-fmt="when">12-16 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
