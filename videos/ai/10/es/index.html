@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retropropagación: ¿de quién es la culpa? — De una línea recta a un modelo de lenguaje #10</title>
+<meta name="description" content="Esta red acaba de equivocarse. Mira cómo la culpa fluye hacia atrás por cada conexión: cada peso averigua cuánto del error es culpa suya y hacia dónde debe girar. Al final de este video sabrás cómo funciona la retropropagación, la forma en que aprenden casi todas las redes neuronales. Tomamos la pequeña red XOR del episodio 9, le damos un ejemplo (entrada 1 y 0, con la respuesta 1) y medimos la pérdida. Después conocemos la regla de la cadena con unos engranajes, pasamos la culpa hacia atrás desde la salida, capa por capa, y vemos cómo cada peso obtiene su gradiente. La forma lenta volvería a ejecutar la red 18 veces para sus 9 números; un solo barrido hacia atrás los obtiene todos, con los mismos resultados. Terminamos con una ronda (hacia adelante, hacia atrás, paso) repetida hasta que la red acierta XOR: tras 3000 rondas, sus cuatro salidas son 0,016; 0,985; 0,980 y 0,013.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/10/es/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/10/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/10/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/10/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/10/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/10/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/10/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/10/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/10/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Retropropagación: ¿de quién es la culpa? — De una línea recta a un modelo de lenguaje #10">
+<meta property="og:description" content="Esta red acaba de equivocarse. Mira cómo la culpa fluye hacia atrás por cada conexión: cada peso averigua cuánto del error es culpa suya y hacia dónde debe girar. Al final de este video sabrás cómo funciona la retropropagación, la forma en que aprenden casi todas las redes neuronales. Tomamos la pequeña red XOR del episodio 9, le damos un ejemplo (entrada 1 y 0, con la respuesta 1) y medimos la pérdida. Después conocemos la regla de la cadena con unos engranajes, pasamos la culpa hacia atrás desde la salida, capa por capa, y vemos cómo cada peso obtiene su gradiente. La forma lenta volvería a ejecutar la red 18 veces para sus 9 números; un solo barrido hacia atrás los obtiene todos, con los mismos resultados. Terminamos con una ronda (hacia adelante, hacia atrás, paso) repetida hasta que la red acierta XOR: tras 3000 rondas, sus cuatro salidas son 0,016; 0,985; 0,980 y 0,013.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-10.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/10/es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Retropropagación: ¿de quién es la culpa?", "description": "Esta red acaba de equivocarse. Mira cómo la culpa fluye hacia atrás por cada conexión: cada peso averigua cuánto del error es culpa suya y hacia dónde debe girar. Al final de este video sabrás cómo funciona la retropropagación, la forma en que aprenden casi todas las redes neuronales. Tomamos la pequeña red XOR del episodio 9, le damos un ejemplo (entrada 1 y 0, con la respuesta 1) y medimos la pérdida. Después conocemos la regla de la cadena con unos engranajes, pasamos la culpa hacia atrás desde la salida, capa por capa, y vemos cómo cada peso obtiene su gradiente. La forma lenta volvería a ejecutar la red 18 veces para sus 9 números; un solo barrido hacia atrás los obtiene todos, con los mismos resultados. Terminamos con una ronda (hacia adelante, hacia atrás, paso) repetida hasta que la red acierta XOR: tras 3000 rondas, sus cuatro salidas son 0,016; 0,985; 0,980 y 0,013.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-10.webp"], "uploadDate": "2026-12-16T21:00:00+08:00", "duration": "PT3M58S", "embedUrl": "https://www.youtube.com/embed/_fw7n-lkMO4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="es">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Todos los episodios</a> · De una línea recta a un modelo de lenguaje · Episodio 10</p>
+      <h1 class="ep-title">Retropropagación: ¿de quién es la culpa?</h1>
+      <div class="vplayer" data-yt="_fw7n-lkMO4" data-title="Retropropagación: ¿de quién es la culpa?">
+        <button type="button" class="vplay" aria-label="Reproducir: Retropropagación: ¿de quién es la culpa?">
+          <img src="../../../../assets/img/videos/ai-10.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Al pulsar reproducir, el video se carga desde YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_fw7n-lkMO4" rel="noopener">Ver en YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Suscribirse en YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Esta red acaba de equivocarse. Mira cómo la culpa fluye hacia atrás por cada conexión: cada peso averigua cuánto del error es culpa suya y hacia dónde debe girar. Al final de este video sabrás cómo funciona la retropropagación, la forma en que aprenden casi todas las redes neuronales.<br>Tomamos la pequeña red XOR del episodio 9, le damos un ejemplo (entrada 1 y 0, con la respuesta 1) y medimos la pérdida. Después conocemos la regla de la cadena con unos engranajes, pasamos la culpa hacia atrás desde la salida, capa por capa, y vemos cómo cada peso obtiene su gradiente. La forma lenta volvería a ejecutar la red 18 veces para sus 9 números; un solo barrido hacia atrás los obtiene todos, con los mismos resultados. Terminamos con una ronda (hacia adelante, hacia atrás, paso) repetida hasta que la red acierta XOR: tras 3000 rondas, sus cuatro salidas son 0,016; 0,985; 0,980 y 0,013.</p>
+      <p class="ep-ai">Todas las animaciones de este video están dibujadas con código, y la narración es una voz de IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Capítulos</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>La culpa fluye hacia atrás</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>Calcular hacia adelante</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=75" data-t="75" rel="noopener"><span class="t">1:15</span>La regla de la cadena</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=123" data-t="123" rel="noopener"><span class="t">2:03</span>Pasar la culpa hacia atrás</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=152" data-t="152" rel="noopener"><span class="t">2:32</span>Por qué es rápido</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=188" data-t="188" rel="noopener"><span class="t">3:08</span>Ronda tras ronda</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=218" data-t="218" rel="noopener"><span class="t">3:38</span>Qué sigue</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcripción</h2>
+        <div class="ep-text">
+        <p>Esta red acaba de equivocarse. Mira cómo la culpa fluye hacia atrás por cada conexión. Cada peso descubre cuánto del error es culpa suya y hacia dónde debe girar. Luego cada uno da un pequeño paso. Hoy: la retropropagación, la forma en que aprende casi toda red neuronal.</p>
+        <p>Aquí está la red XOR de la vez pasada: dos entradas, dos neuronas en el medio y una salida. Esta vez, sus pesos empiezan al azar. Y cada puerta es la curva en S suave del episodio 4, porque un escalón duro no tiene pendiente que seguir. Introduce un ejemplo: 1 y 0. Los números fluyen de izquierda a derecha, y sale una estimación. La respuesta correcta es 1, así que la estimación es demasiado baja. La pérdida del episodio 4 convierte esa diferencia en un solo número.</p>
+        <p>Ahora la pregunta de verdad: si mueves un peso un poquito, ¿cuánto cambia la pérdida? Ese es el gradiente del episodio 3. Piensa en engranajes. El engranaje A hace girar a B al doble de velocidad, y B hace girar a C al triple. Así que A hace girar a C seis veces más rápido. Un peso funciona igual. Mueve una neurona, la neurona mueve la salida, y la salida mueve la pérdida. Multiplica los efectos a lo largo de la cadena. Eso se llama la regla de la cadena, y son todas las matemáticas que necesita la retropropagación.</p>
+        <p>Empieza por el final. La parte de culpa de la salida es simplemente su estimación menos la respuesta correcta. Pásala hacia atrás por cada línea, multiplicada por el peso de la línea y por lo empinada que era la puerta. Ahora cada neurona del medio conoce su parte. El gradiente de cada peso es la culpa de la neurona a la que alimenta, multiplicada por el número que entró por su línea. Una entrada de 0 significa culpa cero.</p>
+        <p>La forma lenta sería mover cada peso por separado y volver a ejecutar toda la red cada vez. Mil millones de pesos significan mil millones de ejecuciones para un solo paso. La retropropagación obtiene todos los gradientes en una sola pasada hacia atrás, con un trabajo parecido al de ejecutar la red hacia adelante una o dos veces. El truco es que el valor y la culpa de cada neurona se calculan una vez, se anotan y se reutilizan, como la tabla del episodio 22 de la segunda temporada.</p>
+        <p>Con todos los gradientes en la mano, cada peso da un pequeño paso cuesta abajo, igual que en el episodio 3. Eso es una ronda: hacia adelante, hacia atrás, paso. Entrenar es repetir esta ronda miles de veces. Así aprende XOR nuestra diminuta red. Los modelos más grandes aprenden de la misma manera, solo que con miles de millones de pesos y muchísimas más rondas.</p>
+        <p>La retropropagación, en una línea: calcular hacia adelante, medir la pérdida y pasar la culpa hacia atrás, para que cada peso sepa hacia dónde girar. La próxima vez: una red puede acertar todos los ejemplos de entrenamiento y aun así fallar con los nuevos. Eso se llama sobreajuste. Nos vemos allí.</p>
+        </div>
+        <p class="ep-close">Próximo episodio: el sobreajuste, cuando una red acierta todos los ejemplos de entrenamiento y aun así falla con los nuevos.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../09/es/"><span>Anterior · Episodio 9</span><b>Conectar neuronas: capas, XOR y GPU</b></a><div class="ep-pg next soon"><span>Siguiente</span><b>El episodio 11 sale el <time datetime="2026-12-17T21:00:00+08:00" data-at="2026-12-17T21:00:00+08:00" data-fmt="when">12-17 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

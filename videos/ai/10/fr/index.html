@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La rétropropagation : à qui la faute ? — D&#x27;une ligne droite à un modèle de langage #10</title>
+<meta name="description" content="Ce réseau vient de se tromper. Regardez la responsabilité remonter à travers chaque connexion : chaque poids découvre quelle part de l&#x27;erreur lui revient, et dans quel sens tourner. À la fin de cette vidéo, vous saurez comment fonctionne la rétropropagation, la manière dont presque tous les réseaux de neurones apprennent. Nous prenons le petit réseau XOR de l&#x27;épisode 9, nous lui donnons un exemple (l&#x27;entrée 1 et 0, avec la réponse 1) et nous mesurons la perte. Puis nous découvrons la règle de la chaîne avec des engrenages, nous faisons remonter la responsabilité depuis la sortie, couche par couche, et nous voyons comment chaque poids obtient son gradient. La méthode lente relancerait le réseau 18 fois pour ses 9 nombres ; un seul balayage en arrière les obtient tous, avec les mêmes résultats. Nous terminons par un tour (avant, arrière, pas) répété jusqu&#x27;à ce que le réseau réponde correctement à XOR : après 3000 tours, ses quatre sorties valent 0,016 ; 0,985 ; 0,980 et 0,013.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/10/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/10/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/10/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/10/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/10/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/10/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/10/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/10/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/10/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="La rétropropagation : à qui la faute ? — D&#x27;une ligne droite à un modèle de langage #10">
+<meta property="og:description" content="Ce réseau vient de se tromper. Regardez la responsabilité remonter à travers chaque connexion : chaque poids découvre quelle part de l&#x27;erreur lui revient, et dans quel sens tourner. À la fin de cette vidéo, vous saurez comment fonctionne la rétropropagation, la manière dont presque tous les réseaux de neurones apprennent. Nous prenons le petit réseau XOR de l&#x27;épisode 9, nous lui donnons un exemple (l&#x27;entrée 1 et 0, avec la réponse 1) et nous mesurons la perte. Puis nous découvrons la règle de la chaîne avec des engrenages, nous faisons remonter la responsabilité depuis la sortie, couche par couche, et nous voyons comment chaque poids obtient son gradient. La méthode lente relancerait le réseau 18 fois pour ses 9 nombres ; un seul balayage en arrière les obtient tous, avec les mêmes résultats. Nous terminons par un tour (avant, arrière, pas) répété jusqu&#x27;à ce que le réseau réponde correctement à XOR : après 3000 tours, ses quatre sorties valent 0,016 ; 0,985 ; 0,980 et 0,013.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-10.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/10/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "La rétropropagation : à qui la faute ?", "description": "Ce réseau vient de se tromper. Regardez la responsabilité remonter à travers chaque connexion : chaque poids découvre quelle part de l'erreur lui revient, et dans quel sens tourner. À la fin de cette vidéo, vous saurez comment fonctionne la rétropropagation, la manière dont presque tous les réseaux de neurones apprennent. Nous prenons le petit réseau XOR de l'épisode 9, nous lui donnons un exemple (l'entrée 1 et 0, avec la réponse 1) et nous mesurons la perte. Puis nous découvrons la règle de la chaîne avec des engrenages, nous faisons remonter la responsabilité depuis la sortie, couche par couche, et nous voyons comment chaque poids obtient son gradient. La méthode lente relancerait le réseau 18 fois pour ses 9 nombres ; un seul balayage en arrière les obtient tous, avec les mêmes résultats. Nous terminons par un tour (avant, arrière, pas) répété jusqu'à ce que le réseau réponde correctement à XOR : après 3000 tours, ses quatre sorties valent 0,016 ; 0,985 ; 0,980 et 0,013.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-10.webp"], "uploadDate": "2026-12-16T21:00:00+08:00", "duration": "PT3M58S", "embedUrl": "https://www.youtube.com/embed/_fw7n-lkMO4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 10</p>
+      <h1 class="ep-title">La rétropropagation : à qui la faute ?</h1>
+      <div class="vplayer" data-yt="_fw7n-lkMO4" data-title="La rétropropagation : à qui la faute ?">
+        <button type="button" class="vplay" aria-label="Lire: La rétropropagation : à qui la faute ?">
+          <img src="../../../../assets/img/videos/ai-10.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_fw7n-lkMO4" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Ce réseau vient de se tromper. Regardez la responsabilité remonter à travers chaque connexion : chaque poids découvre quelle part de l&#x27;erreur lui revient, et dans quel sens tourner. À la fin de cette vidéo, vous saurez comment fonctionne la rétropropagation, la manière dont presque tous les réseaux de neurones apprennent.<br>Nous prenons le petit réseau XOR de l&#x27;épisode 9, nous lui donnons un exemple (l&#x27;entrée 1 et 0, avec la réponse 1) et nous mesurons la perte. Puis nous découvrons la règle de la chaîne avec des engrenages, nous faisons remonter la responsabilité depuis la sortie, couche par couche, et nous voyons comment chaque poids obtient son gradient. La méthode lente relancerait le réseau 18 fois pour ses 9 nombres ; un seul balayage en arrière les obtient tous, avec les mêmes résultats. Nous terminons par un tour (avant, arrière, pas) répété jusqu&#x27;à ce que le réseau réponde correctement à XOR : après 3000 tours, ses quatre sorties valent 0,016 ; 0,985 ; 0,980 et 0,013.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>La responsabilité remonte</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>Calculer vers l&#x27;avant</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=75" data-t="75" rel="noopener"><span class="t">1:15</span>La règle de la chaîne</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=123" data-t="123" rel="noopener"><span class="t">2:03</span>Faire remonter la responsabilité</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=152" data-t="152" rel="noopener"><span class="t">2:32</span>Pourquoi c&#x27;est rapide</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=188" data-t="188" rel="noopener"><span class="t">3:08</span>Tour après tour</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=218" data-t="218" rel="noopener"><span class="t">3:38</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Ce réseau vient de se tromper. Regardez la responsabilité remonter à travers chaque connexion. Chaque poids découvre quelle part de l&#x27;erreur lui revient, et dans quel sens tourner. Puis chacun fait un tout petit pas. Aujourd&#x27;hui : la rétropropagation, la façon dont presque tous les réseaux de neurones apprennent.</p>
+        <p>Voici le réseau XOR de la dernière fois : deux entrées, deux neurones au milieu et une sortie. Cette fois, ses poids démarrent au hasard. Et chaque porte est la courbe en S douce de l&#x27;épisode 4, car une marche rigide n&#x27;a pas de pente à suivre. Donnez-lui un exemple : 1 et 0. Les nombres circulent de gauche à droite, et une estimation en sort. La bonne réponse est 1, donc l&#x27;estimation est trop basse. La perte de l&#x27;épisode 4 transforme cet écart en un seul nombre.</p>
+        <p>Voici la vraie question : si l&#x27;on décale un poids d&#x27;un tout petit peu, de combien la perte change-t-elle ? C&#x27;est le gradient de l&#x27;épisode 3. Pensez à des engrenages. L&#x27;engrenage A fait tourner B deux fois plus vite, et B fait tourner C trois fois plus vite. Donc A fait tourner C six fois plus vite. Un poids fonctionne de la même façon. Il déplace un neurone, le neurone déplace la sortie, et la sortie déplace la perte. On multiplie les effets le long de la chaîne. C&#x27;est ce qu&#x27;on appelle la règle de la chaîne, et ce sont toutes les maths dont la rétropropagation a besoin.</p>
+        <p>On commence par la fin. La part de responsabilité de la sortie, c&#x27;est tout simplement son estimation moins la bonne réponse. On la renvoie en arrière le long de chaque ligne, multipliée par le poids de la ligne et par la pente de la porte à cet endroit. Chaque neurone du milieu connaît alors sa part. Le gradient de chaque poids, c&#x27;est la responsabilité du neurone qu&#x27;il alimente, multipliée par le nombre arrivé sur sa ligne. Une entrée nulle donne une responsabilité nulle.</p>
+        <p>La méthode lente consisterait à décaler chaque poids séparément et à relancer tout le réseau à chaque fois. Un milliard de poids, cela fait un milliard d&#x27;exécutions pour un seul pas. La rétropropagation obtient tous les gradients en un seul balayage vers l&#x27;arrière, pour à peu près le travail de faire tourner le réseau vers l&#x27;avant une ou deux fois. L&#x27;astuce, c&#x27;est que la valeur et la responsabilité de chaque neurone ne sont calculées qu&#x27;une fois, notées, puis réutilisées, comme le tableau de l&#x27;épisode 22 de la saison 2.</p>
+        <p>Une fois tous les gradients en main, chaque poids fait un petit pas dans la descente, exactement comme dans l&#x27;épisode 3. Voilà un tour : avant, arrière, pas. L&#x27;entraînement, c&#x27;est ce tour répété des milliers de fois. C&#x27;est ainsi que notre minuscule réseau apprend XOR. Les plus gros modèles apprennent de la même façon, avec simplement des milliards de poids et bien plus de tours.</p>
+        <p>La rétropropagation, en une phrase : calculer vers l&#x27;avant, mesurer la perte, puis renvoyer la responsabilité vers l&#x27;arrière, pour que chaque poids sache dans quel sens tourner. La prochaine fois : un réseau peut réussir tous ses exemples d&#x27;entraînement et pourtant échouer sur de nouveaux. C&#x27;est ce qu&#x27;on appelle le surapprentissage. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : le surapprentissage, quand un réseau réussit tous les exemples d&#x27;entraînement et échoue pourtant sur de nouveaux.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../09/fr/"><span>Précédent · Épisode 9</span><b>Connecter des neurones : couches, XOR et GPU</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 11 sort le <time datetime="2026-12-17T21:00:00+08:00" data-at="2026-12-17T21:00:00+08:00" data-fmt="when">12-17 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

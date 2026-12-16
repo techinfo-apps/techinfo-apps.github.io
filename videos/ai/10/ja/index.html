@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>誤差逆伝播法：間違いは誰のせい？ — 一本の直線から言語モデルまで #10</title>
+<meta name="description" content="このネットワークは、たった今、答えを間違えました。責任がすべての接続をさかのぼって流れていくのを見てください。それぞれの重みが、間違いのうち自分の分がどれだけか、そしてどちらへ回せばいいかを知ります。この動画を見終わるころには、ほとんどのニューラルネットワークが学ぶときに使う誤差逆伝播法のしくみがわかります。 第9話の小さなXORネットワークに、1つの例（入力は1と0、正解は1）を入れて損失を測ります。歯車のたとえで連鎖律を知り、出力から1層ずつ責任をさかのぼって、すべての重みが勾配を受け取るようすを見ます。遅いやり方では、このネットワークの9個の数のためにネットワークを18回計算し直しますが、後ろ向きに1回たどれば全部そろい、結果も同じです。最後に、前向きに計算し、後ろ向きに伝え、1歩進むという1ラウンドをくり返して、ネットワークがXORを正しく答えるようになるまで訓練します。3000ラウンド後の4つの出力は0.016、0.985、0.980、0.013です。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/10/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/10/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/10/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/10/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/10/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/10/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/10/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/10/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/10/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="誤差逆伝播法：間違いは誰のせい？ — 一本の直線から言語モデルまで #10">
+<meta property="og:description" content="このネットワークは、たった今、答えを間違えました。責任がすべての接続をさかのぼって流れていくのを見てください。それぞれの重みが、間違いのうち自分の分がどれだけか、そしてどちらへ回せばいいかを知ります。この動画を見終わるころには、ほとんどのニューラルネットワークが学ぶときに使う誤差逆伝播法のしくみがわかります。 第9話の小さなXORネットワークに、1つの例（入力は1と0、正解は1）を入れて損失を測ります。歯車のたとえで連鎖律を知り、出力から1層ずつ責任をさかのぼって、すべての重みが勾配を受け取るようすを見ます。遅いやり方では、このネットワークの9個の数のためにネットワークを18回計算し直しますが、後ろ向きに1回たどれば全部そろい、結果も同じです。最後に、前向きに計算し、後ろ向きに伝え、1歩進むという1ラウンドをくり返して、ネットワークがXORを正しく答えるようになるまで訓練します。3000ラウンド後の4つの出力は0.016、0.985、0.980、0.013です。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-10.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/10/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "誤差逆伝播法：間違いは誰のせい？", "description": "このネットワークは、たった今、答えを間違えました。責任がすべての接続をさかのぼって流れていくのを見てください。それぞれの重みが、間違いのうち自分の分がどれだけか、そしてどちらへ回せばいいかを知ります。この動画を見終わるころには、ほとんどのニューラルネットワークが学ぶときに使う誤差逆伝播法のしくみがわかります。 第9話の小さなXORネットワークに、1つの例（入力は1と0、正解は1）を入れて損失を測ります。歯車のたとえで連鎖律を知り、出力から1層ずつ責任をさかのぼって、すべての重みが勾配を受け取るようすを見ます。遅いやり方では、このネットワークの9個の数のためにネットワークを18回計算し直しますが、後ろ向きに1回たどれば全部そろい、結果も同じです。最後に、前向きに計算し、後ろ向きに伝え、1歩進むという1ラウンドをくり返して、ネットワークがXORを正しく答えるようになるまで訓練します。3000ラウンド後の4つの出力は0.016、0.985、0.980、0.013です。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-10.webp"], "uploadDate": "2026-12-16T21:00:00+08:00", "duration": "PT3M58S", "embedUrl": "https://www.youtube.com/embed/_fw7n-lkMO4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 一本の直線から言語モデルまで · 第10話</p>
+      <h1 class="ep-title">誤差逆伝播法：間違いは誰のせい？</h1>
+      <div class="vplayer" data-yt="_fw7n-lkMO4" data-title="誤差逆伝播法：間違いは誰のせい？">
+        <button type="button" class="vplay" aria-label="再生: 誤差逆伝播法：間違いは誰のせい？">
+          <img src="../../../../assets/img/videos/ai-10.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_fw7n-lkMO4" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">このネットワークは、たった今、答えを間違えました。責任がすべての接続をさかのぼって流れていくのを見てください。それぞれの重みが、間違いのうち自分の分がどれだけか、そしてどちらへ回せばいいかを知ります。この動画を見終わるころには、ほとんどのニューラルネットワークが学ぶときに使う誤差逆伝播法のしくみがわかります。<br>第9話の小さなXORネットワークに、1つの例（入力は1と0、正解は1）を入れて損失を測ります。歯車のたとえで連鎖律を知り、出力から1層ずつ責任をさかのぼって、すべての重みが勾配を受け取るようすを見ます。遅いやり方では、このネットワークの9個の数のためにネットワークを18回計算し直しますが、後ろ向きに1回たどれば全部そろい、結果も同じです。最後に、前向きに計算し、後ろ向きに伝え、1歩進むという1ラウンドをくり返して、ネットワークがXORを正しく答えるようになるまで訓練します。3000ラウンド後の4つの出力は0.016、0.985、0.980、0.013です。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>責任がさかのぼって流れる</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>まず前向きに計算する</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=75" data-t="75" rel="noopener"><span class="t">1:15</span>連鎖律</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=123" data-t="123" rel="noopener"><span class="t">2:03</span>責任をさかのぼって伝える</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=152" data-t="152" rel="noopener"><span class="t">2:32</span>速い理由</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=188" data-t="188" rel="noopener"><span class="t">3:08</span>ラウンドをくり返す</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=218" data-t="218" rel="noopener"><span class="t">3:38</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>このネットワークが、たった今、答えを間違えました。責任が、すべての接続をさかのぼって流れていくのを見てください。重みは1つ残らず、ミスのうち自分のせいがどれだけか、そしてどちらへ回せばいいかを知ります。そして、それぞれがほんの少しだけ動きます。今日は誤差逆伝播法、ほとんどすべてのニューラルネットワークが学ぶ方法です。</p>
+        <p>こちらが、前回のXORのネットワークです。入力が2つ、真ん中にニューロンが2つ、出力が1つあります。今回は、重みは最初ランダムです。そして、どのゲートも、第4話の滑らかなS字カーブです。硬い階段には、たどれる傾きがないからです。例を1つ入力します。1と0です。数は左から右へ流れていき、予想が1つ出てきます。正解は1なので、予想は低すぎます。第4話の損失が、そのずれを1つの数にしてくれます。</p>
+        <p>ここからが本題です。重みを1つほんの少し動かすと、損失はどれだけ変わるでしょうか。それが、第3話の勾配です。歯車を思い浮かべてください。歯車Aは歯車Bを2倍の速さで回し、BはCを3倍の速さで回します。だから、AはCを6倍の速さで回します。重みも同じです。重みがニューロンを動かし、ニューロンが出力を動かし、出力が損失を動かします。この鎖に沿って、影響をかけ合わせます。これが連鎖律です。誤差逆伝播法に必要な数学は、これだけです。</p>
+        <p>最後から始めます。出力の責任の大きさは、単純に、予想から正解を引いた値です。それを各線に沿って後ろへ渡します。その線の重みと、ゲートがそこでどれだけ急だったかをかけます。これで、真ん中のニューロンも、それぞれ自分の分を知ります。それぞれの重みの勾配は、その重みがつながる先のニューロンの責任に、その線から入ってきた数をかけたものです。入力が0なら、責任も0です。</p>
+        <p>遅いやり方は、重みを1つずつ別々に動かして、そのたびにネットワーク全体を計算し直すことです。重みが10億個あれば、1歩進むのに10億回の計算になります。誤差逆伝播法なら、後ろ向きに1回なぞるだけで、すべての勾配が手に入ります。かかる手間は、ネットワークを前向きに1、2回動かすのと同じくらいです。コツは、各ニューロンの値と責任を1度だけ計算して書き留め、使い回すことです。シーズン2の第22話の表と同じです。</p>
+        <p>すべての勾配がそろったら、重みはそれぞれ、坂をほんの少し下ります。第3話のとおりです。これで1ラウンドです。前向きに計算し、後ろ向きに伝え、1歩進みます。訓練とは、このラウンドを何千回もくり返すことです。私たちの小さなネットワークは、こうしてXORを学びます。最大級のモデルも同じやり方で学びます。ただし、重みは数十億個、ラウンド数もはるかに多くなります。</p>
+        <p>誤差逆伝播法を一言で言うと、前向きに計算して損失を測り、責任を後ろへ渡して、すべての重みにどちらへ回せばいいかを知らせることです。次回は、訓練の例にはすべて正解できるのに、新しい例では失敗してしまうネットワークのお話です。これが過学習です。また次回。</p>
+        </div>
+        <p class="ep-close">次回：過学習。ネットワークが訓練用の例をすべて正解できても、新しい例では失敗してしまう問題です。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../09/ja/"><span>前の回 · 第9話</span><b>ニューロンをつなぐ：層、XOR、GPU</b></a><div class="ep-pg next soon"><span>次の回</span><b>第11話は <time datetime="2026-12-17T21:00:00+08:00" data-at="2026-12-17T21:00:00+08:00" data-fmt="when">12-17 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

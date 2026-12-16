@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>反向传播：错了怪谁 — 从一条直线到大语言模型 #10</title>
+<meta name="description" content="这个网络刚答错了一题。看，责任正沿着每一根线往回流：每个权重都弄清楚这个错有多少算它的、该往哪边拧。看完这个视频，你就会知道反向传播是怎么回事，神经网络几乎都靠它学。 我们拿第 9 集那个小小的异或网络，送进一个例子（输入 1 和 0，正确答案是 1），量出损失；然后用一组齿轮认识链式法则，把责任从输出一层层往回传，看每个权重怎么拿到自己的梯度。笨办法要把这个网络的 9 个数各拨两下、把网络重跑 18 遍，而倒着走一趟就能全部拿齐，结果一样。最后是一轮又一轮：正着算、倒着传、改一步，重复到网络答对异或为止，3000 轮以后，它的四个输出是 0.016、0.985、0.980 和 0.013。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/10/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/10/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/10/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/10/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/10/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/10/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/10/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/10/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/10/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="反向传播：错了怪谁 — 从一条直线到大语言模型 #10">
+<meta property="og:description" content="这个网络刚答错了一题。看，责任正沿着每一根线往回流：每个权重都弄清楚这个错有多少算它的、该往哪边拧。看完这个视频，你就会知道反向传播是怎么回事，神经网络几乎都靠它学。 我们拿第 9 集那个小小的异或网络，送进一个例子（输入 1 和 0，正确答案是 1），量出损失；然后用一组齿轮认识链式法则，把责任从输出一层层往回传，看每个权重怎么拿到自己的梯度。笨办法要把这个网络的 9 个数各拨两下、把网络重跑 18 遍，而倒着走一趟就能全部拿齐，结果一样。最后是一轮又一轮：正着算、倒着传、改一步，重复到网络答对异或为止，3000 轮以后，它的四个输出是 0.016、0.985、0.980 和 0.013。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-10.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/10/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "反向传播：错了怪谁", "description": "这个网络刚答错了一题。看，责任正沿着每一根线往回流：每个权重都弄清楚这个错有多少算它的、该往哪边拧。看完这个视频，你就会知道反向传播是怎么回事，神经网络几乎都靠它学。 我们拿第 9 集那个小小的异或网络，送进一个例子（输入 1 和 0，正确答案是 1），量出损失；然后用一组齿轮认识链式法则，把责任从输出一层层往回传，看每个权重怎么拿到自己的梯度。笨办法要把这个网络的 9 个数各拨两下、把网络重跑 18 遍，而倒着走一趟就能全部拿齐，结果一样。最后是一轮又一轮：正着算、倒着传、改一步，重复到网络答对异或为止，3000 轮以后，它的四个输出是 0.016、0.985、0.980 和 0.013。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-10.webp"], "uploadDate": "2026-12-16T21:00:00+08:00", "duration": "PT3M58S", "embedUrl": "https://www.youtube.com/embed/_fw7n-lkMO4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一条直线到大语言模型 · 第 10 集</p>
+      <h1 class="ep-title">反向传播：错了怪谁</h1>
+      <div class="vplayer" data-yt="_fw7n-lkMO4" data-title="反向传播：错了怪谁">
+        <button type="button" class="vplay" aria-label="播放: 反向传播：错了怪谁">
+          <img src="../../../../assets/img/videos/ai-10.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_fw7n-lkMO4" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">这个网络刚答错了一题。看，责任正沿着每一根线往回流：每个权重都弄清楚这个错有多少算它的、该往哪边拧。看完这个视频，你就会知道反向传播是怎么回事，神经网络几乎都靠它学。<br>我们拿第 9 集那个小小的异或网络，送进一个例子（输入 1 和 0，正确答案是 1），量出损失；然后用一组齿轮认识链式法则，把责任从输出一层层往回传，看每个权重怎么拿到自己的梯度。笨办法要把这个网络的 9 个数各拨两下、把网络重跑 18 遍，而倒着走一趟就能全部拿齐，结果一样。最后是一轮又一轮：正着算、倒着传、改一步，重复到网络答对异或为止，3000 轮以后，它的四个输出是 0.016、0.985、0.980 和 0.013。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>责任往回流</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>先正着算一遍</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=75" data-t="75" rel="noopener"><span class="t">1:15</span>链式法则</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=123" data-t="123" rel="noopener"><span class="t">2:03</span>把责任往回传</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=152" data-t="152" rel="noopener"><span class="t">2:32</span>为什么快</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=188" data-t="188" rel="noopener"><span class="t">3:08</span>一轮又一轮</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=218" data-t="218" rel="noopener"><span class="t">3:38</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>这个网络刚答错了一题。看，责任正沿着每一根线往回流。每个权重都弄清楚这个错有多少算它的、该往哪边拧，然后各自挪一小步。今天讲：反向传播，神经网络几乎都靠它学。</p>
+        <p>这是上一集那个异或网络：两个输入，中间两个神经元，一个输出。这回权重一开始是随机的。每道门都换成第 4 集那条平滑的 S 形曲线，因为硬台阶没有坡可顺。送进一个例子：一和零。数从左往右流过去，出来一个猜测。正确答案是一，这个猜测太低了。第 4 集的损失把这个差距变成一个数。</p>
+        <p>真正的问题来了：把一个权重拨一点点，损失会变多少？这就是第 3 集讲的梯度。想想齿轮：A 转一圈，B 转两圈；B 转一圈，C 转三圈。所以 A 转一圈，C 转六圈。权重也一样：它带动一个神经元，神经元带动输出，输出带动损失。把一路上每一段的影响乘起来。这叫链式法则，反向传播要的数学就这么多。</p>
+        <p>从最后开始：输出该担的责任，就是猜测减去正确答案。顺着每根线往回传，乘上这根线的权重，再乘上那道门在这儿有多陡。中间每个神经元就知道自己该担多少了。每个权重的梯度，就是它通向的那个神经元的责任，乘上这根线上进来的数。进来的是零，责任就是零。</p>
+        <p>笨办法是一个个权重去拨，每拨一个就把整个网络重跑一遍。十亿个权重，走一步就要跑十亿遍。反向传播倒着走一趟，所有梯度一次拿齐，花的力气只相当于正着跑一两遍。窍门在于：每个神经元的值和责任只算一次，记下来，反复用，跟第二季第 22 集那张表一个道理。</p>
+        <p>梯度都拿到了，每个权重就往下坡走一小步，跟第 3 集一样。这就是一轮：正着算、倒着传、改一步。训练就是这样重复成千上万轮。我们这个小网络就是这样学会异或的。最大的模型也是这么学的，只是权重有几十亿个，轮数也多得多。</p>
+        <p>反向传播一句话：正着算、量损失，再把责任往回传，每个权重就知道该往哪边拧。下一集：一个网络能把训练的例子全做对，碰到新的却不会。这叫过拟合。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：过拟合，一个网络能把训练的例子全做对，碰到新的却不会。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../09/zh-cn/"><span>上一集 · 第 9 集</span><b>把神经元连成网</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 11 集 <time datetime="2026-12-17T21:00:00+08:00" data-at="2026-12-17T21:00:00+08:00" data-fmt="when">12-17 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

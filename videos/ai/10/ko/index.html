@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>역전파: 틀린 건 누구 탓일까 — 직선 하나에서 언어 모델까지 #10</title>
+<meta name="description" content="이 신경망이 방금 답을 틀렸어요. 책임이 모든 연결을 따라 거꾸로 흘러가는 모습을 보세요. 가중치마다 이 오류 중 얼마가 자기 몫인지, 어느 쪽으로 돌려야 하는지 알아내요. 이 영상을 다 보고 나면, 거의 모든 신경망이 배울 때 쓰는 역전파가 어떻게 작동하는지 알게 돼요. 9화의 작은 XOR 신경망에 예시 하나(입력은 1과 0, 정답은 1)를 넣고 손실을 재요. 그다음 톱니바퀴로 연쇄 법칙을 만나고, 출력에서 한 층씩 책임을 거슬러 전달하면서 가중치마다 자기 경사를 얻는 과정을 살펴봐요. 느린 방법은 이 신경망의 숫자 9개를 위해 신경망을 18번 다시 돌려야 하지만, 거꾸로 한 번 훑으면 전부 얻을 수 있고 결과도 같아요. 마지막으로 앞으로 계산하고, 거꾸로 전달하고, 한 걸음 가는 한 라운드를 되풀이해서 신경망이 XOR을 맞힐 때까지 훈련해요. 3000라운드 뒤 네 출력은 0.016, 0.985, 0.980, 0.013이에요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/10/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/10/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/10/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/10/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/10/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/10/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/10/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/10/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/10/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="역전파: 틀린 건 누구 탓일까 — 직선 하나에서 언어 모델까지 #10">
+<meta property="og:description" content="이 신경망이 방금 답을 틀렸어요. 책임이 모든 연결을 따라 거꾸로 흘러가는 모습을 보세요. 가중치마다 이 오류 중 얼마가 자기 몫인지, 어느 쪽으로 돌려야 하는지 알아내요. 이 영상을 다 보고 나면, 거의 모든 신경망이 배울 때 쓰는 역전파가 어떻게 작동하는지 알게 돼요. 9화의 작은 XOR 신경망에 예시 하나(입력은 1과 0, 정답은 1)를 넣고 손실을 재요. 그다음 톱니바퀴로 연쇄 법칙을 만나고, 출력에서 한 층씩 책임을 거슬러 전달하면서 가중치마다 자기 경사를 얻는 과정을 살펴봐요. 느린 방법은 이 신경망의 숫자 9개를 위해 신경망을 18번 다시 돌려야 하지만, 거꾸로 한 번 훑으면 전부 얻을 수 있고 결과도 같아요. 마지막으로 앞으로 계산하고, 거꾸로 전달하고, 한 걸음 가는 한 라운드를 되풀이해서 신경망이 XOR을 맞힐 때까지 훈련해요. 3000라운드 뒤 네 출력은 0.016, 0.985, 0.980, 0.013이에요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-10.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/10/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "역전파: 틀린 건 누구 탓일까", "description": "이 신경망이 방금 답을 틀렸어요. 책임이 모든 연결을 따라 거꾸로 흘러가는 모습을 보세요. 가중치마다 이 오류 중 얼마가 자기 몫인지, 어느 쪽으로 돌려야 하는지 알아내요. 이 영상을 다 보고 나면, 거의 모든 신경망이 배울 때 쓰는 역전파가 어떻게 작동하는지 알게 돼요. 9화의 작은 XOR 신경망에 예시 하나(입력은 1과 0, 정답은 1)를 넣고 손실을 재요. 그다음 톱니바퀴로 연쇄 법칙을 만나고, 출력에서 한 층씩 책임을 거슬러 전달하면서 가중치마다 자기 경사를 얻는 과정을 살펴봐요. 느린 방법은 이 신경망의 숫자 9개를 위해 신경망을 18번 다시 돌려야 하지만, 거꾸로 한 번 훑으면 전부 얻을 수 있고 결과도 같아요. 마지막으로 앞으로 계산하고, 거꾸로 전달하고, 한 걸음 가는 한 라운드를 되풀이해서 신경망이 XOR을 맞힐 때까지 훈련해요. 3000라운드 뒤 네 출력은 0.016, 0.985, 0.980, 0.013이에요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-10.webp"], "uploadDate": "2026-12-16T21:00:00+08:00", "duration": "PT3M58S", "embedUrl": "https://www.youtube.com/embed/_fw7n-lkMO4", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 10편</p>
+      <h1 class="ep-title">역전파: 틀린 건 누구 탓일까</h1>
+      <div class="vplayer" data-yt="_fw7n-lkMO4" data-title="역전파: 틀린 건 누구 탓일까">
+        <button type="button" class="vplay" aria-label="재생: 역전파: 틀린 건 누구 탓일까">
+          <img src="../../../../assets/img/videos/ai-10.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_fw7n-lkMO4" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">이 신경망이 방금 답을 틀렸어요. 책임이 모든 연결을 따라 거꾸로 흘러가는 모습을 보세요. 가중치마다 이 오류 중 얼마가 자기 몫인지, 어느 쪽으로 돌려야 하는지 알아내요. 이 영상을 다 보고 나면, 거의 모든 신경망이 배울 때 쓰는 역전파가 어떻게 작동하는지 알게 돼요.<br>9화의 작은 XOR 신경망에 예시 하나(입력은 1과 0, 정답은 1)를 넣고 손실을 재요. 그다음 톱니바퀴로 연쇄 법칙을 만나고, 출력에서 한 층씩 책임을 거슬러 전달하면서 가중치마다 자기 경사를 얻는 과정을 살펴봐요. 느린 방법은 이 신경망의 숫자 9개를 위해 신경망을 18번 다시 돌려야 하지만, 거꾸로 한 번 훑으면 전부 얻을 수 있고 결과도 같아요. 마지막으로 앞으로 계산하고, 거꾸로 전달하고, 한 걸음 가는 한 라운드를 되풀이해서 신경망이 XOR을 맞힐 때까지 훈련해요. 3000라운드 뒤 네 출력은 0.016, 0.985, 0.980, 0.013이에요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>책임이 거꾸로 흐른다</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=31" data-t="31" rel="noopener"><span class="t">0:31</span>먼저 앞으로 계산하기</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=75" data-t="75" rel="noopener"><span class="t">1:15</span>연쇄 법칙</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=123" data-t="123" rel="noopener"><span class="t">2:03</span>책임을 거꾸로 전달하기</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=152" data-t="152" rel="noopener"><span class="t">2:32</span>빠른 이유</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=188" data-t="188" rel="noopener"><span class="t">3:08</span>라운드를 거듭하며</a></li>
+        <li><a href="https://youtu.be/_fw7n-lkMO4?t=218" data-t="218" rel="noopener"><span class="t">3:38</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>이 신경망이 방금 답을 틀렸어요. 책임이 모든 연결을 따라 거꾸로 흘러가는 걸 보세요. 가중치마다 이 실수 중 자기 탓이 얼마나 되는지, 그리고 어느 쪽으로 돌려야 하는지 알아내요. 그러고는 저마다 아주 작은 한 걸음을 내디뎌요. 오늘은 역전파예요. 거의 모든 신경망이 이 방식으로 배워요.</p>
+        <p>지난 화의 XOR 신경망이에요. 입력이 두 개, 가운데 뉴런이 두 개, 출력이 하나예요. 이번에는 가중치가 처음에 무작위예요. 그리고 모든 게이트는 4화의 부드러운 S자 곡선이에요. 딱딱한 계단에는 따라갈 기울기가 없으니까요. 예시 하나를 넣어 볼게요. 1과 0이에요. 숫자가 왼쪽에서 오른쪽으로 흘러가고, 추측 하나가 나와요. 정답은 1이니까 추측값이 너무 낮아요. 4화의 손실이 그 차이를 숫자 하나로 바꿔 줘요.</p>
+        <p>이제 진짜 질문이에요. 가중치 하나를 아주 조금 움직이면 손실이 얼마나 변할까요? 그게 3화의 경사예요. 톱니바퀴를 떠올려 보세요. 톱니바퀴 A는 B를 두 배 빠르게 돌리고, B는 C를 세 배 빠르게 돌려요. 그러니 A는 C를 여섯 배 빠르게 돌려요. 가중치도 마찬가지예요. 가중치가 뉴런을 움직이고, 뉴런이 출력을 움직이고, 출력이 손실을 움직여요. 이 사슬을 따라 영향을 모두 곱해요. 이것을 연쇄 법칙이라고 해요. 역전파에 필요한 수학은 이게 전부예요.</p>
+        <p>끝에서부터 시작해요. 출력이 져야 할 책임은 간단히 추측값에서 정답을 뺀 값이에요. 그걸 각 선을 따라 거꾸로 전달해요. 그 선의 가중치와, 게이트가 거기서 얼마나 가팔랐는지를 곱해서요. 이제 가운데 뉴런마다 자기 몫을 알게 돼요. 가중치 하나의 경사는, 그 가중치가 이어진 뉴런의 책임에, 그 선으로 들어온 숫자를 곱한 값이에요. 입력이 0이면 책임도 0이에요.</p>
+        <p>느린 방법은 가중치를 하나씩 따로 움직이고, 그때마다 신경망 전체를 다시 돌리는 거예요. 가중치가 10억 개면 한 걸음 가는 데 10억 번을 돌려야 해요. 역전파는 거꾸로 한 번 훑는 것만으로 모든 경사를 얻어요. 드는 수고는 신경망을 앞으로 한두 번 돌리는 정도예요. 비결은 뉴런마다 값과 책임을 한 번만 계산해서 적어 두고 다시 쓰는 거예요. 시즌 2의 22화에 나온 표와 같아요.</p>
+        <p>모든 경사를 손에 넣으면 가중치는 저마다 비탈을 따라 한 걸음씩 내려가요. 3화에서 한 것과 똑같아요. 이게 한 라운드예요. 앞으로 계산하고, 거꾸로 전달하고, 한 걸음 가요. 훈련은 이 라운드를 수천 번 되풀이하는 거예요. 우리의 작은 신경망은 이렇게 XOR을 배워요. 가장 큰 모델들도 똑같은 방식으로 배우는데, 가중치가 수십억 개이고 라운드가 훨씬 더 많을 뿐이에요.</p>
+        <p>역전파를 한 줄로 말하면, 앞으로 계산하고 손실을 재고, 책임을 거꾸로 전달해서 모든 가중치가 어느 쪽으로 돌려야 하는지 알게 하는 거예요. 다음에는 훈련 예시는 전부 맞히면서도 새로운 예시에서는 실패하는 신경망을 알아봐요. 이걸 과적합이라고 해요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 과적합. 신경망이 훈련용 예시를 모두 맞히고도 새로운 예시에서는 틀리는 문제예요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../09/ko/"><span>이전 편 · 9편</span><b>뉴런 연결하기: 층, XOR, GPU</b></a><div class="ep-pg next soon"><span>다음 편</span><b>11편은 <time datetime="2026-12-17T21:00:00+08:00" data-at="2026-12-17T21:00:00+08:00" data-fmt="when">12-17 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
