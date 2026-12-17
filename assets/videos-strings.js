@@ -165,7 +165,17 @@
 "vid.net.season": "Season 5",
 "vid.net.progress": "0 of 16 episodes out",
 "vid.net.when": "A new episode every day at <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
-"vid.net.next": "Episode 1 comes out <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>"
+"vid.net.next": "Episode 1 comes out <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>",
+"vid.circuits.name": "From a Flashlight to the Power Grid",
+"vid.circuits.season": "Season 8",
+"vid.circuits.progress": "0 of 20 episodes out",
+"vid.circuits.when": "A new episode every day at <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
+"vid.circuits.next": "Episode 1 comes out <time datetime=\"2027-02-28T21:00:00+08:00\" data-at=\"2027-02-28T21:00:00+08:00\" data-fmt=\"when\">02-28 21:00 (UTC+8)</time>",
+"vid.analog.name": "From Sand to Sound",
+"vid.analog.season": "Season 9",
+"vid.analog.progress": "0 of 20 episodes out",
+"vid.analog.when": "A new episode every day at <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
+"vid.analog.next": "Episode 1 comes out <time datetime=\"2027-03-20T21:00:00+08:00\" data-at=\"2027-03-20T21:00:00+08:00\" data-fmt=\"when\">03-20 21:00 (UTC+8)</time>"
 },
 "zh-CN": {
 "vid.title": "免费教程 — Technology Information",
@@ -330,7 +340,17 @@
 "vid.net.season": "第五季",
 "vid.net.progress": "已更新 0 / 16 集",
 "vid.net.when": "每天 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> 更新一集。",
-"vid.net.next": "第 1 集 <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time> 上线"
+"vid.net.next": "第 1 集 <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time> 上线",
+"vid.circuits.name": "从手电筒到电网",
+"vid.circuits.season": "第八季",
+"vid.circuits.progress": "已更新 0 / 20 集",
+"vid.circuits.when": "每天 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> 更新一集。",
+"vid.circuits.next": "第 1 集 <time datetime=\"2027-02-28T21:00:00+08:00\" data-at=\"2027-02-28T21:00:00+08:00\" data-fmt=\"when\">02-28 21:00 (UTC+8)</time> 上线",
+"vid.analog.name": "从一粒沙到一段声音",
+"vid.analog.season": "第九季",
+"vid.analog.progress": "已更新 0 / 20 集",
+"vid.analog.when": "每天 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> 更新一集。",
+"vid.analog.next": "第 1 集 <time datetime=\"2027-03-20T21:00:00+08:00\" data-at=\"2027-03-20T21:00:00+08:00\" data-fmt=\"when\">03-20 21:00 (UTC+8)</time> 上线"
 },
 "zh-TW": {
 "vid.title": "免費教學 — Technology Information",
@@ -495,7 +515,17 @@
 "vid.net.season": "第五季",
 "vid.net.progress": "已更新 0 / 16 集",
 "vid.net.when": "每天 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> 更新一集。",
-"vid.net.next": "第 1 集 <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time> 上線"
+"vid.net.next": "第 1 集 <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time> 上線",
+"vid.circuits.name": "從手電筒到電網",
+"vid.circuits.season": "第八季",
+"vid.circuits.progress": "已更新 0 / 20 集",
+"vid.circuits.when": "每天 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> 更新一集。",
+"vid.circuits.next": "第 1 集 <time datetime=\"2027-02-28T21:00:00+08:00\" data-at=\"2027-02-28T21:00:00+08:00\" data-fmt=\"when\">02-28 21:00 (UTC+8)</time> 上線",
+"vid.analog.name": "從一粒沙到一段聲音",
+"vid.analog.season": "第九季",
+"vid.analog.progress": "已更新 0 / 20 集",
+"vid.analog.when": "每天 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> 更新一集。",
+"vid.analog.next": "第 1 集 <time datetime=\"2027-03-20T21:00:00+08:00\" data-at=\"2027-03-20T21:00:00+08:00\" data-fmt=\"when\">03-20 21:00 (UTC+8)</time> 上線"
 },
 "ja": {
 "vid.title": "無料チュートリアル — Technology Information",
@@ -660,7 +690,17 @@
 "vid.net.season": "シーズン5",
 "vid.net.progress": "全16話のうち0話を公開中",
 "vid.net.when": "毎日 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> に新しい回を公開します。",
-"vid.net.next": "第1話は <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time> に公開"
+"vid.net.next": "第1話は <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time> に公開",
+"vid.circuits.name": "懐中電灯から電力網まで",
+"vid.circuits.season": "シーズン8",
+"vid.circuits.progress": "全20話のうち0話を公開中",
+"vid.circuits.when": "毎日 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> に新しい回を公開します。",
+"vid.circuits.next": "第1話は <time datetime=\"2027-02-28T21:00:00+08:00\" data-at=\"2027-02-28T21:00:00+08:00\" data-fmt=\"when\">02-28 21:00 (UTC+8)</time> に公開",
+"vid.analog.name": "一粒の砂から音へ",
+"vid.analog.season": "シーズン9",
+"vid.analog.progress": "全20話のうち0話を公開中",
+"vid.analog.when": "毎日 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time> に新しい回を公開します。",
+"vid.analog.next": "第1話は <time datetime=\"2027-03-20T21:00:00+08:00\" data-at=\"2027-03-20T21:00:00+08:00\" data-fmt=\"when\">03-20 21:00 (UTC+8)</time> に公開"
 },
 "ko": {
 "vid.title": "무료 강좌 — Technology Information",
@@ -825,7 +865,17 @@
 "vid.net.season": "시즌 5",
 "vid.net.progress": "전체 16편 중 0편 공개",
 "vid.net.when": "매일 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>에 새 편이 올라옵니다.",
-"vid.net.next": "1편은 <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>에 공개"
+"vid.net.next": "1편은 <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>에 공개",
+"vid.circuits.name": "손전등에서 전력망까지",
+"vid.circuits.season": "시즌 8",
+"vid.circuits.progress": "전체 20편 중 0편 공개",
+"vid.circuits.when": "매일 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>에 새 편이 올라옵니다.",
+"vid.circuits.next": "1편은 <time datetime=\"2027-02-28T21:00:00+08:00\" data-at=\"2027-02-28T21:00:00+08:00\" data-fmt=\"when\">02-28 21:00 (UTC+8)</time>에 공개",
+"vid.analog.name": "모래 한 알에서 소리까지",
+"vid.analog.season": "시즌 9",
+"vid.analog.progress": "전체 20편 중 0편 공개",
+"vid.analog.when": "매일 <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>에 새 편이 올라옵니다.",
+"vid.analog.next": "1편은 <time datetime=\"2027-03-20T21:00:00+08:00\" data-at=\"2027-03-20T21:00:00+08:00\" data-fmt=\"when\">03-20 21:00 (UTC+8)</time>에 공개"
 },
 "es": {
 "vid.title": "Tutoriales gratis — Technology Information",
@@ -990,7 +1040,17 @@
 "vid.net.season": "Temporada 5",
 "vid.net.progress": "0 de 16 episodios publicados",
 "vid.net.when": "Un episodio nuevo cada día a las <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
-"vid.net.next": "El episodio 1 sale el <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>"
+"vid.net.next": "El episodio 1 sale el <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>",
+"vid.circuits.name": "De la linterna a la red eléctrica",
+"vid.circuits.season": "Temporada 8",
+"vid.circuits.progress": "0 de 20 episodios publicados",
+"vid.circuits.when": "Un episodio nuevo cada día a las <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
+"vid.circuits.next": "El episodio 1 sale el <time datetime=\"2027-02-28T21:00:00+08:00\" data-at=\"2027-02-28T21:00:00+08:00\" data-fmt=\"when\">02-28 21:00 (UTC+8)</time>",
+"vid.analog.name": "De la arena al sonido",
+"vid.analog.season": "Temporada 9",
+"vid.analog.progress": "0 de 20 episodios publicados",
+"vid.analog.when": "Un episodio nuevo cada día a las <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
+"vid.analog.next": "El episodio 1 sale el <time datetime=\"2027-03-20T21:00:00+08:00\" data-at=\"2027-03-20T21:00:00+08:00\" data-fmt=\"when\">03-20 21:00 (UTC+8)</time>"
 },
 "fr": {
 "vid.title": "Tutoriels gratuits — Technology Information",
@@ -1155,6 +1215,16 @@
 "vid.net.season": "Saison 5",
 "vid.net.progress": "0 épisodes sur 16 en ligne",
 "vid.net.when": "Un nouvel épisode chaque jour à <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
-"vid.net.next": "L'épisode 1 sort le <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>"
+"vid.net.next": "L'épisode 1 sort le <time datetime=\"2027-01-12T21:00:00+08:00\" data-at=\"2027-01-12T21:00:00+08:00\" data-fmt=\"when\">01-12 21:00 (UTC+8)</time>",
+"vid.circuits.name": "De la lampe au réseau électrique",
+"vid.circuits.season": "Saison 8",
+"vid.circuits.progress": "0 épisodes sur 20 en ligne",
+"vid.circuits.when": "Un nouvel épisode chaque jour à <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
+"vid.circuits.next": "L'épisode 1 sort le <time datetime=\"2027-02-28T21:00:00+08:00\" data-at=\"2027-02-28T21:00:00+08:00\" data-fmt=\"when\">02-28 21:00 (UTC+8)</time>",
+"vid.analog.name": "Du sable au son",
+"vid.analog.season": "Saison 9",
+"vid.analog.progress": "0 épisodes sur 20 en ligne",
+"vid.analog.when": "Un nouvel épisode chaque jour à <time datetime=\"2026-12-18T21:00:00+08:00\" data-at=\"2026-12-18T21:00:00+08:00\" data-fmt=\"clock\">21:00 (UTC+8)</time>.",
+"vid.analog.next": "L'épisode 1 sort le <time datetime=\"2027-03-20T21:00:00+08:00\" data-at=\"2027-03-20T21:00:00+08:00\" data-fmt=\"when\">03-20 21:00 (UTC+8)</time>"
 }
 });
