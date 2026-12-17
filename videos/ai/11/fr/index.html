@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quand un modèle mémorise : le surapprentissage — D&#x27;une ligne droite à un modèle de langage #11</title>
+<meta name="description" content="Une courbe passe par chacun de ses points d&#x27;entraînement, si bien que son erreur sur ces points est presque nulle. Mais apportez-lui des mesures qu&#x27;elle n&#x27;a jamais vues, et elle se trompe complètement : elle a mémorisé les réponses au lieu d&#x27;apprendre le motif. À la fin de cette vidéo, vous saurez comment repérer un modèle qui fait cela, et pourquoi réussir sur les exemples n&#x27;est pas la même chose qu&#x27;apprendre. Nous regardons un petit réseau ajuster douze mesures de température inventées, ses erreurs d&#x27;entraînement et de validation baissant ensemble, puis se séparant. Nous répartissons les données en ensembles d&#x27;entraînement, de validation et de test, puis nous essayons quatre remèdes : plus de données, une pénalité sur les gros poids appelée régularisation, le dropout et l&#x27;arrêt précoce. Nous voyons aussi pourquoi un modèle qui répond toujours « bonne » a raison 99 fois sur 100 quand une pièce sur cent est défectueuse, sans jamais en trouver une seule. La précision et le rappel montrent la différence : un neurone signale 9 des 1 000 pièces de test et détecte 8 des 10 pièces défectueuses.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/11/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/11/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/11/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/11/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/11/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/11/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/11/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/11/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/11/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Quand un modèle mémorise : le surapprentissage — D&#x27;une ligne droite à un modèle de langage #11">
+<meta property="og:description" content="Une courbe passe par chacun de ses points d&#x27;entraînement, si bien que son erreur sur ces points est presque nulle. Mais apportez-lui des mesures qu&#x27;elle n&#x27;a jamais vues, et elle se trompe complètement : elle a mémorisé les réponses au lieu d&#x27;apprendre le motif. À la fin de cette vidéo, vous saurez comment repérer un modèle qui fait cela, et pourquoi réussir sur les exemples n&#x27;est pas la même chose qu&#x27;apprendre. Nous regardons un petit réseau ajuster douze mesures de température inventées, ses erreurs d&#x27;entraînement et de validation baissant ensemble, puis se séparant. Nous répartissons les données en ensembles d&#x27;entraînement, de validation et de test, puis nous essayons quatre remèdes : plus de données, une pénalité sur les gros poids appelée régularisation, le dropout et l&#x27;arrêt précoce. Nous voyons aussi pourquoi un modèle qui répond toujours « bonne » a raison 99 fois sur 100 quand une pièce sur cent est défectueuse, sans jamais en trouver une seule. La précision et le rappel montrent la différence : un neurone signale 9 des 1 000 pièces de test et détecte 8 des 10 pièces défectueuses.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-11.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/11/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Quand un modèle mémorise : le surapprentissage", "description": "Une courbe passe par chacun de ses points d'entraînement, si bien que son erreur sur ces points est presque nulle. Mais apportez-lui des mesures qu'elle n'a jamais vues, et elle se trompe complètement : elle a mémorisé les réponses au lieu d'apprendre le motif. À la fin de cette vidéo, vous saurez comment repérer un modèle qui fait cela, et pourquoi réussir sur les exemples n'est pas la même chose qu'apprendre. Nous regardons un petit réseau ajuster douze mesures de température inventées, ses erreurs d'entraînement et de validation baissant ensemble, puis se séparant. Nous répartissons les données en ensembles d'entraînement, de validation et de test, puis nous essayons quatre remèdes : plus de données, une pénalité sur les gros poids appelée régularisation, le dropout et l'arrêt précoce. Nous voyons aussi pourquoi un modèle qui répond toujours « bonne » a raison 99 fois sur 100 quand une pièce sur cent est défectueuse, sans jamais en trouver une seule. La précision et le rappel montrent la différence : un neurone signale 9 des 1 000 pièces de test et détecte 8 des 10 pièces défectueuses.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-11.webp"], "uploadDate": "2026-12-17T21:00:00+08:00", "duration": "PT3M59S", "embedUrl": "https://www.youtube.com/embed/zgzT8nup5Vw", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 11</p>
+      <h1 class="ep-title">Quand un modèle mémorise : le surapprentissage</h1>
+      <div class="vplayer" data-yt="zgzT8nup5Vw" data-title="Quand un modèle mémorise : le surapprentissage">
+        <button type="button" class="vplay" aria-label="Lire: Quand un modèle mémorise : le surapprentissage">
+          <img src="../../../../assets/img/videos/ai-11.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/zgzT8nup5Vw" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Une courbe passe par chacun de ses points d&#x27;entraînement, si bien que son erreur sur ces points est presque nulle. Mais apportez-lui des mesures qu&#x27;elle n&#x27;a jamais vues, et elle se trompe complètement : elle a mémorisé les réponses au lieu d&#x27;apprendre le motif. À la fin de cette vidéo, vous saurez comment repérer un modèle qui fait cela, et pourquoi réussir sur les exemples n&#x27;est pas la même chose qu&#x27;apprendre.<br>Nous regardons un petit réseau ajuster douze mesures de température inventées, ses erreurs d&#x27;entraînement et de validation baissant ensemble, puis se séparant. Nous répartissons les données en ensembles d&#x27;entraînement, de validation et de test, puis nous essayons quatre remèdes : plus de données, une pénalité sur les gros poids appelée régularisation, le dropout et l&#x27;arrêt précoce. Nous voyons aussi pourquoi un modèle qui répond toujours « bonne » a raison 99 fois sur 100 quand une pièce sur cent est défectueuse, sans jamais en trouver une seule. La précision et le rappel montrent la différence : un neurone signale 9 des 1 000 pièces de test et détecte 8 des 10 pièces défectueuses.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Une courbe qui a tout mémorisé</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>Apprendre ou mémoriser</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=79" data-t="79" rel="noopener"><span class="t">1:19</span>Trois ensembles de données</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=109" data-t="109" rel="noopener"><span class="t">1:49</span>Quatre façons de le combattre</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=154" data-t="154" rel="noopener"><span class="t">2:34</span>Quand l&#x27;exactitude trompe</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=173" data-t="173" rel="noopener"><span class="t">2:53</span>Précision et rappel</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=215" data-t="215" rel="noopener"><span class="t">3:35</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Cette courbe passe par chacun de ses points d&#x27;entraînement. Sur ces points, son erreur est pratiquement nulle. Mais apportez-lui des mesures qu&#x27;elle n&#x27;a jamais vues, et elle se trompe complètement. Elle n&#x27;a pas appris le motif. Elle a mémorisé les réponses. Aujourd&#x27;hui : le surapprentissage, et comment repérer un modèle qui apprend par cœur.</p>
+        <p>Ces points sont des températures inventées, relevées à des moments aléatoires au cours d&#x27;une journée. Un petit réseau apprend à tracer une courbe qui passe par eux. Nous mettons de côté un second jeu de mesures. Le réseau ne s&#x27;entraîne jamais dessus. Nous ne nous en servons que pour vérifier. Au début, les deux erreurs diminuent ensemble. La courbe capte la vraie forme de la journée. Puis les deux se séparent. L&#x27;erreur d&#x27;entraînement continue de baisser, mais l&#x27;erreur sur les mesures mises de côté se met à grimper. La courbe se tord pour toucher chaque point, bruit compris, comme l&#x27;arbre trop touffu de l&#x27;épisode 5. C&#x27;est le surapprentissage : mémoriser au lieu d&#x27;apprendre.</p>
+        <p>On répartit donc les exemples en trois groupes. L&#x27;ensemble d&#x27;entraînement, c&#x27;est ce qui sert au modèle à apprendre. L&#x27;ensemble de validation sert à choisir : combien de temps s&#x27;entraîner, et quelle taille de modèle utiliser. On le consulte encore et encore. L&#x27;ensemble de test reste sous clé jusqu&#x27;à la toute fin, et ne sert qu&#x27;une seule fois. Si on y jette un œil trop souvent, on finit par s&#x27;y ajuster aussi.</p>
+        <p>Alors, comment empêcher un modèle de mémoriser ? Le remède le plus simple, ce sont davantage de données : avec plus de points à frôler, il reste moins de place pour zigzaguer. Une autre consiste à pénaliser les gros poids. Les virages brusques exigent de gros poids, donc la courbe reste lisse. C&#x27;est ce qu&#x27;on appelle la régularisation. Une troisième s&#x27;appelle le dropout : éteindre quelques neurones au hasard à chaque étape d&#x27;entraînement. Aucun neurone ne peut mémoriser à lui seul, ils doivent donc se partager le travail. Et la plus simple de toutes : surveiller l&#x27;erreur de validation, et arrêter l&#x27;entraînement dès qu&#x27;elle commence à monter.</p>
+        <p>Même un bon score peut vous tromper. Imaginons une usine qui contrôle ses pièces, et dont une pièce sur 100 est défectueuse. Un modèle qui répond toujours « bonne » a raison 99 fois sur 100, et ne trouve jamais une seule pièce défectueuse.</p>
+        <p>Posons donc deux questions de plus. Parmi les pièces qu&#x27;il a signalées comme défectueuses, combien l&#x27;étaient vraiment ? C&#x27;est la précision. Et sur toutes les pièces défectueuses, combien en a-t-il détecté ? C&#x27;est le rappel, et pour le modèle qui répond toujours « bonne », il est nul. Un seul neurone qui regarde la longueur et le poids ne signale que quelques pièces. La plupart sont réellement défectueuses, et il en détecte la plupart. Son exactitude a à peine bougé. La précision et le rappel montrent la vraie différence.</p>
+        <p>Le surapprentissage, en une phrase : réussir sur les exemples n&#x27;est pas la même chose qu&#x27;apprendre. Testez toujours sur des données que le modèle n&#x27;a jamais vues. La prochaine fois : comment un réseau regarde une image, en faisant glisser une petite fenêtre dessus. C&#x27;est la convolution. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : la convolution, ou comment un réseau regarde une image en faisant glisser une petite fenêtre dessus.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../10/fr/"><span>Précédent · Épisode 10</span><b>La rétropropagation : à qui la faute ?</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 12 sort le <time datetime="2026-12-18T21:00:00+08:00" data-at="2026-12-18T21:00:00+08:00" data-fmt="when">12-18 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

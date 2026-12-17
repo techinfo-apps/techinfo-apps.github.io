@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>背答案的壞毛病：過擬合 — 從一條直線到大型語言模型 #11</title>
+<meta name="description" content="一條曲線經過了它的每一個訓練點，在這些點上，誤差幾乎是零。可是拿它沒見過的讀數去考它，它就錯得離譜：它沒有學到規律，只是把答案背下來了。看完這支影片，你就會知道怎麼揪出這樣的模型，也會明白為什麼範例做得好，不等於學會了。 我們來看一個小網路去擬合十二個虛構的溫度讀數，它的訓練誤差和驗證誤差先一起下降，然後分開。我們把資料分成訓練集、驗證集和測試集，再試四個辦法：更多資料、對大權重加懲罰的正則化、隨機丟棄（dropout）和提前停止。我們還要看為什麼在一百個零件裡只有一個壞的時，一個永遠說「合格」的模型能對 99 次，卻連一個壞零件都找不出來。精確率和召回率能看出差別：一個神經元在 1000 個測試零件裡標出 9 個，10 個壞零件抓到了 8 個。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/11/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/11/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/11/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/11/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/11/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/11/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/11/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/11/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/11/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="背答案的壞毛病：過擬合 — 從一條直線到大型語言模型 #11">
+<meta property="og:description" content="一條曲線經過了它的每一個訓練點，在這些點上，誤差幾乎是零。可是拿它沒見過的讀數去考它，它就錯得離譜：它沒有學到規律，只是把答案背下來了。看完這支影片，你就會知道怎麼揪出這樣的模型，也會明白為什麼範例做得好，不等於學會了。 我們來看一個小網路去擬合十二個虛構的溫度讀數，它的訓練誤差和驗證誤差先一起下降，然後分開。我們把資料分成訓練集、驗證集和測試集，再試四個辦法：更多資料、對大權重加懲罰的正則化、隨機丟棄（dropout）和提前停止。我們還要看為什麼在一百個零件裡只有一個壞的時，一個永遠說「合格」的模型能對 99 次，卻連一個壞零件都找不出來。精確率和召回率能看出差別：一個神經元在 1000 個測試零件裡標出 9 個，10 個壞零件抓到了 8 個。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-11.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/11/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "背答案的壞毛病：過擬合", "description": "一條曲線經過了它的每一個訓練點，在這些點上，誤差幾乎是零。可是拿它沒見過的讀數去考它，它就錯得離譜：它沒有學到規律，只是把答案背下來了。看完這支影片，你就會知道怎麼揪出這樣的模型，也會明白為什麼範例做得好，不等於學會了。 我們來看一個小網路去擬合十二個虛構的溫度讀數，它的訓練誤差和驗證誤差先一起下降，然後分開。我們把資料分成訓練集、驗證集和測試集，再試四個辦法：更多資料、對大權重加懲罰的正則化、隨機丟棄（dropout）和提前停止。我們還要看為什麼在一百個零件裡只有一個壞的時，一個永遠說「合格」的模型能對 99 次，卻連一個壞零件都找不出來。精確率和召回率能看出差別：一個神經元在 1000 個測試零件裡標出 9 個，10 個壞零件抓到了 8 個。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-11.webp"], "uploadDate": "2026-12-17T21:00:00+08:00", "duration": "PT3M59S", "embedUrl": "https://www.youtube.com/embed/zgzT8nup5Vw", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一條直線到大型語言模型 · 第 11 集</p>
+      <h1 class="ep-title">背答案的壞毛病：過擬合</h1>
+      <div class="vplayer" data-yt="zgzT8nup5Vw" data-title="背答案的壞毛病：過擬合">
+        <button type="button" class="vplay" aria-label="播放: 背答案的壞毛病：過擬合">
+          <img src="../../../../assets/img/videos/ai-11.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/zgzT8nup5Vw" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一條曲線經過了它的每一個訓練點，在這些點上，誤差幾乎是零。可是拿它沒見過的讀數去考它，它就錯得離譜：它沒有學到規律，只是把答案背下來了。看完這支影片，你就會知道怎麼揪出這樣的模型，也會明白為什麼範例做得好，不等於學會了。<br>我們來看一個小網路去擬合十二個虛構的溫度讀數，它的訓練誤差和驗證誤差先一起下降，然後分開。我們把資料分成訓練集、驗證集和測試集，再試四個辦法：更多資料、對大權重加懲罰的正則化、隨機丟棄（dropout）和提前停止。我們還要看為什麼在一百個零件裡只有一個壞的時，一個永遠說「合格」的模型能對 99 次，卻連一個壞零件都找不出來。精確率和召回率能看出差別：一個神經元在 1000 個測試零件裡標出 9 個，10 個壞零件抓到了 8 個。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>一條背答案的曲線</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>學規律，還是背答案</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=79" data-t="79" rel="noopener"><span class="t">1:19</span>三份資料</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=109" data-t="109" rel="noopener"><span class="t">1:49</span>對付它的四個辦法</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=154" data-t="154" rel="noopener"><span class="t">2:34</span>準確率會騙人</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=173" data-t="173" rel="noopener"><span class="t">2:53</span>精確率和召回率</a></li>
+        <li><a href="https://youtu.be/zgzT8nup5Vw?t=215" data-t="215" rel="noopener"><span class="t">3:35</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>這條曲線穿過了每一個訓練點。在這些點上，它的誤差幾乎是 0。但如果拿它從沒見過的讀數來考它，它就錯得離譜。它沒有學到規律，只是把答案背了下來。今天要講：過擬合，還有怎麼抓出一個只會背答案的模型。</p>
+        <p>這些點是虛構的氣溫，在一天裡隨機挑時間量到的。一個小網路學著畫出一條穿過它們的曲線。我們另外留一組讀數放在一旁。網路從來不拿它們來訓練，只用它們來檢查。一開始，兩個誤差一起下降。曲線正在學到這一天真正的形狀。接著它們分開了。訓練誤差還在持續下降，留在一旁的那組讀數上的誤差卻開始往上爬。曲線扭來扭去，只為了碰到每一個點，連雜訊也一起背了下來，就像第 5 集那棵長得過頭的樹。這就是過擬合：用背的，而不是真正學會。</p>
+        <p>所以範例要分成三份。訓練集是模型拿來學習的資料。驗證集是用來做選擇的：要訓練多久、要用多大的模型。它會被一次又一次地拿來看。測試集一直鎖起來，直到最後才拿出來，而且只用一次。偷看太多次，你就會開始連它也一起擬合了。</p>
+        <p>那要怎麼避免模型只會背答案？最直接的辦法是更多資料：要靠近的點變多了，曲線能亂扭的空間就變少了。另一個辦法，是對大的權重加上懲罰。急轉彎需要大的權重，所以這樣曲線就會保持平滑。這叫正則化。第三個叫隨機丟棄（dropout）：每個訓練步驟，都隨機關掉幾個神經元。沒有哪一個神經元能獨自背答案，所以它們只好分攤。最簡單的一個：盯著驗證誤差，一看到它開始上升，就立刻停止訓練。</p>
+        <p>就連很漂亮的分數也可能騙到你。假設有間工廠在檢查零件，100 個零件裡有 1 個是壞的。一個永遠說「合格」的模型，100 次裡會對 99 次，卻連一個壞零件都找不出來。</p>
+        <p>所以還要再問兩個問題。它標記為壞的零件裡，真的是壞的有幾個？這就是精確率。而在所有壞零件裡，它抓到了幾個？這就是召回率。對那個永遠說「合格」的模型來說，召回率是 0。一個會看長度和重量的神經元，只標記出幾個零件。其中大多數真的是壞的，而且壞零件它也抓到了大部分。它的準確率幾乎沒什麼變。精確率和召回率，才看得出真正的差別。</p>
+        <p>過擬合，一句話說完：範例做得好，不等於真的學會。一定要用模型從沒見過的資料來測試。下一集：網路是怎麼看一張圖片的？方法是拿一個小視窗在圖上滑過去。這叫卷積。下集見。</p>
+        </div>
+        <p class="ep-close">下一集：卷積，網路怎麼拿一個小視窗在圖上滑過去，一格一格地看圖。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../10/zh-tw/"><span>上一集 · 第 10 集</span><b>反向傳播：錯了怪誰</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 12 集 <time datetime="2026-12-18T21:00:00+08:00" data-at="2026-12-18T21:00:00+08:00" data-fmt="when">12-18 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
