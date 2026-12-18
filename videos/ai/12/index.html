@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How a Network Sees: Convolution — From a Straight Line to a Language Model #12</title>
+<meta name="description" content="A small window, three cells by three, slides across a picture of a seven, and the map beside it lights up wherever the window crosses an edge. By the end of this video you&#x27;ll know how a network finds patterns in a picture, and how stacking layers of these windows lets it name the digit. We see why a picture is just a grid of numbers (256 of them in our 16 × 16 seven), slide a kernel of nine numbers across it to build a feature map, watch some of a toy network&#x27;s kernels turn into edge finders on their own, shrink maps with pooling, and climb from edges to corners to strokes to a whole digit. Then we see why reusing the same nine weights at every position is so cheap: for a 16 × 16 picture, a separate weight for every pixel and every cell of the map would take 65,536.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/12/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/12/" data-lang="en" data-href="./">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/12/zh-cn/" data-lang="zh-CN" data-href="./zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/12/zh-tw/" data-lang="zh-TW" data-href="./zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/12/ja/" data-lang="ja" data-href="./ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/12/ko/" data-lang="ko" data-href="./ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/12/es/" data-lang="es" data-href="./es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/12/fr/" data-lang="fr" data-href="./fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/12/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="How a Network Sees: Convolution — From a Straight Line to a Language Model #12">
+<meta property="og:description" content="A small window, three cells by three, slides across a picture of a seven, and the map beside it lights up wherever the window crosses an edge. By the end of this video you&#x27;ll know how a network finds patterns in a picture, and how stacking layers of these windows lets it name the digit. We see why a picture is just a grid of numbers (256 of them in our 16 × 16 seven), slide a kernel of nine numbers across it to build a feature map, watch some of a toy network&#x27;s kernels turn into edge finders on their own, shrink maps with pooling, and climb from edges to corners to strokes to a whole digit. Then we see why reusing the same nine weights at every position is so cheap: for a 16 × 16 picture, a separate weight for every pixel and every cell of the map would take 65,536.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-12.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/12/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "How a Network Sees: Convolution", "description": "A small window, three cells by three, slides across a picture of a seven, and the map beside it lights up wherever the window crosses an edge. By the end of this video you'll know how a network finds patterns in a picture, and how stacking layers of these windows lets it name the digit. We see why a picture is just a grid of numbers (256 of them in our 16 × 16 seven), slide a kernel of nine numbers across it to build a feature map, watch some of a toy network's kernels turn into edge finders on their own, shrink maps with pooling, and climb from edges to corners to strokes to a whole digit. Then we see why reusing the same nine weights at every position is so cheap: for a 16 × 16 picture, a separate weight for every pixel and every cell of the map would take 65,536.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-12.webp"], "uploadDate": "2026-12-18T21:00:00+08:00", "duration": "PT4M17S", "embedUrl": "https://www.youtube.com/embed/TcwQSH5HMc0", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../" data-page-lang="en">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../videos/">All episodes</a> · From a Straight Line to a Language Model · Episode 12</p>
+      <h1 class="ep-title">How a Network Sees: Convolution</h1>
+      <div class="vplayer" data-yt="TcwQSH5HMc0" data-title="How a Network Sees: Convolution">
+        <button type="button" class="vplay" aria-label="Play: How a Network Sees: Convolution">
+          <img src="../../../assets/img/videos/ai-12.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Pressing play loads the video from YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/TcwQSH5HMc0" rel="noopener">Watch on YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">A small window, three cells by three, slides across a picture of a seven, and the map beside it lights up wherever the window crosses an edge. By the end of this video you&#x27;ll know how a network finds patterns in a picture, and how stacking layers of these windows lets it name the digit.<br>We see why a picture is just a grid of numbers (256 of them in our 16 × 16 seven), slide a kernel of nine numbers across it to build a feature map, watch some of a toy network&#x27;s kernels turn into edge finders on their own, shrink maps with pooling, and climb from edges to corners to strokes to a whole digit. Then we see why reusing the same nine weights at every position is so cheap: for a 16 × 16 picture, a separate weight for every pixel and every cell of the map would take 65,536.</p>
+      <p class="ep-ai">Every animation in this video is drawn by code, and the narration is an AI voice.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapters</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>A window that finds edges</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>A picture is numbers</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=52" data-t="52" rel="noopener"><span class="t">0:52</span>The kernel</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=134" data-t="134" rel="noopener"><span class="t">2:14</span>Many kernels, many layers</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=204" data-t="204" rel="noopener"><span class="t">3:24</span>One kernel, everywhere</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=235" data-t="235" rel="noopener"><span class="t">3:55</span>What&#x27;s next</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcript</h2>
+        <div class="ep-text">
+        <p>A small window, three cells by three, slides across this seven. Wherever it crosses an edge, the map beside it lights up. Stack a few layers of windows like this, and a network can name the digit. Today: convolution, how a network finds patterns in a picture.</p>
+        <p>First, what does the network actually get? Zoom in on the seven, and it&#x27;s a grid of cells, each holding one brightness number. Empty is zero, full ink is one, and the soft edges land in between. That grid is all the network ever sees.</p>
+        <p>Now take a small window, three cells by three, holding nine numbers of its own. It&#x27;s called a kernel. Lay it on the picture, multiply each cell by the number on top of it, and add up all nine. That&#x27;s a weighted sum, just like one neuron. Then slide it one cell over and do it again, row by row, across the whole picture. That sliding and summing is convolution. Each position gives one number, and together they make a new grid, called a feature map. This kernel has minus ones on the left and plus ones on the right. On a flat patch, empty or full, the two sides cancel to zero. But where it crosses a vertical edge, ink on one side and empty on the other, the sum gets big. So in the finished map, the top bar almost vanishes, and both sides of the long stroke stand out as two strong lines. It&#x27;s a vertical-edge finder. Turn the kernel on its side, and it finds the top bar instead.</p>
+        <p>A network uses many kernels, each with its own nine numbers, each hunting for its own pattern. Nobody writes those numbers by hand. They start out random and get trained, like every weight in episode ten. And look: some of them turned into edge finders, all on their own. Next comes pooling. In every two-by-two block, keep only the biggest number. The map shrinks to a quarter, but the strong spots stay. Then a second layer slides its own kernels over these smaller maps. Each of its windows now covers a bigger piece of the original picture. So layer by layer, it goes from edges to corners, to whole strokes, to the entire digit. At the end, one last layer turns all of this into ten probabilities, one per digit. The tallest bar: seven.</p>
+        <p>Here&#x27;s why this works so well. The same nine weights are reused at every position in the picture. So it doesn&#x27;t matter where the seven is. Move it to the side, and the same edges light up, just in a new place. And it&#x27;s cheap. Giving every pixel its own weight for every cell of the map would take a huge number of them. One kernel needs just nine.</p>
+        <p>Convolution, in one line: slide a small window of weights across the picture, and it lights up wherever its pattern appears. Next time: words and sounds arrive one after another. A network that reads them step by step, carrying a memory along. See you there.</p>
+        </div>
+        <p class="ep-close">Next episode: recurrent networks, which read words one step at a time and carry a memory along.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../11/"><span>Previous · Episode 11</span><b>When a Model Memorizes: Overfitting</b></a><div class="ep-pg next soon"><span>Next</span><b>Episode 13 comes out <time datetime="2026-12-19T21:00:00+08:00" data-at="2026-12-19T21:00:00+08:00" data-fmt="when">12-19 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../assets/strings.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo ve una red: la convolución — De una línea recta a un modelo de lenguaje #12</title>
+<meta name="description" content="Una pequeña ventana de tres casillas por tres se desliza sobre una imagen de un siete, y el mapa que tiene al lado se ilumina cada vez que la ventana cruza un borde. Al final de este video sabrás cómo una red encuentra patrones en una imagen, y cómo, apilando capas de estas ventanas, puede decir qué dígito es. Vemos por qué una imagen es solo una cuadrícula de números (256 en nuestro siete de 16 × 16), deslizamos por ella un núcleo de nueve números para construir un mapa de características, comprobamos cómo algunos núcleos de una red de juguete se convierten por sí solos en buscadores de bordes, reducimos los mapas con la agrupación (pooling) y subimos de los bordes a las esquinas, a los trazos y al dígito completo. Después vemos por qué reutilizar los mismos nueve pesos en cada posición sale tan barato: en una imagen de 16 × 16, darle a cada píxel su propio peso para cada casilla del mapa exigiría 65 536.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/12/es/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/12/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/12/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/12/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/12/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/12/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/12/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/12/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/12/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Cómo ve una red: la convolución — De una línea recta a un modelo de lenguaje #12">
+<meta property="og:description" content="Una pequeña ventana de tres casillas por tres se desliza sobre una imagen de un siete, y el mapa que tiene al lado se ilumina cada vez que la ventana cruza un borde. Al final de este video sabrás cómo una red encuentra patrones en una imagen, y cómo, apilando capas de estas ventanas, puede decir qué dígito es. Vemos por qué una imagen es solo una cuadrícula de números (256 en nuestro siete de 16 × 16), deslizamos por ella un núcleo de nueve números para construir un mapa de características, comprobamos cómo algunos núcleos de una red de juguete se convierten por sí solos en buscadores de bordes, reducimos los mapas con la agrupación (pooling) y subimos de los bordes a las esquinas, a los trazos y al dígito completo. Después vemos por qué reutilizar los mismos nueve pesos en cada posición sale tan barato: en una imagen de 16 × 16, darle a cada píxel su propio peso para cada casilla del mapa exigiría 65 536.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-12.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/12/es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Cómo ve una red: la convolución", "description": "Una pequeña ventana de tres casillas por tres se desliza sobre una imagen de un siete, y el mapa que tiene al lado se ilumina cada vez que la ventana cruza un borde. Al final de este video sabrás cómo una red encuentra patrones en una imagen, y cómo, apilando capas de estas ventanas, puede decir qué dígito es. Vemos por qué una imagen es solo una cuadrícula de números (256 en nuestro siete de 16 × 16), deslizamos por ella un núcleo de nueve números para construir un mapa de características, comprobamos cómo algunos núcleos de una red de juguete se convierten por sí solos en buscadores de bordes, reducimos los mapas con la agrupación (pooling) y subimos de los bordes a las esquinas, a los trazos y al dígito completo. Después vemos por qué reutilizar los mismos nueve pesos en cada posición sale tan barato: en una imagen de 16 × 16, darle a cada píxel su propio peso para cada casilla del mapa exigiría 65 536.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-12.webp"], "uploadDate": "2026-12-18T21:00:00+08:00", "duration": "PT4M17S", "embedUrl": "https://www.youtube.com/embed/TcwQSH5HMc0", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="es">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Todos los episodios</a> · De una línea recta a un modelo de lenguaje · Episodio 12</p>
+      <h1 class="ep-title">Cómo ve una red: la convolución</h1>
+      <div class="vplayer" data-yt="TcwQSH5HMc0" data-title="Cómo ve una red: la convolución">
+        <button type="button" class="vplay" aria-label="Reproducir: Cómo ve una red: la convolución">
+          <img src="../../../../assets/img/videos/ai-12.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Al pulsar reproducir, el video se carga desde YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/TcwQSH5HMc0" rel="noopener">Ver en YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Suscribirse en YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Una pequeña ventana de tres casillas por tres se desliza sobre una imagen de un siete, y el mapa que tiene al lado se ilumina cada vez que la ventana cruza un borde. Al final de este video sabrás cómo una red encuentra patrones en una imagen, y cómo, apilando capas de estas ventanas, puede decir qué dígito es.<br>Vemos por qué una imagen es solo una cuadrícula de números (256 en nuestro siete de 16 × 16), deslizamos por ella un núcleo de nueve números para construir un mapa de características, comprobamos cómo algunos núcleos de una red de juguete se convierten por sí solos en buscadores de bordes, reducimos los mapas con la agrupación (pooling) y subimos de los bordes a las esquinas, a los trazos y al dígito completo. Después vemos por qué reutilizar los mismos nueve pesos en cada posición sale tan barato: en una imagen de 16 × 16, darle a cada píxel su propio peso para cada casilla del mapa exigiría 65 536.</p>
+      <p class="ep-ai">Todas las animaciones de este video están dibujadas con código, y la narración es una voz de IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Capítulos</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Una ventana que encuentra bordes</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>Una imagen son números</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=52" data-t="52" rel="noopener"><span class="t">0:52</span>El núcleo</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=134" data-t="134" rel="noopener"><span class="t">2:14</span>Muchos núcleos, muchas capas</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=204" data-t="204" rel="noopener"><span class="t">3:24</span>Un núcleo, en todas partes</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=235" data-t="235" rel="noopener"><span class="t">3:55</span>Qué sigue</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcripción</h2>
+        <div class="ep-text">
+        <p>Una pequeña ventana, de tres casillas por tres, se desliza sobre este siete. Cada vez que cruza un borde, el mapa que tiene al lado se ilumina. Apila unas cuantas capas de ventanas como esta, y una red puede decir qué dígito es. Hoy: la convolución, la forma en que una red encuentra patrones en una imagen.</p>
+        <p>Primero, ¿qué recibe realmente la red? Acerca la imagen del siete y verás una cuadrícula de casillas, cada una con un número de brillo. Vacío es 0, tinta completa es 1, y los bordes suaves quedan en medio. Esa cuadrícula es todo lo que la red ve.</p>
+        <p>Ahora toma una pequeña ventana, de tres casillas por tres, con nueve números propios. Se llama núcleo. Colócala sobre la imagen, multiplica cada casilla por el número que tiene encima y suma los nueve resultados. Es una suma ponderada, igual que en una neurona. Luego desplázala una casilla y repite, fila por fila, por toda la imagen. Ese deslizar y sumar es la convolución. Cada posición da un número, y todos juntos forman una nueva cuadrícula, llamada mapa de características. Este núcleo tiene −1 a la izquierda y +1 a la derecha. En una zona plana, vacía o llena, los dos lados se cancelan y dan 0. Pero donde cruza un borde vertical, con tinta a un lado y vacío al otro, la suma se hace grande. Así que en el mapa terminado, la barra de arriba casi desaparece, y los dos lados del trazo largo destacan como dos líneas intensas. Es un buscador de bordes verticales. Gira el núcleo de lado, y en su lugar encuentra la barra de arriba.</p>
+        <p>Una red usa muchos núcleos, cada uno con sus propios nueve números, y cada uno a la caza de su propio patrón. Nadie escribe esos números a mano. Empiezan al azar y se entrenan, como cada peso del episodio 10. Y mira: algunos se convirtieron en buscadores de bordes, por sí solos. Lo siguiente es la agrupación (pooling). En cada bloque de dos por dos, se queda solo el número más grande. El mapa se reduce a una cuarta parte, pero los puntos fuertes se conservan. Después, una segunda capa desliza sus propios núcleos sobre estos mapas más pequeños. Cada una de sus ventanas ahora cubre un trozo más grande de la imagen original. Así, capa a capa, pasa de bordes a esquinas, a trazos completos y al dígito entero. Al final, una última capa convierte todo esto en diez probabilidades, una por dígito. La barra más alta: siete.</p>
+        <p>Este es el motivo por el que funciona tan bien: los mismos nueve pesos se reutilizan en cada posición de la imagen. Así que da igual dónde esté el siete. Muévelo a un lado, y se iluminan los mismos bordes, solo que en otro lugar. Y es barato. Darle a cada píxel su propio peso para cada casilla del mapa requeriría una cantidad enorme de ellos. Un núcleo necesita solo nueve.</p>
+        <p>La convolución, en una línea: desliza una pequeña ventana de pesos por la imagen, y se ilumina allí donde aparezca su patrón. La próxima vez: las palabras y los sonidos llegan uno tras otro. Una red que los lee paso a paso, llevando consigo una memoria. Nos vemos allí.</p>
+        </div>
+        <p class="ep-close">Próximo episodio: las redes recurrentes, que leen las palabras paso a paso llevando una memoria consigo.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../11/es/"><span>Anterior · Episodio 11</span><b>Cuando un modelo memoriza: el sobreajuste</b></a><div class="ep-pg next soon"><span>Siguiente</span><b>El episodio 13 sale el <time datetime="2026-12-19T21:00:00+08:00" data-at="2026-12-19T21:00:00+08:00" data-fmt="when">12-19 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

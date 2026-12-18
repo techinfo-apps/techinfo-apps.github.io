@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신경망은 그림을 어떻게 볼까: 합성곱 — 직선 하나에서 언어 모델까지 #12</title>
+<meta name="description" content="3×3칸짜리 작은 창이 7이 그려진 그림 위를 미끄러져 가요. 가장자리를 지날 때마다 옆에 있는 맵이 환하게 켜져요. 이 영상을 다 보고 나면, 신경망이 그림에서 패턴을 찾는 방법과, 이런 창을 여러 층 쌓으면 숫자를 알아맞힐 수 있는 이유를 알게 돼요. 그림이 숫자로 된 격자일 뿐이라는 것(16×16짜리 7에는 숫자가 256개 있어요)부터 시작해요. 숫자 아홉 개가 들어 있는 커널을 그림 위로 밀면서 특성 맵을 만들고, 장난감 신경망의 커널 몇 개가 저절로 가장자리를 찾는 커널이 되는 모습을 지켜봐요. 풀링으로 맵을 줄이고, 가장자리에서 모서리, 획, 그리고 숫자 전체까지 층층이 올라가 봐요. 마지막으로, 같은 가중치 아홉 개를 모든 위치에서 되풀이해 쓰면 왜 이렇게 비용이 적게 드는지 알아봐요. 16×16짜리 그림에서 모든 픽셀이 맵의 칸마다 자기만의 가중치를 가지려면 65,536개가 필요해요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/12/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/12/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/12/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/12/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/12/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/12/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/12/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/12/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/12/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="신경망은 그림을 어떻게 볼까: 합성곱 — 직선 하나에서 언어 모델까지 #12">
+<meta property="og:description" content="3×3칸짜리 작은 창이 7이 그려진 그림 위를 미끄러져 가요. 가장자리를 지날 때마다 옆에 있는 맵이 환하게 켜져요. 이 영상을 다 보고 나면, 신경망이 그림에서 패턴을 찾는 방법과, 이런 창을 여러 층 쌓으면 숫자를 알아맞힐 수 있는 이유를 알게 돼요. 그림이 숫자로 된 격자일 뿐이라는 것(16×16짜리 7에는 숫자가 256개 있어요)부터 시작해요. 숫자 아홉 개가 들어 있는 커널을 그림 위로 밀면서 특성 맵을 만들고, 장난감 신경망의 커널 몇 개가 저절로 가장자리를 찾는 커널이 되는 모습을 지켜봐요. 풀링으로 맵을 줄이고, 가장자리에서 모서리, 획, 그리고 숫자 전체까지 층층이 올라가 봐요. 마지막으로, 같은 가중치 아홉 개를 모든 위치에서 되풀이해 쓰면 왜 이렇게 비용이 적게 드는지 알아봐요. 16×16짜리 그림에서 모든 픽셀이 맵의 칸마다 자기만의 가중치를 가지려면 65,536개가 필요해요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-12.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/12/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "신경망은 그림을 어떻게 볼까: 합성곱", "description": "3×3칸짜리 작은 창이 7이 그려진 그림 위를 미끄러져 가요. 가장자리를 지날 때마다 옆에 있는 맵이 환하게 켜져요. 이 영상을 다 보고 나면, 신경망이 그림에서 패턴을 찾는 방법과, 이런 창을 여러 층 쌓으면 숫자를 알아맞힐 수 있는 이유를 알게 돼요. 그림이 숫자로 된 격자일 뿐이라는 것(16×16짜리 7에는 숫자가 256개 있어요)부터 시작해요. 숫자 아홉 개가 들어 있는 커널을 그림 위로 밀면서 특성 맵을 만들고, 장난감 신경망의 커널 몇 개가 저절로 가장자리를 찾는 커널이 되는 모습을 지켜봐요. 풀링으로 맵을 줄이고, 가장자리에서 모서리, 획, 그리고 숫자 전체까지 층층이 올라가 봐요. 마지막으로, 같은 가중치 아홉 개를 모든 위치에서 되풀이해 쓰면 왜 이렇게 비용이 적게 드는지 알아봐요. 16×16짜리 그림에서 모든 픽셀이 맵의 칸마다 자기만의 가중치를 가지려면 65,536개가 필요해요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-12.webp"], "uploadDate": "2026-12-18T21:00:00+08:00", "duration": "PT4M17S", "embedUrl": "https://www.youtube.com/embed/TcwQSH5HMc0", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 12편</p>
+      <h1 class="ep-title">신경망은 그림을 어떻게 볼까: 합성곱</h1>
+      <div class="vplayer" data-yt="TcwQSH5HMc0" data-title="신경망은 그림을 어떻게 볼까: 합성곱">
+        <button type="button" class="vplay" aria-label="재생: 신경망은 그림을 어떻게 볼까: 합성곱">
+          <img src="../../../../assets/img/videos/ai-12.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/TcwQSH5HMc0" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">3×3칸짜리 작은 창이 7이 그려진 그림 위를 미끄러져 가요. 가장자리를 지날 때마다 옆에 있는 맵이 환하게 켜져요. 이 영상을 다 보고 나면, 신경망이 그림에서 패턴을 찾는 방법과, 이런 창을 여러 층 쌓으면 숫자를 알아맞힐 수 있는 이유를 알게 돼요.<br>그림이 숫자로 된 격자일 뿐이라는 것(16×16짜리 7에는 숫자가 256개 있어요)부터 시작해요. 숫자 아홉 개가 들어 있는 커널을 그림 위로 밀면서 특성 맵을 만들고, 장난감 신경망의 커널 몇 개가 저절로 가장자리를 찾는 커널이 되는 모습을 지켜봐요. 풀링으로 맵을 줄이고, 가장자리에서 모서리, 획, 그리고 숫자 전체까지 층층이 올라가 봐요. 마지막으로, 같은 가중치 아홉 개를 모든 위치에서 되풀이해 쓰면 왜 이렇게 비용이 적게 드는지 알아봐요. 16×16짜리 그림에서 모든 픽셀이 맵의 칸마다 자기만의 가중치를 가지려면 65,536개가 필요해요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>가장자리를 찾는 작은 창</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>그림은 숫자 격자</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=52" data-t="52" rel="noopener"><span class="t">0:52</span>커널</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=134" data-t="134" rel="noopener"><span class="t">2:14</span>많은 커널, 여러 층</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=204" data-t="204" rel="noopener"><span class="t">3:24</span>커널 하나를 어디서나</a></li>
+        <li><a href="https://youtu.be/TcwQSH5HMc0?t=235" data-t="235" rel="noopener"><span class="t">3:55</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>3×3칸짜리 작은 창이 이 7 위를 미끄러져 가요. 가장자리를 지날 때마다 옆에 있는 맵이 환하게 켜져요. 이런 창을 몇 층 쌓으면, 신경망은 이 숫자가 무엇인지 말할 수 있어요. 오늘은 합성곱이에요. 신경망이 그림 속에서 패턴을 찾아내는 방법이에요.</p>
+        <p>먼저, 신경망이 실제로 받는 것은 무엇일까요? 7을 확대해 보면 칸들이 격자로 모여 있고, 칸마다 밝기를 나타내는 숫자가 하나씩 들어 있어요. 비어 있으면 0, 잉크가 가득하면 1이고, 흐릿한 가장자리는 그 사이 값이에요. 신경망이 보는 건 이 격자가 전부예요.</p>
+        <p>이제 3×3칸짜리 작은 창을 하나 가져와요. 창에는 자기만의 숫자 아홉 개가 들어 있고, 이걸 커널이라고 해요. 이걸 그림 위에 올려 놓고, 칸마다 그 위에 놓인 숫자를 곱한 다음 아홉 개를 전부 더해요. 뉴런 하나가 하는 것과 똑같은 가중합이에요. 그다음 한 칸 옆으로 밀고 다시 계산해요. 한 줄씩, 그림 전체를 훑으면서요. 이렇게 밀면서 더하는 것이 합성곱이에요. 위치마다 숫자가 하나씩 나오고, 그것들을 모으면 새로운 격자가 돼요. 이걸 특성 맵이라고 해요. 이 커널은 왼쪽이 −1, 오른쪽이 +1이에요. 비어 있든 가득 차 있든 평평한 곳에서는 양쪽이 서로 상쇄되어 0이 돼요. 하지만 세로 가장자리를 가로지르는 곳에서는 한쪽은 잉크, 반대쪽은 비어 있어서 합이 커져요. 그래서 완성된 맵에서는 위쪽 가로획이 거의 사라지고, 긴 획의 양쪽이 강한 두 줄로 두드러져요. 이건 세로 가장자리를 찾는 커널이에요. 커널을 옆으로 눕히면 이번에는 위쪽 가로획을 찾아내요.</p>
+        <p>신경망은 커널을 많이 써요. 커널마다 자기만의 숫자 아홉 개가 있고, 저마다 자기 패턴을 찾아다녀요. 이 숫자들은 아무도 손으로 쓰지 않아요. 처음엔 무작위로 시작해서, 10화의 모든 가중치처럼 훈련으로 정해져요. 보세요. 그중 몇 개는 저절로 가장자리를 찾는 커널이 됐어요. 다음은 풀링이에요. 2×2 블록마다 가장 큰 숫자만 남겨요. 맵은 4분의 1로 줄어들지만, 강한 부분은 그대로 남아요. 그다음 두 번째 층이 자기만의 커널을 이 작아진 맵들 위로 밀어요. 이제 이 층의 창은 하나하나가 원래 그림의 더 넓은 부분을 덮고 있어요. 이렇게 층을 거듭할수록 가장자리에서 모서리로, 획 전체로, 그리고 숫자 전체로 나아가요. 마지막으로 마지막 층이 이 모든 것을 확률 열 개로 바꿔요. 숫자마다 하나씩이에요. 가장 높은 막대는 7이에요.</p>
+        <p>이 방법이 이렇게 잘 되는 이유가 있어요. 같은 가중치 아홉 개를 그림의 모든 위치에서 되풀이해 써요. 그래서 7이 어디에 있든 상관없어요. 옆으로 옮겨도 같은 가장자리가 켜지고, 위치만 달라질 뿐이에요. 게다가 비용도 아주 적게 들어요. 모든 픽셀이 맵의 칸마다 자기만의 가중치를 가지려면 엄청나게 많이 필요해요. 커널 하나는 아홉 개면 돼요.</p>
+        <p>합성곱을 한 줄로 말하면, 가중치가 든 작은 창을 그림 위로 밀면, 그 패턴이 나타나는 곳마다 환하게 켜진다는 거예요. 다음에는 단어와 소리가 하나씩 차례로 들어오는 경우를 다뤄요. 기억을 안고 한 단계씩 읽어 나가는 신경망이에요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 순환 신경망, 단어를 한 단계씩 읽으면서 기억을 안고 가는 신경망이에요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../11/ko/"><span>이전 편 · 11편</span><b>모델이 외워 버릴 때: 과적합</b></a><div class="ep-pg next soon"><span>다음 편</span><b>13편은 <time datetime="2026-12-19T21:00:00+08:00" data-at="2026-12-19T21:00:00+08:00" data-fmt="when">12-19 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
