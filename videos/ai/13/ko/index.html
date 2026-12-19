@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한 단계씩 읽기: 순환 신경망 — 직선 하나에서 언어 모델까지 #13</title>
+<meta name="description" content="신경망이 단어를 한 번에 하나씩 읽는데, keys라는 단어가 기억에 남긴 흔적은 한 단계씩 옅어져요. 하지만 문장 끝에서 is를 쓸지 are를 쓸지 고르려면, 맨 앞의 keys를 기억하고 있어야 해요. 이 영상을 다 보고 나면, 순환 신경망이 순서대로 읽는 방법과, 기본적인 순환 신경망이 잊어버리는 이유, 그리고 게이트가 달린 기억이 더 오래 붙들어 두는 방법을 알게 돼요. 문장이나 소리처럼 순서가 중요한 데이터가 하나씩 들어오는 모습과, 숫자 여덟 개로 된 기억을 가진 작은 신경망이 매 단계 같은 가중치를 되풀이해 쓰는 방법을 살펴봐요. 그다음 keys의 숫자를 아주 조금 바꿨을 때 그 변화가 문장을 따라가면서 어떻게 옅어지는지 재 봐요(이 장난감 신경망에서는 다섯 단어가 지나면 약 1000분의 1만 남아요). 그리고 게이트가 달린 기억인 LSTM을 만나 봐요. LSTM은 훨씬 오래 기억하지만, 여전히 단어를 한 번에 하나씩만 읽어요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/13/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/13/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/13/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/13/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/13/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/13/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/13/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/13/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/13/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="한 단계씩 읽기: 순환 신경망 — 직선 하나에서 언어 모델까지 #13">
+<meta property="og:description" content="신경망이 단어를 한 번에 하나씩 읽는데, keys라는 단어가 기억에 남긴 흔적은 한 단계씩 옅어져요. 하지만 문장 끝에서 is를 쓸지 are를 쓸지 고르려면, 맨 앞의 keys를 기억하고 있어야 해요. 이 영상을 다 보고 나면, 순환 신경망이 순서대로 읽는 방법과, 기본적인 순환 신경망이 잊어버리는 이유, 그리고 게이트가 달린 기억이 더 오래 붙들어 두는 방법을 알게 돼요. 문장이나 소리처럼 순서가 중요한 데이터가 하나씩 들어오는 모습과, 숫자 여덟 개로 된 기억을 가진 작은 신경망이 매 단계 같은 가중치를 되풀이해 쓰는 방법을 살펴봐요. 그다음 keys의 숫자를 아주 조금 바꿨을 때 그 변화가 문장을 따라가면서 어떻게 옅어지는지 재 봐요(이 장난감 신경망에서는 다섯 단어가 지나면 약 1000분의 1만 남아요). 그리고 게이트가 달린 기억인 LSTM을 만나 봐요. LSTM은 훨씬 오래 기억하지만, 여전히 단어를 한 번에 하나씩만 읽어요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-13.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/13/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "한 단계씩 읽기: 순환 신경망", "description": "신경망이 단어를 한 번에 하나씩 읽는데, keys라는 단어가 기억에 남긴 흔적은 한 단계씩 옅어져요. 하지만 문장 끝에서 is를 쓸지 are를 쓸지 고르려면, 맨 앞의 keys를 기억하고 있어야 해요. 이 영상을 다 보고 나면, 순환 신경망이 순서대로 읽는 방법과, 기본적인 순환 신경망이 잊어버리는 이유, 그리고 게이트가 달린 기억이 더 오래 붙들어 두는 방법을 알게 돼요. 문장이나 소리처럼 순서가 중요한 데이터가 하나씩 들어오는 모습과, 숫자 여덟 개로 된 기억을 가진 작은 신경망이 매 단계 같은 가중치를 되풀이해 쓰는 방법을 살펴봐요. 그다음 keys의 숫자를 아주 조금 바꿨을 때 그 변화가 문장을 따라가면서 어떻게 옅어지는지 재 봐요(이 장난감 신경망에서는 다섯 단어가 지나면 약 1000분의 1만 남아요). 그리고 게이트가 달린 기억인 LSTM을 만나 봐요. LSTM은 훨씬 오래 기억하지만, 여전히 단어를 한 번에 하나씩만 읽어요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-13.webp"], "uploadDate": "2026-12-19T21:00:00+08:00", "duration": "PT3M54S", "embedUrl": "https://www.youtube.com/embed/TVeneE05wbo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 13편</p>
+      <h1 class="ep-title">한 단계씩 읽기: 순환 신경망</h1>
+      <div class="vplayer" data-yt="TVeneE05wbo" data-title="한 단계씩 읽기: 순환 신경망">
+        <button type="button" class="vplay" aria-label="재생: 한 단계씩 읽기: 순환 신경망">
+          <img src="../../../../assets/img/videos/ai-13.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/TVeneE05wbo" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">신경망이 단어를 한 번에 하나씩 읽는데, keys라는 단어가 기억에 남긴 흔적은 한 단계씩 옅어져요. 하지만 문장 끝에서 is를 쓸지 are를 쓸지 고르려면, 맨 앞의 keys를 기억하고 있어야 해요. 이 영상을 다 보고 나면, 순환 신경망이 순서대로 읽는 방법과, 기본적인 순환 신경망이 잊어버리는 이유, 그리고 게이트가 달린 기억이 더 오래 붙들어 두는 방법을 알게 돼요.<br>문장이나 소리처럼 순서가 중요한 데이터가 하나씩 들어오는 모습과, 숫자 여덟 개로 된 기억을 가진 작은 신경망이 매 단계 같은 가중치를 되풀이해 쓰는 방법을 살펴봐요. 그다음 keys의 숫자를 아주 조금 바꿨을 때 그 변화가 문장을 따라가면서 어떻게 옅어지는지 재 봐요(이 장난감 신경망에서는 다섯 단어가 지나면 약 1000분의 1만 남아요). 그리고 게이트가 달린 기억인 LSTM을 만나 봐요. LSTM은 훨씬 오래 기억하지만, 여전히 단어를 한 번에 하나씩만 읽어요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/TVeneE05wbo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>점점 옅어지는 흔적</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=25" data-t="25" rel="noopener"><span class="t">0:25</span>순서대로 이어지는 데이터</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=53" data-t="53" rel="noopener"><span class="t">0:53</span>넘겨 주는 기억</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=109" data-t="109" rel="noopener"><span class="t">1:49</span>너무 길어지면</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=153" data-t="153" rel="noopener"><span class="t">2:33</span>게이트가 달린 기억: LSTM</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=212" data-t="212" rel="noopener"><span class="t">3:32</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>이 신경망은 단어를 한 번에 하나씩 읽어요. keys가 기억에 남긴 흔적이 한 단계씩 옅어지는 모습을 지켜보세요. 하지만 문장 끝에서 is를 쓸지 are를 쓸지 고르려면, 맨 앞의 keys를 기억하고 있어야 해요. 오늘은 순환 신경망, 그리고 더 오래 붙들어 두는 게이트 달린 기억을 알아봐요.</p>
+        <p>어떤 데이터는 시퀀스로 들어와요. 하나 다음에 또 하나가 이어지고, 순서가 중요해요. 문장은 순서대로 늘어선 단어이고, 소리는 순서대로 늘어선 샘플이에요. 1초에 수만 개나 돼요. 그래서 신경망은 큐처럼, 도착한 순서대로 한 번에 하나씩 받아요.</p>
+        <p>요령은 이래요. 신경망은 작은 기억을 하나 갖고 있어요. 숫자 여덟 개가 한 줄로 놓여 있고, 처음에는 전부 0이에요. 매 단계마다 작은 신경망이 입력 두 개를 받아요. 숫자로 바꾼 새 단어, 그리고 지금까지의 기억이에요. 9화에서처럼 가중치와 활성화 함수로 둘을 섞고, 그 결과가 새로운 기억이 돼요. 그다음 단어가 들어오면, 똑같은 신경망이 똑같은 가중치로 한 번 더 계산해요. 지난 화의 커널이 그림 위를 미끄러지던 것과 비슷해요. 이번에는 가중치 한 세트가 문장을 따라 미끄러져 가요. 기억은 매 단계마다 다시 입력으로 돌아와요. 이 고리 때문에 순환 신경망이라고 불러요.</p>
+        <p>이제 문제예요. keys의 숫자를 아주 조금만 바꾸고, 뒤에 오는 기억들이 각각 얼마나 움직이는지 확인해 봐요. 각 단계는 변화의 일부만 넘겨주고, 일부의 일부는 순식간에 줄어들어요. 몇 단어만 지나면 거의 아무것도 남지 않아요. 훈련에서도 같은 벽에 부딪혀요. 틀린 추측의 책임은 단어를 하나씩 거슬러 흐르면서 단계마다 줄어들고, keys에는 거의 닿지 않아요. 이것을 기울기 소실이라고 해요. 그래서 기본적인 순환 신경망은 멀리 떨어진 단어들 사이의 연결을 배우기가 아주 어려워요.</p>
+        <p>해결책은 게이트가 달린 기억이에요. 장단기 기억, 줄여서 LSTM이라고 해요. 작업 기억 옆으로 두 번째 선이 하나 더 지나가요. 작은 게이트들이 그 선에 무엇을 쓸지, 무엇을 남길지, 무엇을 읽어 낼지 정해요. 유지 게이트가 계속 열려 있으면, 기억은 거의 손대지 않은 채로 실려 가요. 책임도 마찬가지예요. 같은 문장, 같은 작은 변화예요. 이번에는 keys의 흔적이 끝까지 남아 있어요. 하지만 한계가 있어요. 여전히 단어를 한 번에 하나씩만 읽어요. 9단계가 끝나야 10단계를 시작할 수 있어서, 코어가 수천 개인 GPU는 대부분 기다리기만 해요. 15화에서는 어텐션 덕분에 모든 단어가 다른 모든 단어를 한꺼번에 볼 수 있게 돼요.</p>
+        <p>순환 신경망을 한 줄로 말하면, 똑같은 작은 신경망이 한 단계씩 읽어 나가며 기억을 다음 단계에 넘겨주는 거예요. 다음 화에서는 단어가 어떻게 숫자가 되는지 알아봐요. 모든 단어에 지도 위의 점을 하나씩 주면, 비슷한 단어끼리 가까이 모여요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 단어 벡터, 단어가 지도 위의 점이 되고 뜻이 비슷한 단어끼리 가까이 모이는 방법이에요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../12/ko/"><span>이전 편 · 12편</span><b>신경망은 그림을 어떻게 볼까: 합성곱</b></a><div class="ep-pg next soon"><span>다음 편</span><b>14편은 <time datetime="2026-12-20T21:00:00+08:00" data-at="2026-12-20T21:00:00+08:00" data-fmt="when">12-20 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

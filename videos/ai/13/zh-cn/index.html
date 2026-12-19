@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一个一个读：循环网络 — 从一条直线到大语言模型 #13</title>
+<meta name="description" content="一个网络一次读一个词，keys 这个词在它记忆里留下的印子，一步一步变淡。可到了句尾要选 is 还是 are，它得记得开头的 keys。看完这个视频，你就会知道循环网络怎么按顺序往下读，为什么普通的会忘，以及带门的记忆怎么能记得更久。 我们先看句子和声音这样的数据，怎么一个接一个地来、顺序还很要紧，再看一个小网络怎么带着一块只有八个数的记忆，在每一步都用同一组权重。然后我们量一量：把 keys 改动一点点，这个变化沿着句子往后传时是怎么变淡的（在我们的玩具网络里，过五个词只剩千分之一左右），再认识带门的记忆 LSTM（长短期记忆），它记得久得多，可还是只能一个词一个词地读。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/13/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/13/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/13/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/13/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/13/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/13/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/13/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/13/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/13/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="一个一个读：循环网络 — 从一条直线到大语言模型 #13">
+<meta property="og:description" content="一个网络一次读一个词，keys 这个词在它记忆里留下的印子，一步一步变淡。可到了句尾要选 is 还是 are，它得记得开头的 keys。看完这个视频，你就会知道循环网络怎么按顺序往下读，为什么普通的会忘，以及带门的记忆怎么能记得更久。 我们先看句子和声音这样的数据，怎么一个接一个地来、顺序还很要紧，再看一个小网络怎么带着一块只有八个数的记忆，在每一步都用同一组权重。然后我们量一量：把 keys 改动一点点，这个变化沿着句子往后传时是怎么变淡的（在我们的玩具网络里，过五个词只剩千分之一左右），再认识带门的记忆 LSTM（长短期记忆），它记得久得多，可还是只能一个词一个词地读。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-13.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/13/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "一个一个读：循环网络", "description": "一个网络一次读一个词，keys 这个词在它记忆里留下的印子，一步一步变淡。可到了句尾要选 is 还是 are，它得记得开头的 keys。看完这个视频，你就会知道循环网络怎么按顺序往下读，为什么普通的会忘，以及带门的记忆怎么能记得更久。 我们先看句子和声音这样的数据，怎么一个接一个地来、顺序还很要紧，再看一个小网络怎么带着一块只有八个数的记忆，在每一步都用同一组权重。然后我们量一量：把 keys 改动一点点，这个变化沿着句子往后传时是怎么变淡的（在我们的玩具网络里，过五个词只剩千分之一左右），再认识带门的记忆 LSTM（长短期记忆），它记得久得多，可还是只能一个词一个词地读。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-13.webp"], "uploadDate": "2026-12-19T21:00:00+08:00", "duration": "PT3M54S", "embedUrl": "https://www.youtube.com/embed/TVeneE05wbo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一条直线到大语言模型 · 第 13 集</p>
+      <h1 class="ep-title">一个一个读：循环网络</h1>
+      <div class="vplayer" data-yt="TVeneE05wbo" data-title="一个一个读：循环网络">
+        <button type="button" class="vplay" aria-label="播放: 一个一个读：循环网络">
+          <img src="../../../../assets/img/videos/ai-13.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/TVeneE05wbo" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一个网络一次读一个词，keys 这个词在它记忆里留下的印子，一步一步变淡。可到了句尾要选 is 还是 are，它得记得开头的 keys。看完这个视频，你就会知道循环网络怎么按顺序往下读，为什么普通的会忘，以及带门的记忆怎么能记得更久。<br>我们先看句子和声音这样的数据，怎么一个接一个地来、顺序还很要紧，再看一个小网络怎么带着一块只有八个数的记忆，在每一步都用同一组权重。然后我们量一量：把 keys 改动一点点，这个变化沿着句子往后传时是怎么变淡的（在我们的玩具网络里，过五个词只剩千分之一左右），再认识带门的记忆 LSTM（长短期记忆），它记得久得多，可还是只能一个词一个词地读。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/TVeneE05wbo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>渐渐变淡的印子</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=25" data-t="25" rel="noopener"><span class="t">0:25</span>一串一串的数据</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=53" data-t="53" rel="noopener"><span class="t">0:53</span>带着记忆往下读</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=109" data-t="109" rel="noopener"><span class="t">1:49</span>太长就记不住</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=153" data-t="153" rel="noopener"><span class="t">2:33</span>带门的记忆：LSTM</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=212" data-t="212" rel="noopener"><span class="t">3:32</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>这个网络一次读一个词。看 keys 在它记忆里留下的印子，一步一步变淡。可句子最后用 is 还是 are，得记得开头的 keys。今天讲循环网络，还有一种带门的、记得更久的记忆。</p>
+        <p>有些数据是一串一串的：一个接一个地来，而且顺序要紧。句子是排好队的词，声音是排好队的采样，每秒好几万个。所以网络像排队一样处理：一次一个，按来的顺序。</p>
+        <p>办法是这样：网络留着一小块记忆，一排八个数，一开始都是零。每一步，一个小网络拿两样东西：新来的词（变成一串数），和到目前为止的记忆。它用权重和激活函数把两样混在一起，跟第 9 集一样，算出来的就是新的记忆。下一个词进来，还是这个网络，还是这组权重，再算一遍。就像上集的卷积核在图上滑；这里是一组权重沿着句子滑。记忆每一步都绕回来再用。就因为这个圈，它叫循环网络。</p>
+        <p>问题来了：把 keys 的那串数改动一点点，看后面每一步的记忆跟着动多少。每一步只把变化传下去一部分，一部分的一部分缩得飞快。过几个词，就几乎什么都不剩了。训练也撞上同一堵墙：猜错的“责任”一个词一个词往回传，每过一步就缩一截，传到 keys 时几乎没了。这叫梯度消失。它让普通的循环网络很难学会隔得远的两个词之间的联系。</p>
+        <p>解决办法是带门的记忆，叫长短期记忆，简称 LSTM。原来那排记忆旁边，多了一条长记忆线。几道小门决定：往上写什么、留下什么、读出什么。只要“留下”那道门一直开着，记忆就几乎原样往下传，往回传的“责任”也一样。同一句话，同样改动一点点：这回 keys 的印子，到最后还在。可它还是一次只能读一个词：第九步没算完，第十步就开不了工。GPU 有成千上万个核，大多只能干等。第 15 集的注意力，能让每个词同时看所有的词。</p>
+        <p>循环网络一句话：同一个小网络一步一步往下读，把记忆交给下一步。下一集：词怎么变成数？给每个词在图上找个位置，意思相近的挨在一起。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：词向量，一个词怎么变成图上的一个点，意思相近的词挨得很近。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../12/zh-cn/"><span>上一集 · 第 12 集</span><b>网络怎么看图：卷积</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 14 集 <time datetime="2026-12-20T21:00:00+08:00" data-at="2026-12-20T21:00:00+08:00" data-fmt="when">12-20 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

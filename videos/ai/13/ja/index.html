@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1つずつ読む：再帰型ニューラルネットワーク — 一本の直線から言語モデルまで #13</title>
+<meta name="description" content="ネットワークは単語を1つずつ読み、keys という単語が記憶に残した跡は、1ステップごとに薄れていきます。ところが、文の最後で is か are かを選ぶには、最初の keys を覚えている必要があります。この動画を見終わるころには、再帰型ニューラルネットワークが順番に読み進める仕組みと、ふつうのものが忘れてしまう理由、そしてゲート付きの記憶がより長く覚えていられる理由がわかります。 まず、文や音のように順番が大事なデータが1つずつやってくる様子と、8個の数でできた記憶を持つ小さなネットワークが、毎ステップ同じ重みを使い回す仕組みを見ます。次に、keys の数をほんの少し変えたとき、その変化が文の中をたどるうちにどう薄れていくかを測ります（このおもちゃのネットワークでは、5語進むと約1000分の1しか残りません）。そして、ゲート付きの記憶 LSTM に出会います。LSTM はずっと長く覚えていられますが、それでも1語ずつしか読めません。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/13/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/13/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/13/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/13/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/13/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/13/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/13/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/13/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/13/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="1つずつ読む：再帰型ニューラルネットワーク — 一本の直線から言語モデルまで #13">
+<meta property="og:description" content="ネットワークは単語を1つずつ読み、keys という単語が記憶に残した跡は、1ステップごとに薄れていきます。ところが、文の最後で is か are かを選ぶには、最初の keys を覚えている必要があります。この動画を見終わるころには、再帰型ニューラルネットワークが順番に読み進める仕組みと、ふつうのものが忘れてしまう理由、そしてゲート付きの記憶がより長く覚えていられる理由がわかります。 まず、文や音のように順番が大事なデータが1つずつやってくる様子と、8個の数でできた記憶を持つ小さなネットワークが、毎ステップ同じ重みを使い回す仕組みを見ます。次に、keys の数をほんの少し変えたとき、その変化が文の中をたどるうちにどう薄れていくかを測ります（このおもちゃのネットワークでは、5語進むと約1000分の1しか残りません）。そして、ゲート付きの記憶 LSTM に出会います。LSTM はずっと長く覚えていられますが、それでも1語ずつしか読めません。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-13.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/13/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "1つずつ読む：再帰型ニューラルネットワーク", "description": "ネットワークは単語を1つずつ読み、keys という単語が記憶に残した跡は、1ステップごとに薄れていきます。ところが、文の最後で is か are かを選ぶには、最初の keys を覚えている必要があります。この動画を見終わるころには、再帰型ニューラルネットワークが順番に読み進める仕組みと、ふつうのものが忘れてしまう理由、そしてゲート付きの記憶がより長く覚えていられる理由がわかります。 まず、文や音のように順番が大事なデータが1つずつやってくる様子と、8個の数でできた記憶を持つ小さなネットワークが、毎ステップ同じ重みを使い回す仕組みを見ます。次に、keys の数をほんの少し変えたとき、その変化が文の中をたどるうちにどう薄れていくかを測ります（このおもちゃのネットワークでは、5語進むと約1000分の1しか残りません）。そして、ゲート付きの記憶 LSTM に出会います。LSTM はずっと長く覚えていられますが、それでも1語ずつしか読めません。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-13.webp"], "uploadDate": "2026-12-19T21:00:00+08:00", "duration": "PT3M54S", "embedUrl": "https://www.youtube.com/embed/TVeneE05wbo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 一本の直線から言語モデルまで · 第13話</p>
+      <h1 class="ep-title">1つずつ読む：再帰型ニューラルネットワーク</h1>
+      <div class="vplayer" data-yt="TVeneE05wbo" data-title="1つずつ読む：再帰型ニューラルネットワーク">
+        <button type="button" class="vplay" aria-label="再生: 1つずつ読む：再帰型ニューラルネットワーク">
+          <img src="../../../../assets/img/videos/ai-13.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/TVeneE05wbo" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">ネットワークは単語を1つずつ読み、keys という単語が記憶に残した跡は、1ステップごとに薄れていきます。ところが、文の最後で is か are かを選ぶには、最初の keys を覚えている必要があります。この動画を見終わるころには、再帰型ニューラルネットワークが順番に読み進める仕組みと、ふつうのものが忘れてしまう理由、そしてゲート付きの記憶がより長く覚えていられる理由がわかります。<br>まず、文や音のように順番が大事なデータが1つずつやってくる様子と、8個の数でできた記憶を持つ小さなネットワークが、毎ステップ同じ重みを使い回す仕組みを見ます。次に、keys の数をほんの少し変えたとき、その変化が文の中をたどるうちにどう薄れていくかを測ります（このおもちゃのネットワークでは、5語進むと約1000分の1しか残りません）。そして、ゲート付きの記憶 LSTM に出会います。LSTM はずっと長く覚えていられますが、それでも1語ずつしか読めません。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/TVeneE05wbo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>薄れていく痕跡</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=25" data-t="25" rel="noopener"><span class="t">0:25</span>順番に並んだデータ</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=53" data-t="53" rel="noopener"><span class="t">0:53</span>受け渡される記憶</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=109" data-t="109" rel="noopener"><span class="t">1:49</span>長くなりすぎると</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=153" data-t="153" rel="noopener"><span class="t">2:33</span>ゲート付きの記憶：LSTM</a></li>
+        <li><a href="https://youtu.be/TVeneE05wbo?t=212" data-t="212" rel="noopener"><span class="t">3:32</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>このネットワークは、単語を1つずつ読みます。keys が記憶に残した跡が、1ステップごとに薄れていくのを見てください。でも、文の最後で is か are かを選ぶには、最初の keys を覚えている必要があります。今日のテーマは再帰型ニューラルネットワーク、そして、もっと長く覚えていられるゲート付きの記憶です。</p>
+        <p>データには、系列になっているものがあります。1つずつ順番に続いていて、その順序が大切です。文は、順番に並んだ単語です。音は、順番に並んだサンプルで、1秒間に何万個にもなります。そこでネットワークは、キューのように、届いた順に1つずつ受け取ります。</p>
+        <p>コツはこうです。ネットワークは、小さな記憶を持っています。8個の数が並んだもので、最初はすべて0です。各ステップで、小さなネットワークが2つの入力を受け取ります。数に変えた新しい単語と、ここまでの記憶です。第9話のときのように、重みと活性化関数で2つを混ぜ合わせ、その結果が新しい記憶になります。次の単語が入ってくると、まったく同じネットワークが、まったく同じ重みで、もう一度動きます。前回のカーネルが画像の上をすべっていったのと似ています。今回は、1組の重みが文に沿ってすべっていきます。記憶は、ステップごとに入り口へ戻ってきます。この輪があるから、再帰型ニューラルネットワークと呼ばれるのです。</p>
+        <p>ここからが問題です。keys の数をほんの少しだけ変えて、あとに続く各記憶がどれだけ動くかを調べます。各ステップは、変化の一部しか伝えません。一部のそのまた一部は、あっという間に小さくなります。数語あとには、ほとんど何も残っていません。訓練でも、同じ壁にぶつかります。まちがった予測の「責任」は、1語ずつ逆向きに流れ、ステップごとに小さくなって、keys にはほとんど届きません。これを勾配消失といいます。そのため、ふつうの再帰型ニューラルネットワークは、離れた単語どうしの結びつきを学ぶのがとても難しくなります。</p>
+        <p>解決策は、ゲート付きの記憶です。長短期記憶、略して LSTM と呼ばれます。作業記憶と並んで、もう1本の線が走っています。小さなゲートが、そこに何を書き込むか、何を残すか、何を読み出すかを決めます。保持ゲートが開いたままなら、記憶はほとんど手つかずのまま運ばれます。責任も同じです。同じ文、同じ小さな変更。今度は、keys の跡が最後まで残っています。ただし弱点があります。やはり1語ずつしか読めません。10ステップ目は、9ステップ目が終わるまで始められないので、何千ものコアを持つ GPU は、ほとんど待っているだけです。第15話では、アテンションによって、すべての単語が、ほかのすべての単語を一度に見られるようになります。</p>
+        <p>再帰型ニューラルネットワークを一言でいうと、同じ小さなネットワークがステップごとに読み進め、記憶を次のステップへ手渡していく仕組みです。次回は、単語はどうやって数になるのか。すべての単語に地図上の点を1つずつ与えると、似た単語どうしが近くに並びます。また次回。</p>
+        </div>
+        <p class="ep-close">次回：単語ベクトル。単語が地図上の1点になり、意味の近い単語どうしが近くに並ぶしくみです。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../12/ja/"><span>前の回 · 第12話</span><b>ネットワークはどう画像を見るのか：畳み込み</b></a><div class="ep-pg next soon"><span>次の回</span><b>第14話は <time datetime="2026-12-20T21:00:00+08:00" data-at="2026-12-20T21:00:00+08:00" data-fmt="when">12-20 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
