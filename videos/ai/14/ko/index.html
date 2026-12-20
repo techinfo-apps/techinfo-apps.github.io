@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단어를 숫자로 바꾸기: 단어 벡터 — 직선 하나에서 언어 모델까지 #14</title>
+<meta name="description" content="아주 작은 모델이 단어들을 지도 위에 놓아요. 아무도 단어의 뜻을 알려 주지 않았는데도, 색깔은 색깔끼리, 동물은 동물끼리 모여요. walk에서 walked로 가는 화살표도 swim에서 swam으로 가는 화살표와 거의 같은 방향을 가리켜요. 이 영상을 다 보고 나면, 단어가 어떻게 뜻을 담은 숫자 목록이 되는지 알게 돼요. 먼저 단어마다 스위치를 하나씩 주면 모든 단어가 서로 똑같이 멀어지는 이유를 살펴봐요. 그다음 이번 화를 위해 쓴 가상의 문장 4000개로 이루어진 장난감 말뭉치에서, 단어 곁에 자주 나타나는 이웃 단어를 보고 각 단어의 좌표를 배워요. 단어마다 있는 숫자 열두 개를 6화의 요령으로 두 개로 줄여서 그리면, 단어들이 스스로 색깔, 숫자, 날씨, 동물 무리로 나뉘어요. 두 화살표는 지도 위에서 2도도 차이 나지 않아서, 방향도 “과거”라는 뜻을 담을 수 있다는 걸 알게 돼요. 마지막으로 실제 모델이 단어를 통째로 쓰지 않고 토큰이라는 작은 조각으로 자르는 이유를 알아봐요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/14/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/14/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/14/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/14/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/14/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/14/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/14/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/14/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/14/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="단어를 숫자로 바꾸기: 단어 벡터 — 직선 하나에서 언어 모델까지 #14">
+<meta property="og:description" content="아주 작은 모델이 단어들을 지도 위에 놓아요. 아무도 단어의 뜻을 알려 주지 않았는데도, 색깔은 색깔끼리, 동물은 동물끼리 모여요. walk에서 walked로 가는 화살표도 swim에서 swam으로 가는 화살표와 거의 같은 방향을 가리켜요. 이 영상을 다 보고 나면, 단어가 어떻게 뜻을 담은 숫자 목록이 되는지 알게 돼요. 먼저 단어마다 스위치를 하나씩 주면 모든 단어가 서로 똑같이 멀어지는 이유를 살펴봐요. 그다음 이번 화를 위해 쓴 가상의 문장 4000개로 이루어진 장난감 말뭉치에서, 단어 곁에 자주 나타나는 이웃 단어를 보고 각 단어의 좌표를 배워요. 단어마다 있는 숫자 열두 개를 6화의 요령으로 두 개로 줄여서 그리면, 단어들이 스스로 색깔, 숫자, 날씨, 동물 무리로 나뉘어요. 두 화살표는 지도 위에서 2도도 차이 나지 않아서, 방향도 “과거”라는 뜻을 담을 수 있다는 걸 알게 돼요. 마지막으로 실제 모델이 단어를 통째로 쓰지 않고 토큰이라는 작은 조각으로 자르는 이유를 알아봐요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-14.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/14/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "단어를 숫자로 바꾸기: 단어 벡터", "description": "아주 작은 모델이 단어들을 지도 위에 놓아요. 아무도 단어의 뜻을 알려 주지 않았는데도, 색깔은 색깔끼리, 동물은 동물끼리 모여요. walk에서 walked로 가는 화살표도 swim에서 swam으로 가는 화살표와 거의 같은 방향을 가리켜요. 이 영상을 다 보고 나면, 단어가 어떻게 뜻을 담은 숫자 목록이 되는지 알게 돼요. 먼저 단어마다 스위치를 하나씩 주면 모든 단어가 서로 똑같이 멀어지는 이유를 살펴봐요. 그다음 이번 화를 위해 쓴 가상의 문장 4000개로 이루어진 장난감 말뭉치에서, 단어 곁에 자주 나타나는 이웃 단어를 보고 각 단어의 좌표를 배워요. 단어마다 있는 숫자 열두 개를 6화의 요령으로 두 개로 줄여서 그리면, 단어들이 스스로 색깔, 숫자, 날씨, 동물 무리로 나뉘어요. 두 화살표는 지도 위에서 2도도 차이 나지 않아서, 방향도 “과거”라는 뜻을 담을 수 있다는 걸 알게 돼요. 마지막으로 실제 모델이 단어를 통째로 쓰지 않고 토큰이라는 작은 조각으로 자르는 이유를 알아봐요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-14.webp"], "uploadDate": "2026-12-20T21:00:00+08:00", "duration": "PT3M57S", "embedUrl": "https://www.youtube.com/embed/6SYcgXSsTdo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 14편</p>
+      <h1 class="ep-title">단어를 숫자로 바꾸기: 단어 벡터</h1>
+      <div class="vplayer" data-yt="6SYcgXSsTdo" data-title="단어를 숫자로 바꾸기: 단어 벡터">
+        <button type="button" class="vplay" aria-label="재생: 단어를 숫자로 바꾸기: 단어 벡터">
+          <img src="../../../../assets/img/videos/ai-14.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/6SYcgXSsTdo" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">아주 작은 모델이 단어들을 지도 위에 놓아요. 아무도 단어의 뜻을 알려 주지 않았는데도, 색깔은 색깔끼리, 동물은 동물끼리 모여요. walk에서 walked로 가는 화살표도 swim에서 swam으로 가는 화살표와 거의 같은 방향을 가리켜요. 이 영상을 다 보고 나면, 단어가 어떻게 뜻을 담은 숫자 목록이 되는지 알게 돼요.<br>먼저 단어마다 스위치를 하나씩 주면 모든 단어가 서로 똑같이 멀어지는 이유를 살펴봐요. 그다음 이번 화를 위해 쓴 가상의 문장 4000개로 이루어진 장난감 말뭉치에서, 단어 곁에 자주 나타나는 이웃 단어를 보고 각 단어의 좌표를 배워요. 단어마다 있는 숫자 열두 개를 6화의 요령으로 두 개로 줄여서 그리면, 단어들이 스스로 색깔, 숫자, 날씨, 동물 무리로 나뉘어요. 두 화살표는 지도 위에서 2도도 차이 나지 않아서, 방향도 “과거”라는 뜻을 담을 수 있다는 걸 알게 돼요. 마지막으로 실제 모델이 단어를 통째로 쓰지 않고 토큰이라는 작은 조각으로 자르는 이유를 알아봐요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>지도 위의 단어들</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>단어마다 스위치 하나</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=74" data-t="74" rel="noopener"><span class="t">1:14</span>이웃 단어에서 배우기</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=133" data-t="133" rel="noopener"><span class="t">2:13</span>방향도 뜻을 담는다</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=175" data-t="175" rel="noopener"><span class="t">2:55</span>토큰</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=214" data-t="214" rel="noopener"><span class="t">3:34</span>다음 편 예고</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>아주 작은 모델이 이 단어들을 지도 위에 놓았어요. 아무도 뜻을 알려 주지 않았는데도, 색깔은 색깔끼리, 동물은 동물끼리 모였어요. walk에서 walked로 가는 화살표도, swim에서 swam으로 가는 화살표와 같은 방향을 가리켜요. 오늘은 단어 벡터를 알아봐요. 단어가 어떻게 그 뜻을 담은 숫자가 되는지요.</p>
+        <p>시즌 1에서는 글자마다 표에 있는 번호가 하나씩 붙었어요. 글을 저장하는 데는 괜찮지만, 그 번호는 단어가 무슨 뜻인지는 전혀 알려 주지 않아요. 그래서 다른 방법을 써 봐요. 사전에 있는 단어마다 스위치를 하나씩 줘요. cat은 스위치 하나를 켜고, dog는 다른 스위치를 켜요. 그런데 이러면 모든 단어가 다른 모든 단어와 똑같은 거리가 돼요. cat은 dog와도, blue와도 똑같이 멀어요. 모델이 cat에 대해 배운 것은 dog에는 하나도 전해지지 않아요. 우리는 뜻이 비슷한 단어끼리 가까이 있기를 바라요.</p>
+        <p>아이디어는 이래요. 단어는 이웃 단어를 보면 꽤 많은 걸 알 수 있어요. cat과 dog는 계속 같은 자리에 나타나요. 그래서 모든 단어에 짧은 숫자 목록, 즉 점의 좌표를 하나씩 주고, 처음에는 아무 데나 무작위로 놓아요. 그다음 문장들을 읽어요. 두 단어가 가까이 나타날 때마다, 두 점을 조금씩 가까이 당겨요. 무작위로 고른 단어 몇 개는 조금 밀어내기도 해요. 전부 한 덩어리로 뭉치지 않게요. 이걸 수천 번 되풀이하면, 단어들이 스스로 무리를 지어요. 색깔, 숫자, 날씨, 동물로요. 사실 단어마다 숫자가 12개씩 있어요. 그림으로 그리려고, 6화의 요령으로 12개를 2개로 눌러 줄였어요.</p>
+        <p>이제 동작을 나타내는 단어들을 확대해 봐요. walk, jump, swim, run은 한쪽에, 그 과거형은 다른 쪽에 있어요. walk에서 walked로 화살표를 긋고, swim에서 swam으로도 하나 그어 봐요. 두 화살표는 거의 같은 방향을 가리켜요. 게다가 swam은 walked처럼 끝나지도 않아요. 이 모델은 철자를 전혀 보지 않아요. 이웃 단어만으로 그 방향을 배웠어요. 그러니까 방향도 뜻을 담을 수 있어요. 여기서는 이 방향이 “과거에”라는 뜻이에요.</p>
+        <p>한 가지 더 있어요. 실제 모델은 단어를 통째로 목록에 담아 두지 않아요. 너무 많고, 새로운 단어도 계속 생기거든요. 대신 글을 자주 쓰이는 조각으로 잘라요. 이 조각을 토큰이라고 해요. thunderstorms 같은 긴 단어는 thunder, storm, 그리고 마지막 s로 나뉠 수 있어요. 토큰마다 자기 벡터가 있고, 같은 방식으로 배워요. 한 번도 본 적 없는 단어도 아는 조각을 이어 붙여서 만들 수 있어요.</p>
+        <p>단어 벡터를 한 줄로 말하면, 단어마다 점이 하나 생기고 쓰임새가 비슷한 단어끼리 가까이 모인다는 거예요. 그런데 단어는 어떤 문장에서든 똑같은 점을 가져요. 다음 화에서는 어텐션을 알아봐요. 단어마다 다른 단어들을 살펴보고, 중요한 것을 섞어 넣어요. 다음 화에서 만나요.</p>
+        </div>
+        <p class="ep-close">다음 편: 어텐션, 단어마다 다른 단어들을 살펴보고 중요한 것을 섞어 넣는 방법이에요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../13/ko/"><span>이전 편 · 13편</span><b>한 단계씩 읽기: 순환 신경망</b></a><div class="ep-pg next soon"><span>다음 편</span><b>15편은 <time datetime="2026-12-21T21:00:00+08:00" data-at="2026-12-21T21:00:00+08:00" data-fmt="when">12-21 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

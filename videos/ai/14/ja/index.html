@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>言葉を数に変える：単語ベクトル — 一本の直線から言語モデルまで #14</title>
+<meta name="description" content="とても小さなモデルが、単語を地図の上に並べます。単語の意味は誰も教えていないのに、色の単語は色の単語どうし、動物の単語は動物の単語どうしで集まります。walk から walked へ向かう矢印も、swim から swam へ向かう矢印とほぼ同じ向きです。この動画を見終わるころには、単語が意味を運ぶ数のならびにどうやって変わるのかがわかります。 まず、すべての単語に専用のスイッチを用意すると、どの単語どうしも同じ距離になってしまうことを確かめます。次に、各単語の座標を、その単語がよく並んで現れる隣の単語から学びます。使うのは、この回のために書いた、4000文の架空の文からなるおもちゃのコーパスです。1語あたり12個ある数を、第6話のコツで2個に減らして描くと、単語は自然に色、数、天気、動物のグループに分かれます。2本の矢印は地図上で2度未満しかずれておらず、向きにも「過去」という意味を持たせられることがわかります。最後に、実際のモデルが単語まるごとではなく、トークンという小さな断片に切り分ける理由を見ます。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/14/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/14/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/14/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/14/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/14/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/14/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/14/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/14/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/14/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="言葉を数に変える：単語ベクトル — 一本の直線から言語モデルまで #14">
+<meta property="og:description" content="とても小さなモデルが、単語を地図の上に並べます。単語の意味は誰も教えていないのに、色の単語は色の単語どうし、動物の単語は動物の単語どうしで集まります。walk から walked へ向かう矢印も、swim から swam へ向かう矢印とほぼ同じ向きです。この動画を見終わるころには、単語が意味を運ぶ数のならびにどうやって変わるのかがわかります。 まず、すべての単語に専用のスイッチを用意すると、どの単語どうしも同じ距離になってしまうことを確かめます。次に、各単語の座標を、その単語がよく並んで現れる隣の単語から学びます。使うのは、この回のために書いた、4000文の架空の文からなるおもちゃのコーパスです。1語あたり12個ある数を、第6話のコツで2個に減らして描くと、単語は自然に色、数、天気、動物のグループに分かれます。2本の矢印は地図上で2度未満しかずれておらず、向きにも「過去」という意味を持たせられることがわかります。最後に、実際のモデルが単語まるごとではなく、トークンという小さな断片に切り分ける理由を見ます。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-14.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/14/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "言葉を数に変える：単語ベクトル", "description": "とても小さなモデルが、単語を地図の上に並べます。単語の意味は誰も教えていないのに、色の単語は色の単語どうし、動物の単語は動物の単語どうしで集まります。walk から walked へ向かう矢印も、swim から swam へ向かう矢印とほぼ同じ向きです。この動画を見終わるころには、単語が意味を運ぶ数のならびにどうやって変わるのかがわかります。 まず、すべての単語に専用のスイッチを用意すると、どの単語どうしも同じ距離になってしまうことを確かめます。次に、各単語の座標を、その単語がよく並んで現れる隣の単語から学びます。使うのは、この回のために書いた、4000文の架空の文からなるおもちゃのコーパスです。1語あたり12個ある数を、第6話のコツで2個に減らして描くと、単語は自然に色、数、天気、動物のグループに分かれます。2本の矢印は地図上で2度未満しかずれておらず、向きにも「過去」という意味を持たせられることがわかります。最後に、実際のモデルが単語まるごとではなく、トークンという小さな断片に切り分ける理由を見ます。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-14.webp"], "uploadDate": "2026-12-20T21:00:00+08:00", "duration": "PT3M57S", "embedUrl": "https://www.youtube.com/embed/6SYcgXSsTdo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 一本の直線から言語モデルまで · 第14話</p>
+      <h1 class="ep-title">言葉を数に変える：単語ベクトル</h1>
+      <div class="vplayer" data-yt="6SYcgXSsTdo" data-title="言葉を数に変える：単語ベクトル">
+        <button type="button" class="vplay" aria-label="再生: 言葉を数に変える：単語ベクトル">
+          <img src="../../../../assets/img/videos/ai-14.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/6SYcgXSsTdo" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">とても小さなモデルが、単語を地図の上に並べます。単語の意味は誰も教えていないのに、色の単語は色の単語どうし、動物の単語は動物の単語どうしで集まります。walk から walked へ向かう矢印も、swim から swam へ向かう矢印とほぼ同じ向きです。この動画を見終わるころには、単語が意味を運ぶ数のならびにどうやって変わるのかがわかります。<br>まず、すべての単語に専用のスイッチを用意すると、どの単語どうしも同じ距離になってしまうことを確かめます。次に、各単語の座標を、その単語がよく並んで現れる隣の単語から学びます。使うのは、この回のために書いた、4000文の架空の文からなるおもちゃのコーパスです。1語あたり12個ある数を、第6話のコツで2個に減らして描くと、単語は自然に色、数、天気、動物のグループに分かれます。2本の矢印は地図上で2度未満しかずれておらず、向きにも「過去」という意味を持たせられることがわかります。最後に、実際のモデルが単語まるごとではなく、トークンという小さな断片に切り分ける理由を見ます。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>地図の上の言葉</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>1語に1つのスイッチ</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=74" data-t="74" rel="noopener"><span class="t">1:14</span>となりの言葉から学ぶ</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=133" data-t="133" rel="noopener"><span class="t">2:13</span>向きにも意味がある</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=175" data-t="175" rel="noopener"><span class="t">2:55</span>トークン</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=214" data-t="214" rel="noopener"><span class="t">3:34</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>ごく小さなモデルが、これらの単語を地図の上に並べました。意味は誰も教えていないのに、色と動物は、それぞれ同じ場所に集まりました。walk から walked へ向かう矢印は、swim から swam へ向かう矢印と、同じ向きを指しています。今日のテーマは単語ベクトル。単語が、その意味を運ぶ数にどうやって変わるのかを見ていきます。</p>
+        <p>シーズン1では、すべての文字が、一覧表から番号をもらいました。文章を保存するだけならそれで十分ですが、その番号は、単語の意味については何も教えてくれません。そこで別の方法です。辞書にあるすべての単語に、それぞれ専用のスイッチを用意します。cat は1つのスイッチをオンにし、dog は別のスイッチをオンにします。でもこれだと、どの単語も、ほかのどの単語とも、まったく同じ距離になります。cat は dog からも blue からも、同じだけ離れています。モデルが cat について学んだことは、dog には何も引き継がれません。意味の近い単語が、近くに並んでほしいのです。</p>
+        <p>考え方はこうです。単語のことは、その周りにある単語を見れば、かなりわかります。cat と dog は、いつも同じような場所に出てきます。そこで、すべての単語に短い数のリスト、つまり点の座標を与えて、最初はそれぞれをランダムな場所に置きます。次に、文を読んでいきます。2つの単語が近くに出てくるたびに、その2つの点を少しだけ近づけます。ランダムに選んだ単語もいくつか、少し遠ざけます。全部が1か所に固まってしまわないようにするためです。これを何千回もくり返すと、単語は自然にグループに分かれていきます。色、数、天気、動物です。実は、単語1つにつき数は12個あります。描くために、第6話のコツを使って、12個を2個に減らしています。</p>
+        <p>では、動作を表す単語に注目しましょう。walk、jump、swim、run が一方に、それぞれの過去形がもう一方にあります。walk から walked へ矢印を引き、swim から swam へも矢印を引きます。2本はほぼ同じ向きを指しています。しかも swam は、walked のような終わり方をしていません。このモデルは、つづりを一切見ていません。この向きは、周りの単語だけから学んだのです。つまり、向きにも意味を持たせられるのです。ここでは、この向きが「過去」を意味しています。</p>
+        <p>もう1つあります。実際のモデルは、単語まるごとのリストは持ちません。数が多すぎますし、新しい単語もしょっちゅう現れるからです。代わりに、文章はよく使われる断片に切り分けられます。この断片をトークンと呼びます。thunderstorms のような長い単語は、thunder、storm、そして最後の s になるかもしれません。トークンにはそれぞれ専用のベクトルがあり、同じ方法で学習されます。見たことのない単語でも、知っている断片を組み合わせて作れます。</p>
+        <p>単語ベクトルを一言でいうと、単語が1つの点になり、使われ方の似た単語が近くに集まる、ということです。ただし、単語はどんな文でも同じ点になります。次回はアテンション。それぞれの単語が、ほかの単語を見て、大事なところを混ぜ合わせます。また次回。</p>
+        </div>
+        <p class="ep-close">次回：アテンション。それぞれの単語がほかの単語を見て、大事なところを混ぜ合わせます。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../13/ja/"><span>前の回 · 第13話</span><b>1つずつ読む：再帰型ニューラルネットワーク</b></a><div class="ep-pg next soon"><span>次の回</span><b>第15話は <time datetime="2026-12-21T21:00:00+08:00" data-at="2026-12-21T21:00:00+08:00" data-fmt="when">12-21 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

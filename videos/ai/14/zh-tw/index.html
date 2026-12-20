@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>詞變成數：詞向量 — 從一條直線到大型語言模型 #14</title>
+<meta name="description" content="一個很小的模型把詞擺到了一張圖上，沒人告訴它這些詞是什麼意思，可是顏色和動物卻各自聚在了一起，連從 walk 指向 walked 的箭頭，都跟從 swim 指向 swam 的箭頭方向差不多。看完這支影片，你就會知道一個詞怎麼變成一串帶著意思的數字。 我們先看為什麼給每個詞一個開關，會讓所有的詞離得一樣遠；再看每個詞的座標怎麼從它身邊常出現的詞裡學出來，用的是一份為這一集寫的、有 4000 句虛構句子的玩具語料。每個詞有十二個數字，我們用第 6 集的辦法把它們壓成兩個才好畫出來，詞就自己分成了顏色、數字、天氣和動物幾群。兩個箭頭在圖上的夾角不到 2 度，所以一個方向也能代表「過去」。最後看真正的模型為什麼不按整個詞來切，而是切成叫做詞元的小片段。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/14/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/14/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/14/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/14/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/14/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/14/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/14/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/14/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/14/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="詞變成數：詞向量 — 從一條直線到大型語言模型 #14">
+<meta property="og:description" content="一個很小的模型把詞擺到了一張圖上，沒人告訴它這些詞是什麼意思，可是顏色和動物卻各自聚在了一起，連從 walk 指向 walked 的箭頭，都跟從 swim 指向 swam 的箭頭方向差不多。看完這支影片，你就會知道一個詞怎麼變成一串帶著意思的數字。 我們先看為什麼給每個詞一個開關，會讓所有的詞離得一樣遠；再看每個詞的座標怎麼從它身邊常出現的詞裡學出來，用的是一份為這一集寫的、有 4000 句虛構句子的玩具語料。每個詞有十二個數字，我們用第 6 集的辦法把它們壓成兩個才好畫出來，詞就自己分成了顏色、數字、天氣和動物幾群。兩個箭頭在圖上的夾角不到 2 度，所以一個方向也能代表「過去」。最後看真正的模型為什麼不按整個詞來切，而是切成叫做詞元的小片段。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-14.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/14/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "詞變成數：詞向量", "description": "一個很小的模型把詞擺到了一張圖上，沒人告訴它這些詞是什麼意思，可是顏色和動物卻各自聚在了一起，連從 walk 指向 walked 的箭頭，都跟從 swim 指向 swam 的箭頭方向差不多。看完這支影片，你就會知道一個詞怎麼變成一串帶著意思的數字。 我們先看為什麼給每個詞一個開關，會讓所有的詞離得一樣遠；再看每個詞的座標怎麼從它身邊常出現的詞裡學出來，用的是一份為這一集寫的、有 4000 句虛構句子的玩具語料。每個詞有十二個數字，我們用第 6 集的辦法把它們壓成兩個才好畫出來，詞就自己分成了顏色、數字、天氣和動物幾群。兩個箭頭在圖上的夾角不到 2 度，所以一個方向也能代表「過去」。最後看真正的模型為什麼不按整個詞來切，而是切成叫做詞元的小片段。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-14.webp"], "uploadDate": "2026-12-20T21:00:00+08:00", "duration": "PT3M57S", "embedUrl": "https://www.youtube.com/embed/6SYcgXSsTdo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一條直線到大型語言模型 · 第 14 集</p>
+      <h1 class="ep-title">詞變成數：詞向量</h1>
+      <div class="vplayer" data-yt="6SYcgXSsTdo" data-title="詞變成數：詞向量">
+        <button type="button" class="vplay" aria-label="播放: 詞變成數：詞向量">
+          <img src="../../../../assets/img/videos/ai-14.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/6SYcgXSsTdo" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一個很小的模型把詞擺到了一張圖上，沒人告訴它這些詞是什麼意思，可是顏色和動物卻各自聚在了一起，連從 walk 指向 walked 的箭頭，都跟從 swim 指向 swam 的箭頭方向差不多。看完這支影片，你就會知道一個詞怎麼變成一串帶著意思的數字。<br>我們先看為什麼給每個詞一個開關，會讓所有的詞離得一樣遠；再看每個詞的座標怎麼從它身邊常出現的詞裡學出來，用的是一份為這一集寫的、有 4000 句虛構句子的玩具語料。每個詞有十二個數字，我們用第 6 集的辦法把它們壓成兩個才好畫出來，詞就自己分成了顏色、數字、天氣和動物幾群。兩個箭頭在圖上的夾角不到 2 度，所以一個方向也能代表「過去」。最後看真正的模型為什麼不按整個詞來切，而是切成叫做詞元的小片段。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>詞擺在圖上</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>一個詞一個開關</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=74" data-t="74" rel="noopener"><span class="t">1:14</span>看身邊的詞來學</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=133" data-t="133" rel="noopener"><span class="t">2:13</span>方向也有意義</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=175" data-t="175" rel="noopener"><span class="t">2:55</span>詞元</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=214" data-t="214" rel="noopener"><span class="t">3:34</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>一個很小的模型把這些詞放到了一張地圖上。沒人告訴它這些詞是什麼意思，顏色和動物卻各自聚成了一堆。就連從 walk 指向 walked 的箭頭，方向也跟從 swim 指向 swam 的箭頭一樣。今天的主題是詞向量：一個詞怎麼變成帶著它意思的一串數字。</p>
+        <p>在第一季裡，每個字母都照著一張表得到一個編號。拿來儲存文字沒問題，但這些編號完全看不出一個詞是什麼意思。那就換個做法：替詞典裡的每個詞都準備一個專屬的開關。cat 會打開一個開關，dog 會打開另一個。可是這樣一來，每個詞離其他任何詞的距離都一模一樣。cat 離 dog 有多遠，離 blue 就有多遠。模型學到的關於 cat 的任何東西，都沒辦法套用到 dog 身上。我們希望意思相近的詞，彼此靠得很近。</p>
+        <p>想法是這樣的：看一個詞身邊常出現哪些詞，就能知道很多關於它的事。cat 和 dog 總是出現在同樣的地方。所以，給每個詞一小串數字，也就是一個點的座標，一開始隨便放在某個地方。接著去讀句子。每當兩個詞出現得很靠近，就把它們的點稍微拉近一點。同時也隨機挑幾個詞，稍微推開一點，免得它們全擠成一堆。重複這樣做好幾千次，詞就會自己分成幾群：顏色、數字、天氣、動物。其實每個詞有十二個數字。為了把它們畫出來，我們用第 6 集的技巧，把十二個數字壓成兩個。</p>
+        <p>現在放大來看動作的詞：walk、jump、swim 和 run 在一邊，它們的過去式在另一邊。從 walk 畫一個箭頭到 walked，再從 swim 畫一個到 swam。它們指向的方向幾乎一樣。而且 swam 的結尾跟 walked 根本不一樣。這個模型完全不看拼字，這個方向全是從身邊的詞學來的。所以，方向也能帶著意思。在這裡，這個方向的意思就是：過去。</p>
+        <p>還有一件事。真正的模型不會把每個完整的詞都記成一張清單。詞太多了，而且新詞還不斷冒出來。它們改把文字切成常見的小片段，叫做詞元（token）。像 thunderstorms 這樣的長詞，可能會變成 thunder、storm，再加上最後的 s。每個詞元都有自己的向量，學法也一樣。就連從沒見過的詞，也能用認識的片段拼出來。</p>
+        <p>詞向量，一句話說完：每個詞變成一個點，用法相近的詞，最後會靠在一起。不過，一個詞在每個句子裡拿到的都是同一個點。下一集：注意力，讓每個詞去看其他的詞，並把重要的部分混進來。下集見。</p>
+        </div>
+        <p class="ep-close">下一集：注意力，每個詞都去看其他的詞，把相關的內容混進來。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../13/zh-tw/"><span>上一集 · 第 13 集</span><b>一個一個讀：循環神經網路</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 15 集 <time datetime="2026-12-21T21:00:00+08:00" data-at="2026-12-21T21:00:00+08:00" data-fmt="when">12-21 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

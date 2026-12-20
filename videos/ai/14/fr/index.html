@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Des mots aux nombres : les vecteurs de mots — D&#x27;une ligne droite à un modèle de langage #14</title>
+<meta name="description" content="Un tout petit modèle place des mots sur une carte, et personne ne lui dit ce que ces mots veulent dire. Pourtant, les couleurs se retrouvent ensemble, les animaux se retrouvent ensemble, et la flèche de walk à walked pointe presque dans la même direction que celle de swim à swam. À la fin de cette vidéo, vous saurez comment un mot devient une liste de nombres qui porte son sens. Nous voyons pourquoi donner à chaque mot son propre interrupteur met tous les mots à la même distance les uns des autres, puis nous apprenons les coordonnées de chaque mot à partir de ses voisins, avec un corpus jouet de 4 000 phrases inventées pour cet épisode. Chaque mot a douze nombres, que nous aplatissons en deux grâce à l&#x27;astuce de l&#x27;épisode 6 pour pouvoir les dessiner, et les mots se rangent d&#x27;eux-mêmes en groupes : couleurs, nombres, météo et animaux. Les deux flèches diffèrent de moins de deux degrés sur la carte, donc une direction peut aussi signifier « dans le passé ». Enfin, nous voyons pourquoi les vrais modèles découpent le texte en morceaux appelés tokens plutôt qu&#x27;en mots entiers.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/14/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/14/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/14/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/14/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/14/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/14/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/14/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/14/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/14/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Des mots aux nombres : les vecteurs de mots — D&#x27;une ligne droite à un modèle de langage #14">
+<meta property="og:description" content="Un tout petit modèle place des mots sur une carte, et personne ne lui dit ce que ces mots veulent dire. Pourtant, les couleurs se retrouvent ensemble, les animaux se retrouvent ensemble, et la flèche de walk à walked pointe presque dans la même direction que celle de swim à swam. À la fin de cette vidéo, vous saurez comment un mot devient une liste de nombres qui porte son sens. Nous voyons pourquoi donner à chaque mot son propre interrupteur met tous les mots à la même distance les uns des autres, puis nous apprenons les coordonnées de chaque mot à partir de ses voisins, avec un corpus jouet de 4 000 phrases inventées pour cet épisode. Chaque mot a douze nombres, que nous aplatissons en deux grâce à l&#x27;astuce de l&#x27;épisode 6 pour pouvoir les dessiner, et les mots se rangent d&#x27;eux-mêmes en groupes : couleurs, nombres, météo et animaux. Les deux flèches diffèrent de moins de deux degrés sur la carte, donc une direction peut aussi signifier « dans le passé ». Enfin, nous voyons pourquoi les vrais modèles découpent le texte en morceaux appelés tokens plutôt qu&#x27;en mots entiers.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-14.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/14/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Des mots aux nombres : les vecteurs de mots", "description": "Un tout petit modèle place des mots sur une carte, et personne ne lui dit ce que ces mots veulent dire. Pourtant, les couleurs se retrouvent ensemble, les animaux se retrouvent ensemble, et la flèche de walk à walked pointe presque dans la même direction que celle de swim à swam. À la fin de cette vidéo, vous saurez comment un mot devient une liste de nombres qui porte son sens. Nous voyons pourquoi donner à chaque mot son propre interrupteur met tous les mots à la même distance les uns des autres, puis nous apprenons les coordonnées de chaque mot à partir de ses voisins, avec un corpus jouet de 4 000 phrases inventées pour cet épisode. Chaque mot a douze nombres, que nous aplatissons en deux grâce à l'astuce de l'épisode 6 pour pouvoir les dessiner, et les mots se rangent d'eux-mêmes en groupes : couleurs, nombres, météo et animaux. Les deux flèches diffèrent de moins de deux degrés sur la carte, donc une direction peut aussi signifier « dans le passé ». Enfin, nous voyons pourquoi les vrais modèles découpent le texte en morceaux appelés tokens plutôt qu'en mots entiers.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-14.webp"], "uploadDate": "2026-12-20T21:00:00+08:00", "duration": "PT3M57S", "embedUrl": "https://www.youtube.com/embed/6SYcgXSsTdo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 14</p>
+      <h1 class="ep-title">Des mots aux nombres : les vecteurs de mots</h1>
+      <div class="vplayer" data-yt="6SYcgXSsTdo" data-title="Des mots aux nombres : les vecteurs de mots">
+        <button type="button" class="vplay" aria-label="Lire: Des mots aux nombres : les vecteurs de mots">
+          <img src="../../../../assets/img/videos/ai-14.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/6SYcgXSsTdo" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Un tout petit modèle place des mots sur une carte, et personne ne lui dit ce que ces mots veulent dire. Pourtant, les couleurs se retrouvent ensemble, les animaux se retrouvent ensemble, et la flèche de walk à walked pointe presque dans la même direction que celle de swim à swam. À la fin de cette vidéo, vous saurez comment un mot devient une liste de nombres qui porte son sens.<br>Nous voyons pourquoi donner à chaque mot son propre interrupteur met tous les mots à la même distance les uns des autres, puis nous apprenons les coordonnées de chaque mot à partir de ses voisins, avec un corpus jouet de 4 000 phrases inventées pour cet épisode. Chaque mot a douze nombres, que nous aplatissons en deux grâce à l&#x27;astuce de l&#x27;épisode 6 pour pouvoir les dessiner, et les mots se rangent d&#x27;eux-mêmes en groupes : couleurs, nombres, météo et animaux. Les deux flèches diffèrent de moins de deux degrés sur la carte, donc une direction peut aussi signifier « dans le passé ». Enfin, nous voyons pourquoi les vrais modèles découpent le texte en morceaux appelés tokens plutôt qu&#x27;en mots entiers.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Des mots sur une carte</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>Un interrupteur par mot</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=74" data-t="74" rel="noopener"><span class="t">1:14</span>Apprendre de ses voisins</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=133" data-t="133" rel="noopener"><span class="t">2:13</span>Les directions portent du sens</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=175" data-t="175" rel="noopener"><span class="t">2:55</span>Tokens</a></li>
+        <li><a href="https://youtu.be/6SYcgXSsTdo?t=214" data-t="214" rel="noopener"><span class="t">3:34</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Un tout petit modèle a placé ces mots sur une carte. Personne ne lui a dit ce qu&#x27;ils signifient, et pourtant les couleurs et les animaux se sont regroupés, chacun de leur côté. Même la flèche qui va de walk à walked pointe dans la même direction que celle qui va de swim à swam. Aujourd&#x27;hui : les vecteurs de mots, ou comment un mot devient des nombres qui portent son sens.</p>
+        <p>Dans la saison 1, chaque lettre recevait un numéro tiré d&#x27;une liste. C&#x27;est très bien pour stocker du texte, mais ces numéros ne disent rien du sens d&#x27;un mot. Essayons donc autre chose : donnons à chaque mot du dictionnaire son propre interrupteur. Cat allume un interrupteur, dog en allume un autre. Mais alors, chaque mot est exactement à la même distance de tous les autres. Cat est aussi loin de dog que de blue. Rien de ce qu&#x27;un modèle apprend sur cat ne se transmettrait à dog. Nous voulons que les mots de sens proche soient proches les uns des autres.</p>
+        <p>Voici l&#x27;idée : on peut apprendre beaucoup sur un mot en regardant ses voisins. Cat et dog reviennent toujours aux mêmes endroits. Donnons donc à chaque mot une courte liste de nombres, les coordonnées d&#x27;un point, et plaçons chacun au hasard au départ. Ensuite, lisons les phrases. Chaque fois que deux mots apparaissent l&#x27;un près de l&#x27;autre, on rapproche un peu leurs points. On écarte aussi un peu quelques mots pris au hasard, pour qu&#x27;ils ne s&#x27;entassent pas tous au même endroit. Répétez cela des milliers de fois, et les mots se rangent d&#x27;eux-mêmes en groupes : couleurs, nombres, météo, animaux. En réalité, chaque mot a douze nombres. Pour les dessiner, on aplatit douze en deux, grâce à l&#x27;astuce de l&#x27;épisode 6.</p>
+        <p>Zoomons maintenant sur les verbes d&#x27;action : walk, jump, swim et run d&#x27;un côté, leurs formes au passé de l&#x27;autre. Tracez une flèche de walk à walked, et une autre de swim à swam. Elles pointent presque dans la même direction. Et swam ne se termine même pas comme walked. Ce modèle ne regarde jamais l&#x27;orthographe. Il a appris cette direction uniquement à partir des mots voisins. Une direction peut donc, elle aussi, porter du sens. Ici, celle-ci veut dire : dans le passé.</p>
+        <p>Encore une chose. Les vrais modèles ne gardent pas une liste de mots entiers. Il y en a trop, et de nouveaux apparaissent tout le temps. À la place, le texte est découpé en morceaux courants appelés tokens. Un mot long comme thunderstorms peut devenir thunder, storm et un s final. Chaque token reçoit son propre vecteur, appris de la même façon. Même un mot jamais vu peut être assemblé à partir de morceaux connus.</p>
+        <p>Les vecteurs de mots, en une ligne : chaque mot devient un point, et les mots utilisés de façon semblable finissent proches les uns des autres. Mais un mot reçoit le même point dans toutes les phrases. La prochaine fois : l&#x27;attention, où chaque mot regarde les autres et mélange ce qui compte. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : l&#x27;attention, où chaque mot regarde les autres et mélange ce qui compte.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../13/fr/"><span>Précédent · Épisode 13</span><b>Lire pas à pas : les réseaux récurrents</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 15 sort le <time datetime="2026-12-21T21:00:00+08:00" data-at="2026-12-21T21:00:00+08:00" data-fmt="when">12-21 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
