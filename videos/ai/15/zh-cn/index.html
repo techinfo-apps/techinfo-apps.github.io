@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>注意力：每个词看所有的词 — 从一条直线到大语言模型 #15</title>
+<meta name="description" content="看这句话：The ball didn&#x27;t fit in the box because it was too big（球放不进盒子，因为它太大了）。你一下就知道，“it”指的是球。把 big 换成 small，“it”就只能是盒子。看完这个视频，你就会知道模型怎么弄明白一个词指的是谁：让每个词去看所有的词。 我们给每个词算出三小串数（问题、标签、内容），拿“it”去和全部十三个词元比一比，用 softmax 把分数变成比例，再按比例把内容混进来（too big 时，“it”把约 67% 的注意力放在球上；too small 时，约 75% 放在盒子上）。然后看为什么所有的分数能从一张 13×13 的表里一次算出来，GPU 可以一下子填满；还有模型为什么要同时跑好几个头，还要一轮轮叠起来。这一集全部用玩具向量，按真公式算。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/15/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/15/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/15/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/15/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/15/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/15/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/15/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/15/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/15/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="注意力：每个词看所有的词 — 从一条直线到大语言模型 #15">
+<meta property="og:description" content="看这句话：The ball didn&#x27;t fit in the box because it was too big（球放不进盒子，因为它太大了）。你一下就知道，“it”指的是球。把 big 换成 small，“it”就只能是盒子。看完这个视频，你就会知道模型怎么弄明白一个词指的是谁：让每个词去看所有的词。 我们给每个词算出三小串数（问题、标签、内容），拿“it”去和全部十三个词元比一比，用 softmax 把分数变成比例，再按比例把内容混进来（too big 时，“it”把约 67% 的注意力放在球上；too small 时，约 75% 放在盒子上）。然后看为什么所有的分数能从一张 13×13 的表里一次算出来，GPU 可以一下子填满；还有模型为什么要同时跑好几个头，还要一轮轮叠起来。这一集全部用玩具向量，按真公式算。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-15.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/15/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "注意力：每个词看所有的词", "description": "看这句话：The ball didn't fit in the box because it was too big（球放不进盒子，因为它太大了）。你一下就知道，“it”指的是球。把 big 换成 small，“it”就只能是盒子。看完这个视频，你就会知道模型怎么弄明白一个词指的是谁：让每个词去看所有的词。 我们给每个词算出三小串数（问题、标签、内容），拿“it”去和全部十三个词元比一比，用 softmax 把分数变成比例，再按比例把内容混进来（too big 时，“it”把约 67% 的注意力放在球上；too small 时，约 75% 放在盒子上）。然后看为什么所有的分数能从一张 13×13 的表里一次算出来，GPU 可以一下子填满；还有模型为什么要同时跑好几个头，还要一轮轮叠起来。这一集全部用玩具向量，按真公式算。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-15.webp"], "uploadDate": "2026-12-21T21:00:00+08:00", "duration": "PT3M48S", "embedUrl": "https://www.youtube.com/embed/Vjypb2OY-7I", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一条直线到大语言模型 · 第 15 集</p>
+      <h1 class="ep-title">注意力：每个词看所有的词</h1>
+      <div class="vplayer" data-yt="Vjypb2OY-7I" data-title="注意力：每个词看所有的词">
+        <button type="button" class="vplay" aria-label="播放: 注意力：每个词看所有的词">
+          <img src="../../../../assets/img/videos/ai-15.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/Vjypb2OY-7I" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">看这句话：The ball didn&#x27;t fit in the box because it was too big（球放不进盒子，因为它太大了）。你一下就知道，“it”指的是球。把 big 换成 small，“it”就只能是盒子。看完这个视频，你就会知道模型怎么弄明白一个词指的是谁：让每个词去看所有的词。<br>我们给每个词算出三小串数（问题、标签、内容），拿“it”去和全部十三个词元比一比，用 softmax 把分数变成比例，再按比例把内容混进来（too big 时，“it”把约 67% 的注意力放在球上；too small 时，约 75% 放在盒子上）。然后看为什么所有的分数能从一张 13×13 的表里一次算出来，GPU 可以一下子填满；还有模型为什么要同时跑好几个头，还要一轮轮叠起来。这一集全部用玩具向量，按真公式算。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>一个词挪动一条线</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>“it”是谁？</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=64" data-t="64" rel="noopener"><span class="t">1:04</span>问题、标签、内容</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>大家一起算</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=156" data-t="156" rel="noopener"><span class="t">2:36</span>好几个头，一轮轮叠</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=207" data-t="207" rel="noopener"><span class="t">3:27</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>把这句话末尾的一个词换掉，那根粗线就从球跳到了盒子上。这根线表示“it”在注意谁。句子里的每个词，都这样去看其他所有的词。今天讲：注意力，如今语言模型最核心的想法。</p>
+        <p>慢慢读：球放不进盒子，因为它太大了。你一下就知道，“it”指的是球。换一个词：太小了。这下“it”只能是盒子。所以一个词的意思，可能要看别的词，哪怕那个词在后面。第 13 集的网络一次读一个词。读到 small 时，它对球的记忆已经开始变淡。</p>
+        <p>注意力换了条路：每个词拿第 14 集的词向量，算出三小串数。问题：我在找什么？标签：我有什么？内容：我要交出去什么？要比一比，“it”就拿自己的问题去对每个词的标签：一位一位相乘，再全部加起来。第 4 集的 softmax 把这些分数变成比例，加起来正好是 1。然后“it”按比例收下每个词的内容：大部分是球，其余的各沾一点。把 big 换成 small，“it”的问题就变了，比例最大的成了盒子。</p>
+        <p>还有个大好处：每个词同时做这件事，不用一个接一个。所有问题对所有标签：13 个词元就是一张 13 乘 13 的分数表，一次矩阵乘法算出来。谁也不用等前一个词，所以 GPU 能一下子把整张表填满，就像第 9 集那样。而且离多远都一样：第一个词和隔壁的词一样好够着。</p>
+        <p>一组问题和标签只能找一种关系。所以模型同时跑好几组，每组叫一个“头”。在我们的玩具里，一个头把每个词连到它前一个词；另一个头把“it”连到形容它的词：too big。而且注意力是一轮轮叠起来的。第一轮把 too big 混进“it”，第二轮再拿它去找球。所以换个词，问题就变了：第一轮交给“it”的成了 too small。真模型里，没人设计这些头。它们是训练时用第 10 集的反向传播学出来的。</p>
+        <p>注意力一句话：每个词拿问题去比所有标签，把最对得上的内容混进来。下一集：把注意力和小网络叠上几十层，训练它们猜下一个词元，它们就能写字了。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：把注意力和小网络叠上几十层，训练它们猜下一个词元，就学会了写字。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../14/zh-cn/"><span>上一集 · 第 14 集</span><b>词变成数：词向量</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 16 集 <time datetime="2026-12-22T21:00:00+08:00" data-at="2026-12-22T21:00:00+08:00" data-fmt="when">12-22 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

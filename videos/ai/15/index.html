@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attention: Every Word Looks at Every Other — From a Straight Line to a Language Model #15</title>
+<meta name="description" content="Take the sentence: The ball didn&#x27;t fit in the box because it was too big. You know at once that &quot;it&quot; is the ball. Change &quot;big&quot; to &quot;small&quot; and &quot;it&quot; has to be the box. By the end of this video you&#x27;ll know how a model works out what a word refers to: by letting every word look at every other word. We give each word three short lists of numbers (a query, a key and a value), compare &quot;it&quot; with all thirteen tokens, turn the scores into shares with softmax, and mix in the values by those shares (with &quot;too big&quot;, &quot;it&quot; puts about 67% of its attention on the ball; with &quot;too small&quot;, about 75% on the box). Then we see why all the scores come from one 13 × 13 grid that a GPU can fill in at once, and why a model runs several heads side by side and stacks rounds of attention. Everything is computed with toy vectors and the real formula.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/15/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/15/" data-lang="en" data-href="./">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/15/zh-cn/" data-lang="zh-CN" data-href="./zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/15/zh-tw/" data-lang="zh-TW" data-href="./zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/15/ja/" data-lang="ja" data-href="./ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/15/ko/" data-lang="ko" data-href="./ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/15/es/" data-lang="es" data-href="./es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/15/fr/" data-lang="fr" data-href="./fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/15/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Attention: Every Word Looks at Every Other — From a Straight Line to a Language Model #15">
+<meta property="og:description" content="Take the sentence: The ball didn&#x27;t fit in the box because it was too big. You know at once that &quot;it&quot; is the ball. Change &quot;big&quot; to &quot;small&quot; and &quot;it&quot; has to be the box. By the end of this video you&#x27;ll know how a model works out what a word refers to: by letting every word look at every other word. We give each word three short lists of numbers (a query, a key and a value), compare &quot;it&quot; with all thirteen tokens, turn the scores into shares with softmax, and mix in the values by those shares (with &quot;too big&quot;, &quot;it&quot; puts about 67% of its attention on the ball; with &quot;too small&quot;, about 75% on the box). Then we see why all the scores come from one 13 × 13 grid that a GPU can fill in at once, and why a model runs several heads side by side and stacks rounds of attention. Everything is computed with toy vectors and the real formula.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-15.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/15/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Attention: Every Word Looks at Every Other", "description": "Take the sentence: The ball didn't fit in the box because it was too big. You know at once that \"it\" is the ball. Change \"big\" to \"small\" and \"it\" has to be the box. By the end of this video you'll know how a model works out what a word refers to: by letting every word look at every other word. We give each word three short lists of numbers (a query, a key and a value), compare \"it\" with all thirteen tokens, turn the scores into shares with softmax, and mix in the values by those shares (with \"too big\", \"it\" puts about 67% of its attention on the ball; with \"too small\", about 75% on the box). Then we see why all the scores come from one 13 × 13 grid that a GPU can fill in at once, and why a model runs several heads side by side and stacks rounds of attention. Everything is computed with toy vectors and the real formula.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-15.webp"], "uploadDate": "2026-12-21T21:00:00+08:00", "duration": "PT3M48S", "embedUrl": "https://www.youtube.com/embed/Vjypb2OY-7I", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../" data-page-lang="en">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../videos/">All episodes</a> · From a Straight Line to a Language Model · Episode 15</p>
+      <h1 class="ep-title">Attention: Every Word Looks at Every Other</h1>
+      <div class="vplayer" data-yt="Vjypb2OY-7I" data-title="Attention: Every Word Looks at Every Other">
+        <button type="button" class="vplay" aria-label="Play: Attention: Every Word Looks at Every Other">
+          <img src="../../../assets/img/videos/ai-15.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Pressing play loads the video from YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/Vjypb2OY-7I" rel="noopener">Watch on YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Take the sentence: The ball didn&#x27;t fit in the box because it was too big. You know at once that &quot;it&quot; is the ball. Change &quot;big&quot; to &quot;small&quot; and &quot;it&quot; has to be the box. By the end of this video you&#x27;ll know how a model works out what a word refers to: by letting every word look at every other word.<br>We give each word three short lists of numbers (a query, a key and a value), compare &quot;it&quot; with all thirteen tokens, turn the scores into shares with softmax, and mix in the values by those shares (with &quot;too big&quot;, &quot;it&quot; puts about 67% of its attention on the ball; with &quot;too small&quot;, about 75% on the box). Then we see why all the scores come from one 13 × 13 grid that a GPU can fill in at once, and why a model runs several heads side by side and stacks rounds of attention. Everything is computed with toy vectors and the real formula.</p>
+      <p class="ep-ai">Every animation in this video is drawn by code, and the narration is an AI voice.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapters</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>One word moves the line</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>Who is it?</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=64" data-t="64" rel="noopener"><span class="t">1:04</span>Query, key, value</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>Everyone at once</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=156" data-t="156" rel="noopener"><span class="t">2:36</span>Heads and rounds</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=207" data-t="207" rel="noopener"><span class="t">3:27</span>What&#x27;s next</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcript</h2>
+        <div class="ep-text">
+        <p>Change one word at the end of this sentence, and the thick line jumps from the ball to the box. That line shows what the word “it” is paying attention to. And every word in the sentence does this with every other. Today: attention, the idea at the heart of today&#x27;s language models.</p>
+        <p>Read this slowly: the ball didn&#x27;t fit in the box because it was too big. You know at once that “it” is the ball. Change one word: too small. Now “it” has to be the box. So what a word means can depend on other words, even on one that comes later. The network from episode thirteen reads one word at a time. By the time it reaches small, its memory of the ball has started to fade.</p>
+        <p>Attention takes a different route. Every word takes its vector from episode fourteen and makes three short lists of numbers. A query: what am I looking for? A key: what do I have to offer? And a value: what will I pass on? To compare, “it” lines up its query with each word&#x27;s key, multiplies them number by number, and adds it all up. Softmax, from episode four, turns those scores into shares that add up to one. Then “it” takes in every word&#x27;s value by its share: mostly the ball, and a little of everything else. Swap big for small, and the query of “it” changes. Now the box gets the biggest share.</p>
+        <p>And here&#x27;s the big win: every word does this at the same time, not one after another. All the queries against all the keys. Thirteen tokens make a thirteen by thirteen grid of scores, from one matrix multiplication. No word waits for the one before it, so a GPU can fill in the whole grid at once, as in episode nine. And distance doesn&#x27;t matter. The first word is as easy to reach as the one right next door.</p>
+        <p>One set of queries and keys finds one kind of link. So a model runs several side by side, and each is called a head. In our toy, one head links each word to the word just before it. Another links “it” to the words describing it: too big. And rounds of attention are stacked. Round one mixes “too big” into “it”. Round two uses that to go looking for the ball. That&#x27;s how swapping one word changed the query: round one now hands “it” too small instead. In a real model, nobody designs these heads. They are learned in training, with backpropagation from episode ten.</p>
+        <p>Attention, in one line: each word compares its query with every key, and mixes in the values that fit best. Next time: stack attention and small networks dozens of layers deep, train them to guess the next token, and they can write. See you there.</p>
+        </div>
+        <p class="ep-close">Next episode: how attention and small networks, stacked dozens of layers deep and trained to guess the next token, learn to write.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../14/"><span>Previous · Episode 14</span><b>Turning Words Into Numbers: Embeddings</b></a><div class="ep-pg next soon"><span>Next</span><b>Episode 16 comes out <time datetime="2026-12-22T21:00:00+08:00" data-at="2026-12-22T21:00:00+08:00" data-fmt="when">12-22 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../assets/strings.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/videos.js"></script>
+</body>
+</html>

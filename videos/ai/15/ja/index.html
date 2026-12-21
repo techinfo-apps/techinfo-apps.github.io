@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アテンション：すべての単語がすべての単語を見る — 一本の直線から言語モデルまで #15</title>
+<meta name="description" content="この文を見てください。The ball didn&#x27;t fit in the box because it was too big（ボールは大きすぎて箱に入らなかった）。「it」がボールだと、すぐにわかります。big を small に変えると、「it」は箱でなければなりません。この動画を見終わるころには、モデルが単語の指すものをどうやって突き止めるのかがわかります。すべての単語が、ほかのすべての単語を見るのです。 各単語から3つの短い数のリスト（クエリ、キー、バリュー）を作り、「it」を13個すべてのトークンと比べ、ソフトマックスでスコアを割合に変えて、その割合で内容を混ぜ込みます（too big のときは「it」が注意の約67%をボールに、too small のときは約75%を箱に向けます）。そのあと、すべてのスコアが13×13の表から一度に得られ、GPU が一気に埋められること、そしてモデルが複数のヘッドを並べて動かし、アテンションを何回も重ねる理由を見ます。この回はすべて、おもちゃのベクトルと本物の式で計算しています。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/15/ja/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/15/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/15/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/15/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/15/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/15/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/15/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/15/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/15/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="アテンション：すべての単語がすべての単語を見る — 一本の直線から言語モデルまで #15">
+<meta property="og:description" content="この文を見てください。The ball didn&#x27;t fit in the box because it was too big（ボールは大きすぎて箱に入らなかった）。「it」がボールだと、すぐにわかります。big を small に変えると、「it」は箱でなければなりません。この動画を見終わるころには、モデルが単語の指すものをどうやって突き止めるのかがわかります。すべての単語が、ほかのすべての単語を見るのです。 各単語から3つの短い数のリスト（クエリ、キー、バリュー）を作り、「it」を13個すべてのトークンと比べ、ソフトマックスでスコアを割合に変えて、その割合で内容を混ぜ込みます（too big のときは「it」が注意の約67%をボールに、too small のときは約75%を箱に向けます）。そのあと、すべてのスコアが13×13の表から一度に得られ、GPU が一気に埋められること、そしてモデルが複数のヘッドを並べて動かし、アテンションを何回も重ねる理由を見ます。この回はすべて、おもちゃのベクトルと本物の式で計算しています。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-15.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/15/ja/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "アテンション：すべての単語がすべての単語を見る", "description": "この文を見てください。The ball didn't fit in the box because it was too big（ボールは大きすぎて箱に入らなかった）。「it」がボールだと、すぐにわかります。big を small に変えると、「it」は箱でなければなりません。この動画を見終わるころには、モデルが単語の指すものをどうやって突き止めるのかがわかります。すべての単語が、ほかのすべての単語を見るのです。 各単語から3つの短い数のリスト（クエリ、キー、バリュー）を作り、「it」を13個すべてのトークンと比べ、ソフトマックスでスコアを割合に変えて、その割合で内容を混ぜ込みます（too big のときは「it」が注意の約67%をボールに、too small のときは約75%を箱に向けます）。そのあと、すべてのスコアが13×13の表から一度に得られ、GPU が一気に埋められること、そしてモデルが複数のヘッドを並べて動かし、アテンションを何回も重ねる理由を見ます。この回はすべて、おもちゃのベクトルと本物の式で計算しています。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-15.webp"], "uploadDate": "2026-12-21T21:00:00+08:00", "duration": "PT3M48S", "embedUrl": "https://www.youtube.com/embed/Vjypb2OY-7I", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ja">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">すべての回</a> · 一本の直線から言語モデルまで · 第15話</p>
+      <h1 class="ep-title">アテンション：すべての単語がすべての単語を見る</h1>
+      <div class="vplayer" data-yt="Vjypb2OY-7I" data-title="アテンション：すべての単語がすべての単語を見る">
+        <button type="button" class="vplay" aria-label="再生: アテンション：すべての単語がすべての単語を見る">
+          <img src="../../../../assets/img/videos/ai-15.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">再生を押すと、動画をYouTubeから読み込みます。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/Vjypb2OY-7I" rel="noopener">YouTubeで見る</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTubeでチャンネル登録</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">この文を見てください。The ball didn&#x27;t fit in the box because it was too big（ボールは大きすぎて箱に入らなかった）。「it」がボールだと、すぐにわかります。big を small に変えると、「it」は箱でなければなりません。この動画を見終わるころには、モデルが単語の指すものをどうやって突き止めるのかがわかります。すべての単語が、ほかのすべての単語を見るのです。<br>各単語から3つの短い数のリスト（クエリ、キー、バリュー）を作り、「it」を13個すべてのトークンと比べ、ソフトマックスでスコアを割合に変えて、その割合で内容を混ぜ込みます（too big のときは「it」が注意の約67%をボールに、too small のときは約75%を箱に向けます）。そのあと、すべてのスコアが13×13の表から一度に得られ、GPU が一気に埋められること、そしてモデルが複数のヘッドを並べて動かし、アテンションを何回も重ねる理由を見ます。この回はすべて、おもちゃのベクトルと本物の式で計算しています。</p>
+      <p class="ep-ai">この動画のアニメーションは、すべてコードで描いています。ナレーションはAI音声です。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">チャプター</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>1語で線が動く</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>「it」はだれ？</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=64" data-t="64" rel="noopener"><span class="t">1:04</span>クエリ、キー、バリュー</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>みんな同時に</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=156" data-t="156" rel="noopener"><span class="t">2:36</span>ヘッドと何回もの重ね</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=207" data-t="207" rel="noopener"><span class="t">3:27</span>次回予告</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">ナレーション全文</h2>
+        <div class="ep-text">
+        <p>この文の最後の1語を変えると、太い線がボールから箱へ飛び移ります。この線は、「it」という単語が何に注目しているかを表しています。そして文の中のすべての単語が、ほかのすべての単語に対して、同じことをしています。今日のテーマはアテンション。今の言語モデルの中心にある考え方です。</p>
+        <p>ゆっくり読んでみてください。the ball didn&#x27;t fit in the box because it was too big（ボールは大きすぎて箱に入らなかった）。「it」がボールだと、すぐにわかりますよね。1語だけ変えてみます。too small（小さすぎる）。すると「it」は、箱でしかありえません。つまり、単語の意味は、ほかの単語、それも後ろに出てくる単語によって決まることがあるのです。第13話のネットワークは、1語ずつ読みます。small にたどり着くころには、ボールについての記憶は薄れ始めています。</p>
+        <p>アテンションは、別の道をたどります。すべての単語が、第14話のベクトルから、短い数のリストを3つ作ります。クエリは「何を探しているか」。キーは「何を差し出せるか」。そしてバリューは「何を渡すか」です。比べるために、「it」は自分のクエリを各単語のキーと並べ、数を1つずつ掛け合わせて、すべて足し合わせます。第4話のソフトマックスが、これらのスコアを、合計が1になる割合に変えます。そして「it」は、各単語のバリューを、その割合に応じて取り込みます。大部分はボールで、ほかは少しずつです。big を small に入れ替えると、「it」のクエリが変わります。今度は、箱の割合がいちばん大きくなります。</p>
+        <p>そして、大きな利点があります。すべての単語が、これを同時に行うのです。1つずつ順番にではありません。すべてのクエリを、すべてのキーと突き合わせます。13個のトークンなら、13×13のスコアの表ができ、行列の掛け算1回で計算できます。どの単語も、前の単語を待つ必要がありません。だから GPU は、第9話のときのように、表全体を一度に埋められます。しかも、距離は関係ありません。最初の単語も、すぐ隣の単語と同じくらい簡単に届きます。</p>
+        <p>クエリとキーの1組では、1種類の結びつきしか見つけられません。そこでモデルは、いくつもの組を並べて動かします。その1組1組を「ヘッド」と呼びます。このおもちゃのモデルでは、あるヘッドは、各単語を直前の単語につなげます。別のヘッドは、「it」を、それを説明する言葉、too big につなげます。さらに、アテンションは何回も重ねられます。1回目は「too big」を「it」に混ぜ込みます。2回目は、それを手がかりにボールを探しに行きます。こうして、1語入れ替えるだけでクエリが変わるのです。今度は1回目で、「it」に too small が渡されます。実際のモデルでは、こうしたヘッドを設計する人はいません。第10話の誤差逆伝播法を使って、訓練の中で学習されます。</p>
+        <p>アテンションを一言でいうと、各単語が自分のクエリをすべてのキーと比べ、いちばん合うバリューを混ぜ込む仕組みです。次回は、アテンションと小さなネットワークを何十層にも重ね、次のトークンを当てるように訓練します。すると、文章が書けるようになります。また次回。</p>
+        </div>
+        <p class="ep-close">次回：アテンションと小さなネットワークを何十層にも重ね、次のトークンを当てるように訓練すると、文章が書けるようになります。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../14/ja/"><span>前の回 · 第14話</span><b>言葉を数に変える：単語ベクトル</b></a><div class="ep-pg next soon"><span>次の回</span><b>第16話は <time datetime="2026-12-22T21:00:00+08:00" data-at="2026-12-22T21:00:00+08:00" data-fmt="when">12-22 21:00 (UTC+8)</time> に公開</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

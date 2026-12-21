@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La atención: cada palabra mira a todas las demás — De una línea recta a un modelo de lenguaje #15</title>
+<meta name="description" content="Fíjate en esta oración: The ball didn&#x27;t fit in the box because it was too big (la pelota no cabía en la caja porque era demasiado grande). Sabes al instante que «it» es la pelota. Cambia big por small y «it» tiene que ser la caja. Al final de este video sabrás cómo un modelo descubre a qué se refiere una palabra: dejando que cada palabra mire a todas las demás. Le damos a cada palabra tres listas cortas de números (una consulta, una clave y un valor), comparamos «it» con los trece tokens, convertimos las puntuaciones en proporciones con softmax y mezclamos los valores según esas proporciones (con too big, «it» pone cerca del 67 % de su atención en la pelota; con too small, cerca del 75 % en la caja). Luego vemos por qué todas las puntuaciones salen de una sola cuadrícula de 13 por 13 que una GPU puede rellenar de una vez, y por qué un modelo ejecuta varias cabezas en paralelo y apila rondas de atención. Todo está calculado con vectores de juguete y la fórmula real.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/15/es/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/15/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/15/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/15/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/15/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/15/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/15/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/15/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/15/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="La atención: cada palabra mira a todas las demás — De una línea recta a un modelo de lenguaje #15">
+<meta property="og:description" content="Fíjate en esta oración: The ball didn&#x27;t fit in the box because it was too big (la pelota no cabía en la caja porque era demasiado grande). Sabes al instante que «it» es la pelota. Cambia big por small y «it» tiene que ser la caja. Al final de este video sabrás cómo un modelo descubre a qué se refiere una palabra: dejando que cada palabra mire a todas las demás. Le damos a cada palabra tres listas cortas de números (una consulta, una clave y un valor), comparamos «it» con los trece tokens, convertimos las puntuaciones en proporciones con softmax y mezclamos los valores según esas proporciones (con too big, «it» pone cerca del 67 % de su atención en la pelota; con too small, cerca del 75 % en la caja). Luego vemos por qué todas las puntuaciones salen de una sola cuadrícula de 13 por 13 que una GPU puede rellenar de una vez, y por qué un modelo ejecuta varias cabezas en paralelo y apila rondas de atención. Todo está calculado con vectores de juguete y la fórmula real.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-15.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/15/es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "La atención: cada palabra mira a todas las demás", "description": "Fíjate en esta oración: The ball didn't fit in the box because it was too big (la pelota no cabía en la caja porque era demasiado grande). Sabes al instante que «it» es la pelota. Cambia big por small y «it» tiene que ser la caja. Al final de este video sabrás cómo un modelo descubre a qué se refiere una palabra: dejando que cada palabra mire a todas las demás. Le damos a cada palabra tres listas cortas de números (una consulta, una clave y un valor), comparamos «it» con los trece tokens, convertimos las puntuaciones en proporciones con softmax y mezclamos los valores según esas proporciones (con too big, «it» pone cerca del 67 % de su atención en la pelota; con too small, cerca del 75 % en la caja). Luego vemos por qué todas las puntuaciones salen de una sola cuadrícula de 13 por 13 que una GPU puede rellenar de una vez, y por qué un modelo ejecuta varias cabezas en paralelo y apila rondas de atención. Todo está calculado con vectores de juguete y la fórmula real.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-15.webp"], "uploadDate": "2026-12-21T21:00:00+08:00", "duration": "PT3M48S", "embedUrl": "https://www.youtube.com/embed/Vjypb2OY-7I", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="es">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Todos los episodios</a> · De una línea recta a un modelo de lenguaje · Episodio 15</p>
+      <h1 class="ep-title">La atención: cada palabra mira a todas las demás</h1>
+      <div class="vplayer" data-yt="Vjypb2OY-7I" data-title="La atención: cada palabra mira a todas las demás">
+        <button type="button" class="vplay" aria-label="Reproducir: La atención: cada palabra mira a todas las demás">
+          <img src="../../../../assets/img/videos/ai-15.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Al pulsar reproducir, el video se carga desde YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/Vjypb2OY-7I" rel="noopener">Ver en YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Suscribirse en YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Fíjate en esta oración: The ball didn&#x27;t fit in the box because it was too big (la pelota no cabía en la caja porque era demasiado grande). Sabes al instante que «it» es la pelota. Cambia big por small y «it» tiene que ser la caja. Al final de este video sabrás cómo un modelo descubre a qué se refiere una palabra: dejando que cada palabra mire a todas las demás.<br>Le damos a cada palabra tres listas cortas de números (una consulta, una clave y un valor), comparamos «it» con los trece tokens, convertimos las puntuaciones en proporciones con softmax y mezclamos los valores según esas proporciones (con too big, «it» pone cerca del 67 % de su atención en la pelota; con too small, cerca del 75 % en la caja). Luego vemos por qué todas las puntuaciones salen de una sola cuadrícula de 13 por 13 que una GPU puede rellenar de una vez, y por qué un modelo ejecuta varias cabezas en paralelo y apila rondas de atención. Todo está calculado con vectores de juguete y la fórmula real.</p>
+      <p class="ep-ai">Todas las animaciones de este video están dibujadas con código, y la narración es una voz de IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Capítulos</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Una palabra mueve la línea</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=28" data-t="28" rel="noopener"><span class="t">0:28</span>¿Quién es «it»?</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=64" data-t="64" rel="noopener"><span class="t">1:04</span>Consulta, clave, valor</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=118" data-t="118" rel="noopener"><span class="t">1:58</span>Todos a la vez</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=156" data-t="156" rel="noopener"><span class="t">2:36</span>Cabezas y rondas</a></li>
+        <li><a href="https://youtu.be/Vjypb2OY-7I?t=207" data-t="207" rel="noopener"><span class="t">3:27</span>Qué sigue</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcripción</h2>
+        <div class="ep-text">
+        <p>Cambia una sola palabra al final de esta oración, y la línea gruesa salta de la pelota a la caja. Esa línea muestra a qué le presta atención la palabra «it». Y cada palabra de la oración hace lo mismo con todas las demás. Hoy: la atención, la idea que está en el corazón de los modelos de lenguaje actuales.</p>
+        <p>Léela despacio: the ball didn&#x27;t fit in the box because it was too big (la pelota no cabía en la caja porque era demasiado grande). Sabes al instante que «it» es la pelota. Cambia una palabra: too small (demasiado pequeña). Ahora «it» tiene que ser la caja. Así que lo que significa una palabra puede depender de otras palabras, incluso de una que viene después. La red del episodio 13 lee una palabra a la vez. Cuando llega a small, su memoria de la pelota ya empezó a desvanecerse.</p>
+        <p>La atención toma otro camino. Cada palabra toma su vector del episodio 14 y crea tres listas cortas de números. Una consulta: ¿qué estoy buscando? Una clave: ¿qué tengo para ofrecer? Y un valor: ¿qué voy a transmitir? Para comparar, «it» alinea su consulta con la clave de cada palabra, las multiplica número por número y lo suma todo. Softmax, del episodio 4, convierte esas puntuaciones en proporciones que suman uno. Luego «it» incorpora el valor de cada palabra según su proporción: sobre todo el de la pelota, y un poco de todo lo demás. Cambia big por small, y la consulta de «it» cambia. Ahora la caja se lleva la mayor proporción.</p>
+        <p>Y aquí está la gran ventaja: todas las palabras hacen esto al mismo tiempo, no una tras otra. Todas las consultas contra todas las claves. Trece tokens forman una cuadrícula de puntuaciones de 13 por 13, a partir de una sola multiplicación de matrices. Ninguna palabra espera a la anterior, así que una GPU puede rellenar toda la cuadrícula de una vez, como en el episodio 9. Y la distancia no importa. La primera palabra es tan fácil de alcanzar como la que está justo al lado.</p>
+        <p>Un conjunto de consultas y claves encuentra un solo tipo de vínculo. Por eso un modelo ejecuta varios en paralelo, y cada uno se llama una cabeza. En nuestro modelo de juguete, una cabeza vincula cada palabra con la palabra que tiene justo antes. Otra vincula «it» con las palabras que la describen: too big. Además, las rondas de atención se apilan. En la ronda uno, «too big» se mezcla en «it». En la ronda dos, se usa eso para ir a buscar la pelota. Así es como cambiar una palabra cambió la consulta: ahora la ronda uno le entrega a «it» too small. En un modelo real, nadie diseña estas cabezas. Se aprenden durante el entrenamiento, con la retropropagación del episodio 10.</p>
+        <p>La atención, en una línea: cada palabra compara su consulta con todas las claves y mezcla los valores que mejor encajan. La próxima vez: apila atención y redes pequeñas hasta decenas de capas de profundidad, entrénalas para adivinar el siguiente token, y podrán escribir. Nos vemos allí.</p>
+        </div>
+        <p class="ep-close">Próximo episodio: cómo la atención y las redes pequeñas, apiladas en decenas de capas y entrenadas para adivinar el siguiente token, aprenden a escribir.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../14/es/"><span>Anterior · Episodio 14</span><b>De palabras a números: los vectores de palabras</b></a><div class="ep-pg next soon"><span>Siguiente</span><b>El episodio 16 sale el <time datetime="2026-12-22T21:00:00+08:00" data-at="2026-12-22T21:00:00+08:00" data-fmt="when">12-22 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
