@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大语言模型怎么写字：猜下一个 — 从一条直线到大语言模型 #16</title>
+<meta name="description" content="给语言模型一句话的开头，它会给每个可能接上的词元都算一个概率。然后它挑一个接到后面，再把整个过程从头来一遍。看完这个视频，你就会知道语言模型怎么写字，一次一个词元，也会知道温度这个旋钮是干什么的。 我们用 144 句虚构的句子训一个玩具模型，看它在 ...because it was too 后面给 big 的概率，从约 0.4% 涨到 22%。然后打开 Transformer 的一块（第 15 集的注意力加一个小网络，叠上几十块），看为什么每个词元还要加上自己的位置，看训练怎么遮住下一个词元、再用第 10 集的反向传播改权重，再把温度从稳妥平淡一路调到出人意料，最后调到不通。我们还会看到，为什么文字长一倍，比较的次数差不多变成四倍。你现在听到的这个声音，也是我们自己电脑上的语音模型，一小段一小段地猜出来的。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/16/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/16/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/16/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/16/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/16/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/16/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/16/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/16/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/16/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="大语言模型怎么写字：猜下一个 — 从一条直线到大语言模型 #16">
+<meta property="og:description" content="给语言模型一句话的开头，它会给每个可能接上的词元都算一个概率。然后它挑一个接到后面，再把整个过程从头来一遍。看完这个视频，你就会知道语言模型怎么写字，一次一个词元，也会知道温度这个旋钮是干什么的。 我们用 144 句虚构的句子训一个玩具模型，看它在 ...because it was too 后面给 big 的概率，从约 0.4% 涨到 22%。然后打开 Transformer 的一块（第 15 集的注意力加一个小网络，叠上几十块），看为什么每个词元还要加上自己的位置，看训练怎么遮住下一个词元、再用第 10 集的反向传播改权重，再把温度从稳妥平淡一路调到出人意料，最后调到不通。我们还会看到，为什么文字长一倍，比较的次数差不多变成四倍。你现在听到的这个声音，也是我们自己电脑上的语音模型，一小段一小段地猜出来的。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-16.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/16/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "大语言模型怎么写字：猜下一个", "description": "给语言模型一句话的开头，它会给每个可能接上的词元都算一个概率。然后它挑一个接到后面，再把整个过程从头来一遍。看完这个视频，你就会知道语言模型怎么写字，一次一个词元，也会知道温度这个旋钮是干什么的。 我们用 144 句虚构的句子训一个玩具模型，看它在 ...because it was too 后面给 big 的概率，从约 0.4% 涨到 22%。然后打开 Transformer 的一块（第 15 集的注意力加一个小网络，叠上几十块），看为什么每个词元还要加上自己的位置，看训练怎么遮住下一个词元、再用第 10 集的反向传播改权重，再把温度从稳妥平淡一路调到出人意料，最后调到不通。我们还会看到，为什么文字长一倍，比较的次数差不多变成四倍。你现在听到的这个声音，也是我们自己电脑上的语音模型，一小段一小段地猜出来的。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-16.webp"], "uploadDate": "2026-12-22T21:00:00+08:00", "duration": "PT3M57S", "embedUrl": "https://www.youtube.com/embed/rC7VOj_geqo", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从一条直线到大语言模型 · 第 16 集</p>
+      <h1 class="ep-title">大语言模型怎么写字：猜下一个</h1>
+      <div class="vplayer" data-yt="rC7VOj_geqo" data-title="大语言模型怎么写字：猜下一个">
+        <button type="button" class="vplay" aria-label="播放: 大语言模型怎么写字：猜下一个">
+          <img src="../../../../assets/img/videos/ai-16.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/rC7VOj_geqo" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">给语言模型一句话的开头，它会给每个可能接上的词元都算一个概率。然后它挑一个接到后面，再把整个过程从头来一遍。看完这个视频，你就会知道语言模型怎么写字，一次一个词元，也会知道温度这个旋钮是干什么的。<br>我们用 144 句虚构的句子训一个玩具模型，看它在 ...because it was too 后面给 big 的概率，从约 0.4% 涨到 22%。然后打开 Transformer 的一块（第 15 集的注意力加一个小网络，叠上几十块），看为什么每个词元还要加上自己的位置，看训练怎么遮住下一个词元、再用第 10 集的反向传播改权重，再把温度从稳妥平淡一路调到出人意料，最后调到不通。我们还会看到，为什么文字长一倍，比较的次数差不多变成四倍。你现在听到的这个声音，也是我们自己电脑上的语音模型，一小段一小段地猜出来的。</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/rC7VOj_geqo?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>一次一个词元</a></li>
+        <li><a href="https://youtu.be/rC7VOj_geqo?t=23" data-t="23" rel="noopener"><span class="t">0:23</span>猜下一个词元</a></li>
+        <li><a href="https://youtu.be/rC7VOj_geqo?t=58" data-t="58" rel="noopener"><span class="t">0:58</span>Transformer 块的内部</a></li>
+        <li><a href="https://youtu.be/rC7VOj_geqo?t=107" data-t="107" rel="noopener"><span class="t">1:47</span>它怎么学</a></li>
+        <li><a href="https://youtu.be/rC7VOj_geqo?t=151" data-t="151" rel="noopener"><span class="t">2:31</span>温度</a></li>
+        <li><a href="https://youtu.be/rC7VOj_geqo?t=187" data-t="187" rel="noopener"><span class="t">3:07</span>能看多远</a></li>
+        <li><a href="https://youtu.be/rC7VOj_geqo?t=217" data-t="217" rel="noopener"><span class="t">3:37</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>给语言模型一句话的开头，它会给每个可能接上的词元都算一个概率。然后挑一个接到后面，再从头来一遍。今天讲：语言模型怎么写字，一次一个词元。</p>
+        <p>这是我们训的一个玩具模型，学的是专门为这一集写的一小堆句子。猜下一个词元时，它给认识的每个词元打一个分，softmax 再把分数变成概率。像 big、small 这样说得通的词排在最前；怪词也分到一点点。对语言模型来说，写字就是这样：猜一个，接上，再猜下一个。</p>
+        <p>真正的模型里，猜词靠的是一摞一模一样的“块”。每块分两步。先是上一集的注意力，让每个词元从别的词元那里混进自己要的东西。再是一个小网络，就像第 9 集那种，单独加工每个词元。这就是 Transformer 的一块，真模型要叠上几十块。有个问题：注意力不管先后。把词打乱，每根线的比例一点都不变。所以每个词元还要带上自己的位置：一串数，每个位置都不一样。</p>
+        <p>它怎么学？拿真实的文字，把下一个词元遮住，让模型猜。正确答案就在原文里，损失量出它猜得差了多少。再用第 10 集的反向传播，把每个权重推一点，下次猜得更准。写字的模型里，每个词元只能看它前面的，不能偷看后面，所以一句话里每个位置都是一道小题。在几万亿个词元上这样练，几十亿个权重就慢慢调好了。</p>
+        <p>写的时候，它不总挑最高的那个，而是按概率随机抽一个。抽之前，分数先除以一个数，叫“温度”。温度调低，几乎总是第一名胜出：稳，但平淡。温度调高，概率被摊平，冷门的词元更常被抽中：更出人意料。调得太高，话就不通了。</p>
+        <p>我们的玩具只看最后两个词。真模型能往回看好多页，可还是有上限。每个词元都要和前面所有的词元比一遍，所以文字长一倍，比较次数差不多变四倍。你现在听到的这个声音呢？是我们自己电脑上的语音模型，同样的造法，一小段一小段地猜出声音。</p>
+        <p>语言模型一句话：一块块注意力加小网络，一遍又一遍地猜下一个词元。下一集：一个只会接话的模型，怎么变成会帮忙的助手，又为什么有时候会编。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：只会接话的模型，怎么变成会帮忙的助手，又为什么有时候会编。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../15/zh-cn/"><span>上一集 · 第 15 集</span><b>注意力：每个词看所有的词</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 17 集 <time datetime="2026-12-23T21:00:00+08:00" data-at="2026-12-23T21:00:00+08:00" data-fmt="when">12-23 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
