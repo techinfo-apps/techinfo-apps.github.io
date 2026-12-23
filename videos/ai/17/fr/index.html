@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D&#x27;un prédicteur de texte à un assistant utile — D&#x27;une ligne droite à un modèle de langage #17</title>
+<meta name="description" content="Demandez à un modèle de langage tout juste entraîné à quelle fréquence arroser un cactus, et il pourrait répondre par trois autres questions. Posez la même question à un assistant conversationnel, et vous obtenez une réponse claire et utile. À la fin de cette vidéo, vous saurez ce qui transforme un prédicteur de texte en assistant, et pourquoi même un assistant utile peut inventer des choses. Nous posons la même question sur le cactus à trois étapes d&#x27;un modèle (les réponses sont des illustrations, pas de vraies sorties) : après le pré-entraînement, il se contente de continuer à écrire ; après l&#x27;ajustement par instructions sur de bons exemples de question et réponse, il répond ; et après l&#x27;entraînement par préférences, où des personnes choisissent la meilleure de deux réponses et où un second modèle apprend leurs choix, il répond bien. Nous voyons ensuite pourquoi il peut inventer un titre de livre et un numéro de page qui sonnent vrai, et quatre façons de combler les lacunes : le laisser chercher, lui donner une calculatrice, lui faire écrire d&#x27;abord ses étapes, et vérifier soi-même ce qui compte.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/17/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/17/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/17/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/17/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/17/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/17/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/17/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/17/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/17/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="D&#x27;un prédicteur de texte à un assistant utile — D&#x27;une ligne droite à un modèle de langage #17">
+<meta property="og:description" content="Demandez à un modèle de langage tout juste entraîné à quelle fréquence arroser un cactus, et il pourrait répondre par trois autres questions. Posez la même question à un assistant conversationnel, et vous obtenez une réponse claire et utile. À la fin de cette vidéo, vous saurez ce qui transforme un prédicteur de texte en assistant, et pourquoi même un assistant utile peut inventer des choses. Nous posons la même question sur le cactus à trois étapes d&#x27;un modèle (les réponses sont des illustrations, pas de vraies sorties) : après le pré-entraînement, il se contente de continuer à écrire ; après l&#x27;ajustement par instructions sur de bons exemples de question et réponse, il répond ; et après l&#x27;entraînement par préférences, où des personnes choisissent la meilleure de deux réponses et où un second modèle apprend leurs choix, il répond bien. Nous voyons ensuite pourquoi il peut inventer un titre de livre et un numéro de page qui sonnent vrai, et quatre façons de combler les lacunes : le laisser chercher, lui donner une calculatrice, lui faire écrire d&#x27;abord ses étapes, et vérifier soi-même ce qui compte.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-17.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/17/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "D'un prédicteur de texte à un assistant utile", "description": "Demandez à un modèle de langage tout juste entraîné à quelle fréquence arroser un cactus, et il pourrait répondre par trois autres questions. Posez la même question à un assistant conversationnel, et vous obtenez une réponse claire et utile. À la fin de cette vidéo, vous saurez ce qui transforme un prédicteur de texte en assistant, et pourquoi même un assistant utile peut inventer des choses. Nous posons la même question sur le cactus à trois étapes d'un modèle (les réponses sont des illustrations, pas de vraies sorties) : après le pré-entraînement, il se contente de continuer à écrire ; après l'ajustement par instructions sur de bons exemples de question et réponse, il répond ; et après l'entraînement par préférences, où des personnes choisissent la meilleure de deux réponses et où un second modèle apprend leurs choix, il répond bien. Nous voyons ensuite pourquoi il peut inventer un titre de livre et un numéro de page qui sonnent vrai, et quatre façons de combler les lacunes : le laisser chercher, lui donner une calculatrice, lui faire écrire d'abord ses étapes, et vérifier soi-même ce qui compte.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-17.webp"], "uploadDate": "2026-12-23T21:00:00+08:00", "duration": "PT3M46S", "embedUrl": "https://www.youtube.com/embed/FtpcSWYhcMc", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 17</p>
+      <h1 class="ep-title">D&#x27;un prédicteur de texte à un assistant utile</h1>
+      <div class="vplayer" data-yt="FtpcSWYhcMc" data-title="D&#x27;un prédicteur de texte à un assistant utile">
+        <button type="button" class="vplay" aria-label="Lire: D&#x27;un prédicteur de texte à un assistant utile">
+          <img src="../../../../assets/img/videos/ai-17.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/FtpcSWYhcMc" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Demandez à un modèle de langage tout juste entraîné à quelle fréquence arroser un cactus, et il pourrait répondre par trois autres questions. Posez la même question à un assistant conversationnel, et vous obtenez une réponse claire et utile. À la fin de cette vidéo, vous saurez ce qui transforme un prédicteur de texte en assistant, et pourquoi même un assistant utile peut inventer des choses.<br>Nous posons la même question sur le cactus à trois étapes d&#x27;un modèle (les réponses sont des illustrations, pas de vraies sorties) : après le pré-entraînement, il se contente de continuer à écrire ; après l&#x27;ajustement par instructions sur de bons exemples de question et réponse, il répond ; et après l&#x27;entraînement par préférences, où des personnes choisissent la meilleure de deux réponses et où un second modèle apprend leurs choix, il répond bien. Nous voyons ensuite pourquoi il peut inventer un titre de livre et un numéro de page qui sonnent vrai, et quatre façons de combler les lacunes : le laisser chercher, lui donner une calculatrice, lui faire écrire d&#x27;abord ses étapes, et vérifier soi-même ce qui compte.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Prédicteur ou assistant</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>Un modèle qui ne fait que continuer</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=56" data-t="56" rel="noopener"><span class="t">0:56</span>Apprendre de bonnes réponses</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=93" data-t="93" rel="noopener"><span class="t">1:33</span>Les gens choisissent la meilleure</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=142" data-t="142" rel="noopener"><span class="t">2:22</span>Pourquoi il invente</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=179" data-t="179" rel="noopener"><span class="t">2:59</span>Combler les lacunes</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=210" data-t="210" rel="noopener"><span class="t">3:30</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Demandez à un modèle de langage tout juste entraîné à quelle fréquence arroser un cactus, et il pourrait répondre par trois autres questions. Posez la même question à un assistant conversationnel, et vous obtenez une réponse claire et utile. Aujourd&#x27;hui : comment un prédicteur de texte devient un assistant utile, et pourquoi il lui arrive d&#x27;inventer des choses.</p>
+        <p>Après l&#x27;entraînement de l&#x27;épisode précédent, appelé pré-entraînement, un modèle est très doué pour une seule chose : prolonger un texte. En ligne, une question est souvent suivie d&#x27;autres questions, comme une liste sur une page d&#x27;aide. C&#x27;est donc ce qu&#x27;il écrit. Il n&#x27;est pas en panne. Il fait exactement ce qu&#x27;il a appris : prédire ce qui vient habituellement ensuite.</p>
+        <p>On l&#x27;entraîne donc encore un peu, avec des exemples d&#x27;une question suivie d&#x27;une bonne réponse. C&#x27;est ce qu&#x27;on appelle l&#x27;ajustement par instructions. Des personnes en écrivent des milliers. L&#x27;entraînement est le même qu&#x27;avant : deviner le token suivant, mais cette fois sur ces textes. Désormais, ce qui a le plus de chances de suivre une question, c&#x27;est une réponse. Il apprend même où s&#x27;arrête une réponse, donc il s&#x27;arrête au lieu de divaguer sans fin.</p>
+        <p>Pourtant, certaines réponses valent mieux que d&#x27;autres : plus claires, plus aimables, plus utiles. Le modèle écrit donc deux réponses à la même question, et une personne choisit la meilleure. C&#x27;est l&#x27;entraînement par préférences. Souvent, un second modèle apprend, à partir de milliers de ces choix, à prédire quelle réponse les gens choisiraient. Son score devient une récompense, comme les points gagnés par le petit robot à l&#x27;épisode 7. Le modèle est alors ajusté pour obtenir un meilleur score. Bref : une même question, trois étapes. La première continue d&#x27;écrire, la deuxième répond, la troisième répond bien.</p>
+        <p>Mais en dessous, il continue de deviner le token suivant. Il a appris à quoi ressemble un texte vrai, pas ce qui est vrai. Il n&#x27;y a pas de liste de faits à l&#x27;intérieur pour vérifier. Ce qu&#x27;il sait est réparti sur des milliards de poids. Si vous lui demandez quel livre dit cela, il peut inventer un titre et un numéro de page qui sonnent parfaitement vrais. Un fait inventé et un fait réel sortent exactement du même genre de prédiction.</p>
+        <p>On y remédie donc. Laissez-le chercher avant de répondre, et il pourra dire quand il n&#x27;a rien trouvé. Donnez-lui des outils, comme une calculatrice, pour qu&#x27;il ne devine pas les chiffres. Faites-lui écrire d&#x27;abord ses étapes. Les erreurs sont plus faciles à repérer, pour le modèle comme pour vous. Et pour tout ce qui compte, vérifiez vous-même les faits.</p>
+        <p>Du prédicteur de texte à l&#x27;assistant : de bons exemples, les choix des gens, et des moyens de vérifier son travail. La prochaine fois : un modèle de diffusion, qui part de bruit pur et l&#x27;enlève petit à petit, jusqu&#x27;à ce qu&#x27;une image apparaisse. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : les modèles de diffusion, qui partent de bruit pur et l&#x27;enlèvent petit à petit, jusqu&#x27;à ce qu&#x27;une image apparaisse.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../16/fr/"><span>Précédent · Épisode 16</span><b>Comment un modèle écrit : deviner le token suivant</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 18 sort le <time datetime="2026-12-24T21:00:00+08:00" data-at="2026-12-24T21:00:00+08:00" data-fmt="when">12-24 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

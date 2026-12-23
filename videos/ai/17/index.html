@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Text Predictor to Helpful Assistant — From a Straight Line to a Language Model #17</title>
+<meta name="description" content="Ask a freshly trained language model how often to water a cactus, and it may answer with three more questions. Ask a chat assistant the same thing, and you get a clear, useful answer. By the end of this video you&#x27;ll know what turns a text predictor into a helper, and why even a helpful one sometimes makes things up. We ask the same cactus question to three stages of a model (the answers are illustrations, not real outputs): after pretraining it just keeps writing, after instruction tuning on good question-and-answer examples it answers, and after preference training, where people pick the better of two answers and a second model learns their choices, it answers well. Then we see why it can invent a book title and a page number that sound real, and four ways to patch the gaps: let it look things up, give it a calculator, have it write its steps first, and check what matters yourself.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/17/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/17/" data-lang="en" data-href="./">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/17/zh-cn/" data-lang="zh-CN" data-href="./zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/17/zh-tw/" data-lang="zh-TW" data-href="./zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/17/ja/" data-lang="ja" data-href="./ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/17/ko/" data-lang="ko" data-href="./ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/17/es/" data-lang="es" data-href="./es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/17/fr/" data-lang="fr" data-href="./fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/17/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="From Text Predictor to Helpful Assistant — From a Straight Line to a Language Model #17">
+<meta property="og:description" content="Ask a freshly trained language model how often to water a cactus, and it may answer with three more questions. Ask a chat assistant the same thing, and you get a clear, useful answer. By the end of this video you&#x27;ll know what turns a text predictor into a helper, and why even a helpful one sometimes makes things up. We ask the same cactus question to three stages of a model (the answers are illustrations, not real outputs): after pretraining it just keeps writing, after instruction tuning on good question-and-answer examples it answers, and after preference training, where people pick the better of two answers and a second model learns their choices, it answers well. Then we see why it can invent a book title and a page number that sound real, and four ways to patch the gaps: let it look things up, give it a calculator, have it write its steps first, and check what matters yourself.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-17.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/17/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "From Text Predictor to Helpful Assistant", "description": "Ask a freshly trained language model how often to water a cactus, and it may answer with three more questions. Ask a chat assistant the same thing, and you get a clear, useful answer. By the end of this video you'll know what turns a text predictor into a helper, and why even a helpful one sometimes makes things up. We ask the same cactus question to three stages of a model (the answers are illustrations, not real outputs): after pretraining it just keeps writing, after instruction tuning on good question-and-answer examples it answers, and after preference training, where people pick the better of two answers and a second model learns their choices, it answers well. Then we see why it can invent a book title and a page number that sound real, and four ways to patch the gaps: let it look things up, give it a calculator, have it write its steps first, and check what matters yourself.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-17.webp"], "uploadDate": "2026-12-23T21:00:00+08:00", "duration": "PT3M46S", "embedUrl": "https://www.youtube.com/embed/FtpcSWYhcMc", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../" data-page-lang="en">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../videos/">All episodes</a> · From a Straight Line to a Language Model · Episode 17</p>
+      <h1 class="ep-title">From Text Predictor to Helpful Assistant</h1>
+      <div class="vplayer" data-yt="FtpcSWYhcMc" data-title="From Text Predictor to Helpful Assistant">
+        <button type="button" class="vplay" aria-label="Play: From Text Predictor to Helpful Assistant">
+          <img src="../../../assets/img/videos/ai-17.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Pressing play loads the video from YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/FtpcSWYhcMc" rel="noopener">Watch on YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Ask a freshly trained language model how often to water a cactus, and it may answer with three more questions. Ask a chat assistant the same thing, and you get a clear, useful answer. By the end of this video you&#x27;ll know what turns a text predictor into a helper, and why even a helpful one sometimes makes things up.<br>We ask the same cactus question to three stages of a model (the answers are illustrations, not real outputs): after pretraining it just keeps writing, after instruction tuning on good question-and-answer examples it answers, and after preference training, where people pick the better of two answers and a second model learns their choices, it answers well. Then we see why it can invent a book title and a page number that sound real, and four ways to patch the gaps: let it look things up, give it a calculator, have it write its steps first, and check what matters yourself.</p>
+      <p class="ep-ai">Every animation in this video is drawn by code, and the narration is an AI voice.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapters</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Predictor vs. assistant</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>A model that only continues</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=56" data-t="56" rel="noopener"><span class="t">0:56</span>Learning from good answers</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=93" data-t="93" rel="noopener"><span class="t">1:33</span>People pick the better one</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=142" data-t="142" rel="noopener"><span class="t">2:22</span>Why it makes things up</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=179" data-t="179" rel="noopener"><span class="t">2:59</span>Patching the gaps</a></li>
+        <li><a href="https://youtu.be/FtpcSWYhcMc?t=210" data-t="210" rel="noopener"><span class="t">3:30</span>What&#x27;s next</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcript</h2>
+        <div class="ep-text">
+        <p>Ask a freshly trained language model how often to water a cactus, and it may answer with three more questions. Ask a chat assistant the same thing, and you get a clear, useful answer. Today: how a text predictor becomes a helpful assistant, and why it sometimes makes things up.</p>
+        <p>After the training in the last episode, called pretraining, a model is very good at one thing: continuing text. Online, a question is often followed by more questions, like a list on a help page. So that&#x27;s what it writes. It isn&#x27;t broken. It&#x27;s doing exactly what it learned: predicting what usually comes next.</p>
+        <p>So we train it a bit more, on examples of a question followed by a good answer. That&#x27;s called instruction tuning. People write many thousands of these. The training is the same as before: guess the next token, only now on this text. Now, the most likely thing to follow a question is an answer. It even learns where an answer ends, so it stops instead of rambling on.</p>
+        <p>Still, some answers are better than others: clearer, kinder, more useful. So the model writes two answers to the same question, and a person picks the better one. This is preference training. Often, a second model learns from thousands of these choices to predict which answer people would pick. Its score becomes a reward, like the points the little robot earned in episode seven. The model is then tuned to score higher. So: same question, three stages. The first keeps writing, the second answers, the third answers well.</p>
+        <p>But underneath, it&#x27;s still guessing the next token. It learned what true text sounds like, not what is true. There&#x27;s no list of facts inside to check against. What it knows is spread across billions of weights. So ask which book says this, and it may invent a title and a page number that sound perfectly real. A made-up fact and a real one come out of the very same kind of guess.</p>
+        <p>So we patch it. Let it look things up before answering, and it can say when it found nothing. Give it tools, like a calculator, so it doesn&#x27;t guess at numbers. Have it write out its steps first. Mistakes are easier to catch, for the model and for you. And for anything that matters, check the facts yourself.</p>
+        <p>From text predictor to assistant: good examples, people&#x27;s choices, and ways to check its work. Next time: a diffusion model, which starts from pure noise and removes it, a little at a time, until a picture appears. See you there.</p>
+        </div>
+        <p class="ep-close">Next episode: diffusion models, which start from pure noise and take it away a little at a time until a picture appears.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../16/"><span>Previous · Episode 16</span><b>How a Language Model Writes: Predict the Next Token</b></a><div class="ep-pg next soon"><span>Next</span><b>Episode 18 comes out <time datetime="2026-12-24T21:00:00+08:00" data-at="2026-12-24T21:00:00+08:00" data-fmt="when">12-24 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../assets/strings.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/videos.js"></script>
+</body>
+</html>
