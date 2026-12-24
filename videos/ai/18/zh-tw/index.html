@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從雜訊裡畫出圖：擴散模型 — 從一條直線到大型語言模型 #18</title>
+<meta name="description" content="一團亂點，一個小網路一步一步把它們拉成兩條纏在一起的螺旋。沒人告訴它每個點該去哪裡，它只學會了一件小事：怎麼去掉一點雜訊。看完這支影片，你就會知道擴散模型怎麼畫圖：一小步一小步地把雜訊清掉。 我們先替第 12 集的那個 7 加雜訊，推上一百小步，只剩下雜訊；再對第 9 集那兩條螺旋的點做同樣的事。接著訓練一個小小的玩具網路，練 4 萬輪，去猜加進去的雜訊（它的損失永遠降不到零，可是猜的方向是對的）；再從純雜訊倒著走：1000 個點各自找到自己的螺旋，約 96% 落在自己那一條上。最後看一個要求怎麼在每一步送進去，再認識更早的做法：生成對抗網路。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/18/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/18/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/18/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/18/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/18/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/18/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/18/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/18/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/18/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="從雜訊裡畫出圖：擴散模型 — 從一條直線到大型語言模型 #18">
+<meta property="og:description" content="一團亂點，一個小網路一步一步把它們拉成兩條纏在一起的螺旋。沒人告訴它每個點該去哪裡，它只學會了一件小事：怎麼去掉一點雜訊。看完這支影片，你就會知道擴散模型怎麼畫圖：一小步一小步地把雜訊清掉。 我們先替第 12 集的那個 7 加雜訊，推上一百小步，只剩下雜訊；再對第 9 集那兩條螺旋的點做同樣的事。接著訓練一個小小的玩具網路，練 4 萬輪，去猜加進去的雜訊（它的損失永遠降不到零，可是猜的方向是對的）；再從純雜訊倒著走：1000 個點各自找到自己的螺旋，約 96% 落在自己那一條上。最後看一個要求怎麼在每一步送進去，再認識更早的做法：生成對抗網路。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-18.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/18/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "從雜訊裡畫出圖：擴散模型", "description": "一團亂點，一個小網路一步一步把它們拉成兩條纏在一起的螺旋。沒人告訴它每個點該去哪裡，它只學會了一件小事：怎麼去掉一點雜訊。看完這支影片，你就會知道擴散模型怎麼畫圖：一小步一小步地把雜訊清掉。 我們先替第 12 集的那個 7 加雜訊，推上一百小步，只剩下雜訊；再對第 9 集那兩條螺旋的點做同樣的事。接著訓練一個小小的玩具網路，練 4 萬輪，去猜加進去的雜訊（它的損失永遠降不到零，可是猜的方向是對的）；再從純雜訊倒著走：1000 個點各自找到自己的螺旋，約 96% 落在自己那一條上。最後看一個要求怎麼在每一步送進去，再認識更早的做法：生成對抗網路。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-18.webp"], "uploadDate": "2026-12-24T21:00:00+08:00", "duration": "PT4M2S", "embedUrl": "https://www.youtube.com/embed/W1XvUZ_VWIc", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一條直線到大型語言模型 · 第 18 集</p>
+      <h1 class="ep-title">從雜訊裡畫出圖：擴散模型</h1>
+      <div class="vplayer" data-yt="W1XvUZ_VWIc" data-title="從雜訊裡畫出圖：擴散模型">
+        <button type="button" class="vplay" aria-label="播放: 從雜訊裡畫出圖：擴散模型">
+          <img src="../../../../assets/img/videos/ai-18.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/W1XvUZ_VWIc" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一團亂點，一個小網路一步一步把它們拉成兩條纏在一起的螺旋。沒人告訴它每個點該去哪裡，它只學會了一件小事：怎麼去掉一點雜訊。看完這支影片，你就會知道擴散模型怎麼畫圖：一小步一小步地把雜訊清掉。<br>我們先替第 12 集的那個 7 加雜訊，推上一百小步，只剩下雜訊；再對第 9 集那兩條螺旋的點做同樣的事。接著訓練一個小小的玩具網路，練 4 萬輪，去猜加進去的雜訊（它的損失永遠降不到零，可是猜的方向是對的）；再從純雜訊倒著走：1000 個點各自找到自己的螺旋，約 96% 落在自己那一條上。最後看一個要求怎麼在每一步送進去，再認識更早的做法：生成對抗網路。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>從雜訊到螺旋</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>加雜訊</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=74" data-t="74" rel="noopener"><span class="t">1:14</span>學著猜雜訊</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=130" data-t="130" rel="noopener"><span class="t">2:10</span>倒著走</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=173" data-t="173" rel="noopener"><span class="t">2:53</span>說出你想要什麼</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=224" data-t="224" rel="noopener"><span class="t">3:44</span>下一集</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>一團隨機分布的點。一步一步，一個小網路把它們拉成兩條纏在一起的螺旋。沒有人告訴它每個點該去哪裡。它只學會了一項小技能：怎麼去掉一點雜訊。今天要講：擴散模型，它靠著一小步一小步清掉雜訊來畫圖。</p>
+        <p>還記得第 12 集嗎？一張圖片就是一格一格的數字，就像這個 7。現在把每個數字隨機推動一點點。然後再做一次，再一次。一百小步之後，7 就消失了，只剩下雜訊。一張真正的圖片有幾百萬個數字。為了看清楚是怎麼回事，我們改用只有兩個數字的點：第 9 集的那兩條螺旋。一樣的做法：每個點都推一下，推一百次。螺旋先變模糊，再化成一團圓圓的、沒有形狀的雲。</p>
+        <p>弄亂很容易。巧妙的地方，是學會把它變回去。所以我們訓練一個小網路，就像第 9 集裡的那個。它會拿到一個帶雜訊的點、現在是第幾步，還有這個點是從哪一條螺旋來的。然後只問它一個問題：加進去的雜訊是什麼？正確答案我們知道，因為雜訊是我們自己加的。它猜得差多遠，就是損失，第 2 集講過。接著是反向傳播，還有往山下走的小步子，練上幾萬輪，每一輪都用新的雜訊。它永遠猜不準確切的雜訊，所以損失永遠降不到零。不過它猜的方向是對的。把猜到的雜訊減掉一些，點就會往自己的螺旋靠回去。</p>
+        <p>現在讓它倒著跑。從純雜訊開始，每條螺旋各分到一半的點。每一步，網路都會猜每個點上的雜訊，然後我們把它減掉一點點。一開始，好像沒發生什麼事。接著兩種顏色分開，兩條螺旋慢慢變清楚。換一份雜訊重來，就會得到不一樣的點，形狀卻一樣。畫圖模型也是這樣，只是它一次處理一整格數字，所有數字一起，一步一步把雜訊清掉。</p>
+        <p>還記得每個點都被告知要加入哪一條螺旋嗎？那是一個很小的要求，網路每一步都會讀它。從同一份雜訊開始，但只要求第一條螺旋，出現的就只有第一條螺旋。改要求第二條，同一份雜訊就變成另一條。畫圖模型的要求是一整句話。它的意思會像第 14 集那樣變成向量，每一步都送進去。</p>
+        <p>在擴散模型之前，流行的做法是讓兩個網路互相較量：一個畫假的，一個抓假的，叫做生成對抗網路。</p>
+        <p>擴散模型，一句話說完：學會猜雜訊，再從純雜訊開始，一點一點把它去掉。下一集是最後一集：一個問題進去，一個答案出來，我們跟著它把整季走一遍。下集見。</p>
+        </div>
+        <p class="ep-close">下一集：第三季的最後一集，一個問題進去，一個回答出來，我們跟著它把整季走一遍。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../17/zh-tw/"><span>上一集 · 第 17 集</span><b>從會接話到會幫忙</b></a><div class="ep-pg next soon"><span>下一集</span><b>第 19 集 <time datetime="2026-12-25T21:00:00+08:00" data-at="2026-12-25T21:00:00+08:00" data-fmt="when">12-25 21:00 (UTC+8)</time> 上線</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

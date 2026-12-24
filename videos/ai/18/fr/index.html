@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Du bruit au dessin : les modèles de diffusion — D&#x27;une ligne droite à un modèle de langage #18</title>
+<meta name="description" content="Un nuage de points aléatoires, et un petit réseau qui les attire, pas à pas, en deux spirales enchevêtrées. Personne ne lui a dit où devait aller chaque point ; il n&#x27;a appris qu&#x27;une petite compétence : enlever un peu de bruit. À la fin de cette vidéo, vous saurez comment dessinent les modèles de diffusion : en nettoyant le bruit, un petit pas à la fois. Nous ajoutons du bruit au sept de l&#x27;épisode 12 jusqu&#x27;à ce que, après cent petits pas, il ne reste que du bruit, puis nous faisons la même chose aux points des deux spirales de l&#x27;épisode 9. Nous entraînons un petit réseau jouet pendant 40 000 itérations pour qu&#x27;il devine le bruit ajouté (sa perte n&#x27;atteint jamais zéro, mais son estimation pointe dans la bonne direction), puis nous le faisons tourner à l&#x27;envers à partir de bruit pur : 1 000 points trouvent leurs spirales, et environ 96 % se retrouvent sur la leur. Enfin, nous voyons comment une demande entre à chaque étape, et nous découvrons la méthode plus ancienne, les réseaux antagonistes génératifs.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/18/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/18/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/18/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/18/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/18/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/18/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/18/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/18/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/18/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Du bruit au dessin : les modèles de diffusion — D&#x27;une ligne droite à un modèle de langage #18">
+<meta property="og:description" content="Un nuage de points aléatoires, et un petit réseau qui les attire, pas à pas, en deux spirales enchevêtrées. Personne ne lui a dit où devait aller chaque point ; il n&#x27;a appris qu&#x27;une petite compétence : enlever un peu de bruit. À la fin de cette vidéo, vous saurez comment dessinent les modèles de diffusion : en nettoyant le bruit, un petit pas à la fois. Nous ajoutons du bruit au sept de l&#x27;épisode 12 jusqu&#x27;à ce que, après cent petits pas, il ne reste que du bruit, puis nous faisons la même chose aux points des deux spirales de l&#x27;épisode 9. Nous entraînons un petit réseau jouet pendant 40 000 itérations pour qu&#x27;il devine le bruit ajouté (sa perte n&#x27;atteint jamais zéro, mais son estimation pointe dans la bonne direction), puis nous le faisons tourner à l&#x27;envers à partir de bruit pur : 1 000 points trouvent leurs spirales, et environ 96 % se retrouvent sur la leur. Enfin, nous voyons comment une demande entre à chaque étape, et nous découvrons la méthode plus ancienne, les réseaux antagonistes génératifs.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-18.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/18/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Du bruit au dessin : les modèles de diffusion", "description": "Un nuage de points aléatoires, et un petit réseau qui les attire, pas à pas, en deux spirales enchevêtrées. Personne ne lui a dit où devait aller chaque point ; il n'a appris qu'une petite compétence : enlever un peu de bruit. À la fin de cette vidéo, vous saurez comment dessinent les modèles de diffusion : en nettoyant le bruit, un petit pas à la fois. Nous ajoutons du bruit au sept de l'épisode 12 jusqu'à ce que, après cent petits pas, il ne reste que du bruit, puis nous faisons la même chose aux points des deux spirales de l'épisode 9. Nous entraînons un petit réseau jouet pendant 40 000 itérations pour qu'il devine le bruit ajouté (sa perte n'atteint jamais zéro, mais son estimation pointe dans la bonne direction), puis nous le faisons tourner à l'envers à partir de bruit pur : 1 000 points trouvent leurs spirales, et environ 96 % se retrouvent sur la leur. Enfin, nous voyons comment une demande entre à chaque étape, et nous découvrons la méthode plus ancienne, les réseaux antagonistes génératifs.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-18.webp"], "uploadDate": "2026-12-24T21:00:00+08:00", "duration": "PT4M2S", "embedUrl": "https://www.youtube.com/embed/W1XvUZ_VWIc", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · D&#x27;une ligne droite à un modèle de langage · Épisode 18</p>
+      <h1 class="ep-title">Du bruit au dessin : les modèles de diffusion</h1>
+      <div class="vplayer" data-yt="W1XvUZ_VWIc" data-title="Du bruit au dessin : les modèles de diffusion">
+        <button type="button" class="vplay" aria-label="Lire: Du bruit au dessin : les modèles de diffusion">
+          <img src="../../../../assets/img/videos/ai-18.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/W1XvUZ_VWIc" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Un nuage de points aléatoires, et un petit réseau qui les attire, pas à pas, en deux spirales enchevêtrées. Personne ne lui a dit où devait aller chaque point ; il n&#x27;a appris qu&#x27;une petite compétence : enlever un peu de bruit. À la fin de cette vidéo, vous saurez comment dessinent les modèles de diffusion : en nettoyant le bruit, un petit pas à la fois.<br>Nous ajoutons du bruit au sept de l&#x27;épisode 12 jusqu&#x27;à ce que, après cent petits pas, il ne reste que du bruit, puis nous faisons la même chose aux points des deux spirales de l&#x27;épisode 9. Nous entraînons un petit réseau jouet pendant 40 000 itérations pour qu&#x27;il devine le bruit ajouté (sa perte n&#x27;atteint jamais zéro, mais son estimation pointe dans la bonne direction), puis nous le faisons tourner à l&#x27;envers à partir de bruit pur : 1 000 points trouvent leurs spirales, et environ 96 % se retrouvent sur la leur. Enfin, nous voyons comment une demande entre à chaque étape, et nous découvrons la méthode plus ancienne, les réseaux antagonistes génératifs.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Du bruit aux spirales</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=30" data-t="30" rel="noopener"><span class="t">0:30</span>Ajouter du bruit</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=74" data-t="74" rel="noopener"><span class="t">1:14</span>Apprendre à deviner le bruit</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=130" data-t="130" rel="noopener"><span class="t">2:10</span>Le faire tourner à l&#x27;envers</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=173" data-t="173" rel="noopener"><span class="t">2:53</span>Demander ce que l&#x27;on veut</a></li>
+        <li><a href="https://youtu.be/W1XvUZ_VWIc?t=224" data-t="224" rel="noopener"><span class="t">3:44</span>La suite</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Un nuage de points aléatoires. Pas à pas, un petit réseau les attire en deux spirales enchevêtrées. Personne ne lui a dit où devait aller chaque point. Il n&#x27;a appris qu&#x27;une petite compétence : enlever un peu de bruit. Aujourd&#x27;hui : les modèles de diffusion, qui dessinent en nettoyant le bruit, un petit pas à la fois.</p>
+        <p>Rappelez-vous l&#x27;épisode 12 : une image n&#x27;est qu&#x27;une grille de nombres, comme ce sept. Maintenant, décalez chaque nombre d&#x27;une petite quantité au hasard. Puis recommencez, et encore. Après cent petits pas, le sept a disparu. Il ne reste que du bruit. Une vraie image contient des millions de nombres. Pour voir ce qui se passe, utilisons des points qui n&#x27;en ont que deux : les spirales de l&#x27;épisode 9. Même recette : décalez chaque point, cent fois. Les spirales deviennent floues, puis fondent en un nuage rond et sans forme.</p>
+        <p>Faire du désordre, c&#x27;est facile. Le plus malin, c&#x27;est d&#x27;apprendre à le défaire. On entraîne donc un petit réseau, comme celui de l&#x27;épisode 9. Il reçoit un point bruité, le numéro de l&#x27;étape, et la spirale d&#x27;où vient le point. Et on ne lui pose qu&#x27;une seule question : quel bruit a été ajouté ? On connaît la bonne réponse, puisque c&#x27;est nous qui avons ajouté le bruit. De combien son estimation se trompe, c&#x27;est la perte, vue à l&#x27;épisode 2. Puis la rétropropagation et de petits pas en descente, des dizaines de milliers de tours, avec du bruit neuf à chaque fois. Il ne peut jamais deviner le bruit exact, donc la perte n&#x27;atteint jamais zéro. Mais son estimation va dans le bon sens. Retirez-en une partie, et le point revient vers sa spirale.</p>
+        <p>Maintenant, faisons-le tourner à l&#x27;envers. On part de bruit pur, et on attribue la moitié des points à chaque spirale. À chaque étape, le réseau devine le bruit de chaque point, et on en retire un peu. Pendant un moment, il ne se passe presque rien. Puis les couleurs se séparent, et deux spirales deviennent nettes. Partez d&#x27;un autre bruit, et vous obtenez d&#x27;autres points, de la même forme. Un modèle d&#x27;images fait la même chose avec toute une grille de nombres à la fois, en nettoyant tous les nombres ensemble, pas à pas.</p>
+        <p>Vous vous souvenez qu&#x27;on indiquait à chaque point quelle spirale rejoindre ? C&#x27;est une toute petite demande, et le réseau la lit à chaque étape. Partez du même bruit, mais ne demandez que la première spirale, et seule la première spirale apparaît. Demandez la deuxième, et ce même bruit devient l&#x27;autre. La demande d&#x27;un modèle d&#x27;images est une phrase entière. Son sens, sous forme de vecteurs comme ceux de l&#x27;épisode 14, entre à chaque étape.</p>
+        <p>Avant la diffusion, une méthode populaire était un duel entre deux réseaux, l&#x27;un dessinant des faux et l&#x27;autre les repérant : un réseau antagoniste génératif.</p>
+        <p>La diffusion, en une phrase : apprendre à deviner le bruit, puis partir de bruit pur et l&#x27;enlever, petit à petit. La prochaine fois, le dernier épisode : une question entre, une réponse sort, et nous la suivons à travers toute la saison. On se retrouve là-bas.</p>
+        </div>
+        <p class="ep-close">Prochain épisode : le dernier de la saison, où une question entre, une réponse sort, et nous la suivons à travers toute la saison.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../17/fr/"><span>Précédent · Épisode 17</span><b>D&#x27;un prédicteur de texte à un assistant utile</b></a><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 19 sort le <time datetime="2026-12-25T21:00:00+08:00" data-at="2026-12-25T21:00:00+08:00" data-fmt="when">12-25 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
