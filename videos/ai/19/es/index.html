@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lo que pasa entre una pregunta y su respuesta — De una línea recta a un modelo de lenguaje #19</title>
+<meta name="description" content="Haces una pregunta y, un instante después, aparece una respuesta. En ese instante, casi todos los episodios de esta temporada se ponen a trabajar. Al final de este video podrás seguir una pregunta de principio a fin a través de un modelo de lenguaje, y sabrás qué no puede hacer. Seguimos una pregunta construida sobre la oración de la pelota y la caja (los vectores son de juguete, y las respuestas y los diagramas son ilustraciones). Se corta en 18 tokens y se convierte en vectores con su posición añadida, y todos suben juntos por decenas de bloques de atención y redes pequeñas: miles de millones de multiplicaciones y sumas por cada token. Se elige el siguiente token según las probabilidades, toda la pila vuelve a ejecutarse y la respuesta crece un token a la vez. Después nos preguntamos de dónde salieron los miles de millones de pesos, iluminamos cada episodio cuando aparece y vemos lo que el modelo no puede hacer: puede inventarse cosas, no se comprueba a sí mismo y se inclina hacia donde se inclinan sus datos.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/19/es/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/19/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/19/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/19/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/19/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/19/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/19/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/19/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/19/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Lo que pasa entre una pregunta y su respuesta — De una línea recta a un modelo de lenguaje #19">
+<meta property="og:description" content="Haces una pregunta y, un instante después, aparece una respuesta. En ese instante, casi todos los episodios de esta temporada se ponen a trabajar. Al final de este video podrás seguir una pregunta de principio a fin a través de un modelo de lenguaje, y sabrás qué no puede hacer. Seguimos una pregunta construida sobre la oración de la pelota y la caja (los vectores son de juguete, y las respuestas y los diagramas son ilustraciones). Se corta en 18 tokens y se convierte en vectores con su posición añadida, y todos suben juntos por decenas de bloques de atención y redes pequeñas: miles de millones de multiplicaciones y sumas por cada token. Se elige el siguiente token según las probabilidades, toda la pila vuelve a ejecutarse y la respuesta crece un token a la vez. Después nos preguntamos de dónde salieron los miles de millones de pesos, iluminamos cada episodio cuando aparece y vemos lo que el modelo no puede hacer: puede inventarse cosas, no se comprueba a sí mismo y se inclina hacia donde se inclinan sus datos.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-19.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/19/es/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Lo que pasa entre una pregunta y su respuesta", "description": "Haces una pregunta y, un instante después, aparece una respuesta. En ese instante, casi todos los episodios de esta temporada se ponen a trabajar. Al final de este video podrás seguir una pregunta de principio a fin a través de un modelo de lenguaje, y sabrás qué no puede hacer. Seguimos una pregunta construida sobre la oración de la pelota y la caja (los vectores son de juguete, y las respuestas y los diagramas son ilustraciones). Se corta en 18 tokens y se convierte en vectores con su posición añadida, y todos suben juntos por decenas de bloques de atención y redes pequeñas: miles de millones de multiplicaciones y sumas por cada token. Se elige el siguiente token según las probabilidades, toda la pila vuelve a ejecutarse y la respuesta crece un token a la vez. Después nos preguntamos de dónde salieron los miles de millones de pesos, iluminamos cada episodio cuando aparece y vemos lo que el modelo no puede hacer: puede inventarse cosas, no se comprueba a sí mismo y se inclina hacia donde se inclinan sus datos.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-19.webp"], "uploadDate": "2026-12-25T21:00:00+08:00", "duration": "PT3M39S", "embedUrl": "https://www.youtube.com/embed/_FGu_6ckNdA", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="es">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Todos los episodios</a> · De una línea recta a un modelo de lenguaje · Episodio 19</p>
+      <h1 class="ep-title">Lo que pasa entre una pregunta y su respuesta</h1>
+      <div class="vplayer" data-yt="_FGu_6ckNdA" data-title="Lo que pasa entre una pregunta y su respuesta">
+        <button type="button" class="vplay" aria-label="Reproducir: Lo que pasa entre una pregunta y su respuesta">
+          <img src="../../../../assets/img/videos/ai-19.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Al pulsar reproducir, el video se carga desde YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_FGu_6ckNdA" rel="noopener">Ver en YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Suscribirse en YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Haces una pregunta y, un instante después, aparece una respuesta. En ese instante, casi todos los episodios de esta temporada se ponen a trabajar. Al final de este video podrás seguir una pregunta de principio a fin a través de un modelo de lenguaje, y sabrás qué no puede hacer.<br>Seguimos una pregunta construida sobre la oración de la pelota y la caja (los vectores son de juguete, y las respuestas y los diagramas son ilustraciones). Se corta en 18 tokens y se convierte en vectores con su posición añadida, y todos suben juntos por decenas de bloques de atención y redes pequeñas: miles de millones de multiplicaciones y sumas por cada token. Se elige el siguiente token según las probabilidades, toda la pila vuelve a ejecutarse y la respuesta crece un token a la vez. Después nos preguntamos de dónde salieron los miles de millones de pesos, iluminamos cada episodio cuando aparece y vemos lo que el modelo no puede hacer: puede inventarse cosas, no se comprueba a sí mismo y se inclina hacia donde se inclinan sus datos.</p>
+      <p class="ep-ai">Todas las animaciones de este video están dibujadas con código, y la narración es una voz de IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Capítulos</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Una pregunta, una respuesta</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=29" data-t="29" rel="noopener"><span class="t">0:29</span>Las palabras se vuelven números</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=60" data-t="60" rel="noopener"><span class="t">1:00</span>A través de los bloques</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=100" data-t="100" rel="noopener"><span class="t">1:40</span>Un token a la vez</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=128" data-t="128" rel="noopener"><span class="t">2:08</span>De dónde vienen los pesos</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=165" data-t="165" rel="noopener"><span class="t">2:45</span>Lo que no puede hacer</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=205" data-t="205" rel="noopener"><span class="t">3:25</span>El final de la tercera temporada</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcripción</h2>
+        <div class="ep-text">
+        <p>Haces una pregunta y, un instante después, aparece una respuesta. En ese instante, casi todos los episodios de esta temporada se ponen a trabajar. Sigamos una pregunta de principio a fin e iluminemos cada episodio en el momento en que aparece. Hoy: una pregunta, una respuesta y todo lo que hay entre las dos.</p>
+        <p>Nuestra pregunta se basa en la frase del episodio 15: The ball didn&#x27;t fit in the box because it was too big. (La pelota no cabía en la caja porque era demasiado grande.) What was too big? (¿Qué era demasiado grande?) Primero se corta en tokens, los fragmentos comunes del episodio 14, y cada token se convierte en un vector, una lista corta de números. A cada vector también se le suma su posición, para que no se pierda el orden, como en el episodio 16.</p>
+        <p>Luego todos los tokens suben juntos a una pila de bloques. Nadie espera en fila, como hacían las palabras en el episodio 13. En cada bloque, la atención deja que cada token mire hacia atrás a los demás. Así enlaza el modelo «it» con la pelota. Después, pequeñas redes de neuronas trabajan sobre cada token: sumas ponderadas y luego una puerta, de los episodios 8 y 9. Con decenas de bloques apilados, todo es multiplicación de matrices: miles de millones de multiplicaciones y sumas por cada token, repartidas por un chip gráfico.</p>
+        <p>Arriba del todo, los números del último token se convierten en puntuaciones, una para cada posible token siguiente, y el softmax del episodio 4 las transforma en probabilidades. Elige uno al azar, según esas probabilidades, lo añade al final y vuelve a ejecutar toda la pila. Después viene «ball», luego un punto, y se detiene. Cada token cuesta un recorrido completo por la pila.</p>
+        <p>Pero ¿de dónde salieron esos miles de millones de pesos del modelo? Nadie los introdujo a mano. Como las perillas del episodio 1, se aprendieron a partir de ejemplos. Adivinar el siguiente token en montañas de texto, medir la pérdida, pasar la culpa hacia atrás y bajar un paso cuesta abajo, a lo largo de billones de tokens. Un texto apartado del entrenamiento comprueba que de verdad está aprendiendo y no solo memorizando, como en el episodio 11. Después, buenos ejemplos y las elecciones de la gente lo convierten en un asistente útil, con recompensas como las del pequeño robot del episodio 7.</p>
+        <p>Ahora pregúntale algo que la frase nunca dice: ¿de qué color era la pelota? Puede responder «rojo», con la misma soltura. Es una suposición que suena bien, no un hecho, como vimos en el episodio 17. Y no se comprueba a sí mismo. Sin una forma de consultar datos, no distingue una suposición de la verdad. ¿De dónde salió el rojo? Lo más probable es que venga de su texto de entrenamiento. Un modelo se inclina hacia donde se inclinan sus datos, y carece de lo que sus datos no tienen.</p>
+        <p>De una sola línea recta a modelos que conversan y dibujan, cada paso estaba hecho de números que puedes ver y calcular. Así termina la tercera temporada. Gracias por haber llegado hasta aquí, desde una sola línea recta hasta un modelo de lenguaje.</p>
+        </div>
+        <p class="ep-close">Aquí termina esta temporada. Gracias por ver los 19 episodios.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../18/es/"><span>Anterior · Episodio 18</span><b>Dibujar desde el ruido: los modelos de difusión</b></a></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

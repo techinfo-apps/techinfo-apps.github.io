@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>질문 하나, 답 하나: 그 사이에 일어나는 일 — 직선 하나에서 언어 모델까지 #19</title>
+<meta name="description" content="질문을 하면 잠시 뒤에 답이 나타나요. 바로 그 순간 안에서, 이번 시즌의 거의 모든 화가 일을 시작해요. 이 영상을 다 보고 나면, 질문 하나가 언어 모델을 끝까지 지나가는 과정을 따라갈 수 있고, 모델이 할 수 없는 일도 알게 돼요. 공과 상자 문장을 바탕으로 한 질문 하나를 처음부터 끝까지 따라가 봐요(화면의 벡터는 장난감 벡터이고, 답과 그림은 예시예요). 질문은 토큰 18개로 잘리고, 위치가 더해진 벡터가 돼요. 그 토큰들이 모두 함께 수십 개의 블록, 곧 어텐션과 작은 신경망을 지나가요. 토큰 하나마다 수십억 번의 곱셈과 덧셈이에요. 그다음 확률에 따라 다음 토큰이 뽑히고, 쌓인 블록 전체가 다시 돌고, 답이 토큰 하나씩 자라나요. 그러고 나서 수십억 개의 가중치가 어디서 왔는지 따져 보고, 각 화가 나올 때마다 불을 밝혀 보고, 모델이 할 수 없는 일을 살펴봐요. 지어낸다는 것, 스스로 확인하지 않는다는 것, 데이터가 기운 쪽으로 같이 기운다는 것이에요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/19/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/19/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/19/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/19/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/19/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/19/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/19/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/19/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/19/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="질문 하나, 답 하나: 그 사이에 일어나는 일 — 직선 하나에서 언어 모델까지 #19">
+<meta property="og:description" content="질문을 하면 잠시 뒤에 답이 나타나요. 바로 그 순간 안에서, 이번 시즌의 거의 모든 화가 일을 시작해요. 이 영상을 다 보고 나면, 질문 하나가 언어 모델을 끝까지 지나가는 과정을 따라갈 수 있고, 모델이 할 수 없는 일도 알게 돼요. 공과 상자 문장을 바탕으로 한 질문 하나를 처음부터 끝까지 따라가 봐요(화면의 벡터는 장난감 벡터이고, 답과 그림은 예시예요). 질문은 토큰 18개로 잘리고, 위치가 더해진 벡터가 돼요. 그 토큰들이 모두 함께 수십 개의 블록, 곧 어텐션과 작은 신경망을 지나가요. 토큰 하나마다 수십억 번의 곱셈과 덧셈이에요. 그다음 확률에 따라 다음 토큰이 뽑히고, 쌓인 블록 전체가 다시 돌고, 답이 토큰 하나씩 자라나요. 그러고 나서 수십억 개의 가중치가 어디서 왔는지 따져 보고, 각 화가 나올 때마다 불을 밝혀 보고, 모델이 할 수 없는 일을 살펴봐요. 지어낸다는 것, 스스로 확인하지 않는다는 것, 데이터가 기운 쪽으로 같이 기운다는 것이에요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-19.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/19/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "질문 하나, 답 하나: 그 사이에 일어나는 일", "description": "질문을 하면 잠시 뒤에 답이 나타나요. 바로 그 순간 안에서, 이번 시즌의 거의 모든 화가 일을 시작해요. 이 영상을 다 보고 나면, 질문 하나가 언어 모델을 끝까지 지나가는 과정을 따라갈 수 있고, 모델이 할 수 없는 일도 알게 돼요. 공과 상자 문장을 바탕으로 한 질문 하나를 처음부터 끝까지 따라가 봐요(화면의 벡터는 장난감 벡터이고, 답과 그림은 예시예요). 질문은 토큰 18개로 잘리고, 위치가 더해진 벡터가 돼요. 그 토큰들이 모두 함께 수십 개의 블록, 곧 어텐션과 작은 신경망을 지나가요. 토큰 하나마다 수십억 번의 곱셈과 덧셈이에요. 그다음 확률에 따라 다음 토큰이 뽑히고, 쌓인 블록 전체가 다시 돌고, 답이 토큰 하나씩 자라나요. 그러고 나서 수십억 개의 가중치가 어디서 왔는지 따져 보고, 각 화가 나올 때마다 불을 밝혀 보고, 모델이 할 수 없는 일을 살펴봐요. 지어낸다는 것, 스스로 확인하지 않는다는 것, 데이터가 기운 쪽으로 같이 기운다는 것이에요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-19.webp"], "uploadDate": "2026-12-25T21:00:00+08:00", "duration": "PT3M39S", "embedUrl": "https://www.youtube.com/embed/_FGu_6ckNdA", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 직선 하나에서 언어 모델까지 · 19편</p>
+      <h1 class="ep-title">질문 하나, 답 하나: 그 사이에 일어나는 일</h1>
+      <div class="vplayer" data-yt="_FGu_6ckNdA" data-title="질문 하나, 답 하나: 그 사이에 일어나는 일">
+        <button type="button" class="vplay" aria-label="재생: 질문 하나, 답 하나: 그 사이에 일어나는 일">
+          <img src="../../../../assets/img/videos/ai-19.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_FGu_6ckNdA" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">질문을 하면 잠시 뒤에 답이 나타나요. 바로 그 순간 안에서, 이번 시즌의 거의 모든 화가 일을 시작해요. 이 영상을 다 보고 나면, 질문 하나가 언어 모델을 끝까지 지나가는 과정을 따라갈 수 있고, 모델이 할 수 없는 일도 알게 돼요.<br>공과 상자 문장을 바탕으로 한 질문 하나를 처음부터 끝까지 따라가 봐요(화면의 벡터는 장난감 벡터이고, 답과 그림은 예시예요). 질문은 토큰 18개로 잘리고, 위치가 더해진 벡터가 돼요. 그 토큰들이 모두 함께 수십 개의 블록, 곧 어텐션과 작은 신경망을 지나가요. 토큰 하나마다 수십억 번의 곱셈과 덧셈이에요. 그다음 확률에 따라 다음 토큰이 뽑히고, 쌓인 블록 전체가 다시 돌고, 답이 토큰 하나씩 자라나요. 그러고 나서 수십억 개의 가중치가 어디서 왔는지 따져 보고, 각 화가 나올 때마다 불을 밝혀 보고, 모델이 할 수 없는 일을 살펴봐요. 지어낸다는 것, 스스로 확인하지 않는다는 것, 데이터가 기운 쪽으로 같이 기운다는 것이에요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>질문 하나, 답 하나</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=29" data-t="29" rel="noopener"><span class="t">0:29</span>단어가 숫자가 된다</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=60" data-t="60" rel="noopener"><span class="t">1:00</span>블록을 지나서</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=100" data-t="100" rel="noopener"><span class="t">1:40</span>한 번에 토큰 하나씩</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=128" data-t="128" rel="noopener"><span class="t">2:08</span>가중치는 어디서 왔을까</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=165" data-t="165" rel="noopener"><span class="t">2:45</span>할 수 없는 것</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=205" data-t="205" rel="noopener"><span class="t">3:25</span>시즌 3의 끝</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>질문을 하면 잠시 뒤에 답이 나타나요. 바로 그 순간 안에서, 이번 시즌의 거의 모든 화가 일을 시작해요. 질문 하나를 끝까지 따라가면서, 각 화가 나오는 순간 불을 밝혀 봐요. 오늘은 질문 하나, 답 하나, 그리고 그 사이의 모든 것이에요.</p>
+        <p>질문은 15화에 나온 문장을 바탕으로 해요. The ball didn&#x27;t fit in the box because it was too big. (공은 상자에 들어가지 않았어요. 그게 너무 컸으니까요.) What was too big? (무엇이 너무 컸어요?) 먼저 14화의 자주 쓰이는 조각인 토큰으로 잘라요. 그리고 토큰마다 벡터, 곧 짧은 숫자 목록이 돼요. 각 벡터에는 위치도 더해져서 순서가 사라지지 않아요. 16화에서 본 대로예요.</p>
+        <p>그다음 모든 토큰이 한꺼번에 층층이 쌓인 블록 속으로 올라가요. 13화에서 단어들이 그랬던 것처럼 줄 서서 기다리는 토큰은 없어요. 각 블록에서는 어텐션 덕분에 모든 토큰이 다른 토큰들을 돌아볼 수 있어요. 이렇게 모델은 “it”을 공과 연결해요. 이어서 뉴런으로 이루어진 작은 신경망이 토큰을 하나씩 처리해요. 가중합을 구하고, 그다음 문을 통과시켜요. 8화와 9화에서 본 거예요. 블록을 수십 개 쌓아도 전부 행렬 곱셈이에요. 토큰 하나마다 수십억 번의 곱셈과 덧셈을, 그래픽 칩 곳곳에 나눠서 계산해요.</p>
+        <p>맨 위에서는 마지막 토큰의 숫자가 다음에 올 수 있는 모든 토큰의 점수가 되고, 4화의 소프트맥스가 그 점수를 확률로 바꿔요. 그 확률에 따라 무작위로 하나를 골라 맨 끝에 붙이고, 쌓인 블록 전체를 처음부터 다시 돌려요. 다음은 ball, 그다음은 마침표, 그리고 멈춰요. 토큰 하나를 낼 때마다 쌓인 블록을 처음부터 끝까지 한 번 통과해야 해요.</p>
+        <p>그런데 그 수십억 개의 가중치는 어디서 왔을까요? 누가 직접 입력한 게 아니에요. 1화의 노브처럼, 예시에서 배운 거예요. 산더미 같은 글에서 다음 토큰을 맞히고, 손실을 재고, 책임을 거꾸로 전달하고, 한 걸음 내려가요. 수조 개의 토큰에 걸쳐서요. 훈련에 쓰지 않고 따로 남겨 둔 글로, 정말 배우는 건지 그냥 외우는 건지 확인해요. 11화에서 본 대로예요. 그다음 좋은 예시와 사람들의 선택으로 도움이 되는 어시스턴트로 다듬어요. 7화의 작은 로봇이 받던 것 같은 보상을 써요.</p>
+        <p>이제 그 문장에는 전혀 나오지 않는 걸 물어봐요. 공은 무슨 색이었을까요? 똑같이 매끄럽게 “빨간색”이라고 답할지도 몰라요. 그럴듯하게 들리는 추측일 뿐 사실이 아니에요. 17화에서 본 대로예요. 그리고 스스로 확인하지 않아요. 찾아볼 방법이 없으면, 추측과 진실을 구별하지 못해요. 빨간색은 어디서 왔을까요? 아마 훈련에 쓴 글에서 왔을 거예요. 모델은 데이터가 기운 쪽으로 기울고, 데이터에 없는 건 모델에도 없어요.</p>
+        <p>직선 하나에서 대화하고 그림을 그리는 모델까지, 모든 단계는 눈으로 보고 계산할 수 있는 숫자로 되어 있었어요. 시즌 3은 여기까지예요. 직선 하나에서 언어 모델까지, 끝까지 함께해 주셔서 고마워요.</p>
+        </div>
+        <p class="ep-close">이번 시즌은 여기까지예요. 19화를 모두 봐 주셔서 고마워요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../18/ko/"><span>이전 편 · 18편</span><b>노이즈에서 그림 그리기: 확산 모델</b></a></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

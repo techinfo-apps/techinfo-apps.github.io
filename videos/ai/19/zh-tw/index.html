@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你問一句它答一句，中間發生了什麼 — 從一條直線到大型語言模型 #19</title>
+<meta name="description" content="你問一句，轉眼答案就出來了。就在這一轉眼裡，這一季幾乎每一集都派上了用場。看完這支影片，你就能跟著一個問題走完整個語言模型，也會知道它做不到什麼。 我們跟著一個問題走完全程，問題用的是球和盒子那句話（畫面裡的向量是玩具向量，回答和圖都只是示意）。它被切成 18 個詞元，變成向量，再加上各自的位置；然後所有詞元一起往上走過幾十個區塊的注意力和小網路，每個詞元要做數十億次乘加。接著依機率挑出下一個詞元，整疊區塊再走一遍，回答就一個詞元一個詞元地長出來。再問問那數十億個權重是從哪裡來的，用到哪一集就點亮哪一集，最後看它做不到什麼：它會編造內容，不會自己核對，資料偏向哪一邊，它就偏向哪一邊。">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/ai/19/zh-tw/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/ai/19/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/ai/19/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/ai/19/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/ai/19/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/ai/19/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/ai/19/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/ai/19/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/ai/19/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="你問一句它答一句，中間發生了什麼 — 從一條直線到大型語言模型 #19">
+<meta property="og:description" content="你問一句，轉眼答案就出來了。就在這一轉眼裡，這一季幾乎每一集都派上了用場。看完這支影片，你就能跟著一個問題走完整個語言模型，也會知道它做不到什麼。 我們跟著一個問題走完全程，問題用的是球和盒子那句話（畫面裡的向量是玩具向量，回答和圖都只是示意）。它被切成 18 個詞元，變成向量，再加上各自的位置；然後所有詞元一起往上走過幾十個區塊的注意力和小網路，每個詞元要做數十億次乘加。接著依機率挑出下一個詞元，整疊區塊再走一遍，回答就一個詞元一個詞元地長出來。再問問那數十億個權重是從哪裡來的，用到哪一集就點亮哪一集，最後看它做不到什麼：它會編造內容，不會自己核對，資料偏向哪一邊，它就偏向哪一邊。">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/ai-19.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/ai/19/zh-tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "你問一句它答一句，中間發生了什麼", "description": "你問一句，轉眼答案就出來了。就在這一轉眼裡，這一季幾乎每一集都派上了用場。看完這支影片，你就能跟著一個問題走完整個語言模型，也會知道它做不到什麼。 我們跟著一個問題走完全程，問題用的是球和盒子那句話（畫面裡的向量是玩具向量，回答和圖都只是示意）。它被切成 18 個詞元，變成向量，再加上各自的位置；然後所有詞元一起往上走過幾十個區塊的注意力和小網路，每個詞元要做數十億次乘加。接著依機率挑出下一個詞元，整疊區塊再走一遍，回答就一個詞元一個詞元地長出來。再問問那數十億個權重是從哪裡來的，用到哪一集就點亮哪一集，最後看它做不到什麼：它會編造內容，不會自己核對，資料偏向哪一邊，它就偏向哪一邊。", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/ai-19.webp"], "uploadDate": "2026-12-25T21:00:00+08:00", "duration": "PT3M39S", "embedUrl": "https://www.youtube.com/embed/_FGu_6ckNdA", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-TW">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部影片</a> · 從一條直線到大型語言模型 · 第 19 集</p>
+      <h1 class="ep-title">你問一句它答一句，中間發生了什麼</h1>
+      <div class="vplayer" data-yt="_FGu_6ckNdA" data-title="你問一句它答一句，中間發生了什麼">
+        <button type="button" class="vplay" aria-label="播放: 你問一句它答一句，中間發生了什麼">
+          <img src="../../../../assets/img/videos/ai-19.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放後，影片從 YouTube 載入。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/_FGu_6ckNdA" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上訂閱</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">你問一句，轉眼答案就出來了。就在這一轉眼裡，這一季幾乎每一集都派上了用場。看完這支影片，你就能跟著一個問題走完整個語言模型，也會知道它做不到什麼。<br>我們跟著一個問題走完全程，問題用的是球和盒子那句話（畫面裡的向量是玩具向量，回答和圖都只是示意）。它被切成 18 個詞元，變成向量，再加上各自的位置；然後所有詞元一起往上走過幾十個區塊的注意力和小網路，每個詞元要做數十億次乘加。接著依機率挑出下一個詞元，整疊區塊再走一遍，回答就一個詞元一個詞元地長出來。再問問那數十億個權重是從哪裡來的，用到哪一集就點亮哪一集，最後看它做不到什麼：它會編造內容，不會自己核對，資料偏向哪一邊，它就偏向哪一邊。</p>
+      <p class="ep-ai">這支影片裡的每一段動畫，都是用程式碼畫出來的，旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章節</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>一個問題，一個回答</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=29" data-t="29" rel="noopener"><span class="t">0:29</span>詞變成數</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=60" data-t="60" rel="noopener"><span class="t">1:00</span>經過一塊塊</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=100" data-t="100" rel="noopener"><span class="t">1:40</span>一次一個詞元</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=128" data-t="128" rel="noopener"><span class="t">2:08</span>權重從哪來</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=165" data-t="165" rel="noopener"><span class="t">2:45</span>它做不到的</a></li>
+        <li><a href="https://youtu.be/_FGu_6ckNdA?t=205" data-t="205" rel="noopener"><span class="t">3:25</span>第三季講完了</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>你問一個問題，轉眼之間，答案就出現了。就在這短短一瞬間，這一季幾乎每一集都派上了用場。我們就跟著一個問題走完全程，每一集一出現，就把它點亮。今天要講：一個問題、一個答案，還有兩者之間的一切。</p>
+        <p>問題用的是第 15 集的那句話：The ball didn&#x27;t fit in the box because it was too big.（球放不進盒子，因為它太大了。）What was too big?（什麼太大了？）首先，它會被切成詞元（token），也就是第 14 集的那些常見片段；每個詞元再變成一個向量，也就是一小串數字。每個向量還要加上自己的位置，順序才不會弄丟，第 16 集講過。</p>
+        <p>接著，所有詞元一起往上進入一疊區塊。誰都不用排隊，不像第 13 集裡的字詞那樣一個接一個。每個區塊裡，注意力讓每個詞元回頭看其他的詞元。模型就是這樣把「it」和球連在一起的。然後，由神經元組成的小網路各自處理每個詞元：加權總和，再過一道門，第 8、9 集講過。疊上幾十個區塊，全都是矩陣乘法：每個詞元要做數十億次乘加，分攤給顯示晶片一起算。</p>
+        <p>到了最上面，最後一個詞元的那串數字，會變成每個可能的下一個詞元的分數，再由第 4 集的 softmax 變成機率。它依這些機率隨機挑一個，接到最後面，再把整疊區塊從頭走一遍。接下來是 ball，然後是句號，到這裡就停了。每出一個詞元，都要把整疊區塊完整走一趟。</p>
+        <p>可是，這數十億個權重是從哪裡來的？沒有人一個個輸入。就像第 1 集的旋鈕，它們是從範例裡學來的。在堆積如山的文字上猜下一個詞元，量出損失，把責任往回傳，再往山下走一步，一路走過數兆個詞元。再用留著沒拿去訓練的文字來考它，確認它是真的學會了，而不是死背，第 11 集講過。接著，用好的範例和人們的選擇，把它調成一個好用的助理，用的獎勵就像第 7 集小機器人拿到的那種。</p>
+        <p>現在問它一件那句話裡根本沒說的事：球是什麼顏色？它可能照樣流暢地回答：紅色。這是一個聽起來很對的猜測，不是事實，第 17 集看過了。而且它不會自己核對。沒有查資料的辦法，它就分不清猜測和事實。紅色是從哪裡來的？多半來自訓練用的文字。資料偏向哪一邊，模型就偏向哪一邊；資料缺什麼，模型也缺什麼。</p>
+        <p>從一條直線，到會聊天、會畫圖的模型，每一步都是你看得見、算得出來的數字。第三季到這裡就結束了。謝謝你一路走到最後，從一條直線，一直走到語言模型。</p>
+        </div>
+        <p class="ep-close">這一季到這裡就講完了。謝謝你看完全部 19 集。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><a class="ep-pg prev" href="../../18/zh-tw/"><span>上一集 · 第 18 集</span><b>從雜訊裡畫出圖：擴散模型</b></a></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
