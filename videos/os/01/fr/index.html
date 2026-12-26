@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ce que fait vraiment un système d&#x27;exploitation — Du bouton marche aux programmes en cours #1</title>
+<meta name="description" content="Un programme essaie d&#x27;écrire directement sur le disque, et quelque chose l&#x27;en empêche. Des dizaines de programmes se partagent un seul ordinateur sans se saboter mutuellement, et ce qui rend cela possible, c&#x27;est le système d&#x27;exploitation. À la fin de cette vidéo, vous saurez ce que fait vraiment un système d&#x27;exploitation, et pourquoi un programme ne peut pas simplement faire ce qu&#x27;il veut avec le matériel. Nous partons d&#x27;un ordinateur où personne n&#x27;est aux commandes et nous regardons trois choses mal tourner : chaque programme embarque son propre code pour le disque, une seule mauvaise adresse écrase les données d&#x27;un autre, et un programme qui ne s&#x27;arrête jamais laisse tous les autres en famine. Ensuite, nous mettons un seul programme aux commandes, le noyau, et découvrons ses trois rôles : partager le CPU, partager la mémoire, et faire fonctionner les périphériques et les fichiers qu&#x27;ils contiennent. En chemin, nous nous demandons ce qui empêche un programme ordinaire d&#x27;ignorer le noyau, et comment un programme qui a besoin du disque est censé le demander.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/os/01/fr/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/os/01/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/os/01/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/os/01/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/os/01/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/os/01/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/os/01/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/os/01/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/os/01/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Ce que fait vraiment un système d&#x27;exploitation — Du bouton marche aux programmes en cours #1">
+<meta property="og:description" content="Un programme essaie d&#x27;écrire directement sur le disque, et quelque chose l&#x27;en empêche. Des dizaines de programmes se partagent un seul ordinateur sans se saboter mutuellement, et ce qui rend cela possible, c&#x27;est le système d&#x27;exploitation. À la fin de cette vidéo, vous saurez ce que fait vraiment un système d&#x27;exploitation, et pourquoi un programme ne peut pas simplement faire ce qu&#x27;il veut avec le matériel. Nous partons d&#x27;un ordinateur où personne n&#x27;est aux commandes et nous regardons trois choses mal tourner : chaque programme embarque son propre code pour le disque, une seule mauvaise adresse écrase les données d&#x27;un autre, et un programme qui ne s&#x27;arrête jamais laisse tous les autres en famine. Ensuite, nous mettons un seul programme aux commandes, le noyau, et découvrons ses trois rôles : partager le CPU, partager la mémoire, et faire fonctionner les périphériques et les fichiers qu&#x27;ils contiennent. En chemin, nous nous demandons ce qui empêche un programme ordinaire d&#x27;ignorer le noyau, et comment un programme qui a besoin du disque est censé le demander.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/os-01.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/os/01/fr/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Ce que fait vraiment un système d'exploitation", "description": "Un programme essaie d'écrire directement sur le disque, et quelque chose l'en empêche. Des dizaines de programmes se partagent un seul ordinateur sans se saboter mutuellement, et ce qui rend cela possible, c'est le système d'exploitation. À la fin de cette vidéo, vous saurez ce que fait vraiment un système d'exploitation, et pourquoi un programme ne peut pas simplement faire ce qu'il veut avec le matériel. Nous partons d'un ordinateur où personne n'est aux commandes et nous regardons trois choses mal tourner : chaque programme embarque son propre code pour le disque, une seule mauvaise adresse écrase les données d'un autre, et un programme qui ne s'arrête jamais laisse tous les autres en famine. Ensuite, nous mettons un seul programme aux commandes, le noyau, et découvrons ses trois rôles : partager le CPU, partager la mémoire, et faire fonctionner les périphériques et les fichiers qu'ils contiennent. En chemin, nous nous demandons ce qui empêche un programme ordinaire d'ignorer le noyau, et comment un programme qui a besoin du disque est censé le demander.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/os-01.webp"], "uploadDate": "2026-12-26T21:00:00+08:00", "duration": "PT3M30S", "embedUrl": "https://www.youtube.com/embed/MFaQye1dngI", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="fr">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">Tous les épisodes</a> · Du bouton marche aux programmes en cours · Épisode 1</p>
+      <h1 class="ep-title">Ce que fait vraiment un système d&#x27;exploitation</h1>
+      <div class="vplayer" data-yt="MFaQye1dngI" data-title="Ce que fait vraiment un système d&#x27;exploitation">
+        <button type="button" class="vplay" aria-label="Lire: Ce que fait vraiment un système d&#x27;exploitation">
+          <img src="../../../../assets/img/videos/os-01.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">En appuyant sur lecture, la vidéo se charge depuis YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/MFaQye1dngI" rel="noopener">Regarder sur YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">S&#x27;abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">Un programme essaie d&#x27;écrire directement sur le disque, et quelque chose l&#x27;en empêche. Des dizaines de programmes se partagent un seul ordinateur sans se saboter mutuellement, et ce qui rend cela possible, c&#x27;est le système d&#x27;exploitation. À la fin de cette vidéo, vous saurez ce que fait vraiment un système d&#x27;exploitation, et pourquoi un programme ne peut pas simplement faire ce qu&#x27;il veut avec le matériel.<br>Nous partons d&#x27;un ordinateur où personne n&#x27;est aux commandes et nous regardons trois choses mal tourner : chaque programme embarque son propre code pour le disque, une seule mauvaise adresse écrase les données d&#x27;un autre, et un programme qui ne s&#x27;arrête jamais laisse tous les autres en famine. Ensuite, nous mettons un seul programme aux commandes, le noyau, et découvrons ses trois rôles : partager le CPU, partager la mémoire, et faire fonctionner les périphériques et les fichiers qu&#x27;ils contiennent. En chemin, nous nous demandons ce qui empêche un programme ordinaire d&#x27;ignorer le noyau, et comment un programme qui a besoin du disque est censé le demander.</p>
+      <p class="ep-ai">Toutes les animations de cette vidéo sont dessinées avec du code, et la narration est une voix d&#x27;IA.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapitres</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/MFaQye1dngI?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Qui l&#x27;a arrêté ?</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>Personne aux commandes</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=70" data-t="70" rel="noopener"><span class="t">1:10</span>Les trois rôles du noyau</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=122" data-t="122" rel="noopener"><span class="t">2:02</span>Un bit dans le CPU</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=171" data-t="171" rel="noopener"><span class="t">2:51</span>Demander à la porte</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=190" data-t="190" rel="noopener"><span class="t">3:10</span>En une phrase</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcription</h2>
+        <div class="ep-text">
+        <p>Ce programme veut écrire directement sur le disque. Regardez ce qui se passe quand il essaie. Quelque chose l&#x27;a arrêté : quelque chose qui se place entre chaque programme et le matériel, et qui ne se montre presque jamais. Aujourd&#x27;hui : ce que fait vraiment un système d&#x27;exploitation.</p>
+        <p>Imaginez le même ordinateur, sans personne aux commandes. Quatre programmes, posés directement sur le CPU, la mémoire et le disque. Premier problème : chaque programme a besoin de son propre code pour piloter le disque, l&#x27;écran et le clavier. Deuxième problème : ils partagent tous une seule mémoire. Une seule mauvaise adresse, et un programme écrase les données d&#x27;un autre. Troisième problème : si un programme ne s&#x27;arrête jamais, les autres ne récupèrent jamais le CPU. Trois problèmes, et tous demandent la même chose : quelqu&#x27;un aux commandes.</p>
+        <p>Alors on met un programme aux commandes. Il démarre avant tous les autres, et il ne part jamais. Tous les autres programmes doivent passer par lui. On l&#x27;appelle le noyau. Premier rôle : partager le CPU. Le noyau donne à chaque programme un court tour, puis reprend le CPU, des centaines de fois par seconde. Deuxième rôle : partager la mémoire. Chaque programme reçoit son propre morceau, et le noyau le tient à l&#x27;écart de tous les autres. Troisième rôle : gérer les périphériques et les fichiers qu&#x27;ils contiennent. Un code pilote le disque, un l&#x27;écran, un le clavier, et tous les programmes les partagent. Mais un programme n&#x27;est qu&#x27;une liste d&#x27;instructions. Qu&#x27;est-ce qui l&#x27;empêche d&#x27;ignorer le noyau et de prendre quand même le disque ?</p>
+        <p>La réponse est dans le CPU. Il garde un bit qui indique qui s&#x27;exécute en ce moment : le noyau, ou un programme ordinaire. Quand ce bit indique le mode noyau, toutes les instructions sont autorisées. Quand il indique le mode utilisateur, les instructions dangereuses, comme parler directement au disque, échouent tout simplement. La mémoire fonctionne de la même façon : en mode utilisateur, un programme n&#x27;atteint que son propre morceau, rien d&#x27;autre. C&#x27;est ce qui a arrêté notre programme au début. Il était en mode utilisateur, et écrire sur le disque n&#x27;est pas dans sa liste. Alors, comment un programme peut-il enregistrer un fichier ?</p>
+        <p>Il demande. Il y a quelques portes dans cette ligne, et une demande ne peut passer que par une porte. Au passage, le bit bascule en mode noyau. Le noyau vérifie la demande, fait le travail, et renvoie le résultat.</p>
+        <p>Un système d&#x27;exploitation, en une phrase : il partage le CPU, la mémoire et les périphériques, et il empêche les programmes de se gêner. La prochaine fois : ce qui se passe vraiment à cette porte, étape par étape. Cela s&#x27;appelle un appel système. À bientôt.</p>
+        </div>
+        <p class="ep-close">Épisode suivant : ce qui se passe vraiment à la porte quand un programme frappe, étape par étape. Cela s&#x27;appelle un appel système.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><div class="ep-pg next soon"><span>Suivant</span><b>L'épisode 2 sort le <time datetime="2026-12-27T21:00:00+08:00" data-at="2026-12-27T21:00:00+08:00" data-fmt="when">12-27 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

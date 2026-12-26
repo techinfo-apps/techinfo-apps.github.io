@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>操作系统到底在干什么 — 从电源键到程序跑起来 #1</title>
+<meta name="description" content="一个程序想直接往硬盘上写，却被什么东西拦住了。一台电脑上同时跑着几十个程序，它们却不会互相捣乱，靠的就是操作系统。看完这个视频，你就会知道操作系统到底在干什么，也会知道为什么程序不能想怎么碰硬件就怎么碰。 我们先看一台没人管事的电脑，三个毛病接连冒出来：每个程序都得自带一套开硬盘的代码，地址错一个就把别人的数据改掉，只要有一个程序不肯停，别人就再也拿不到 CPU。然后让一个程序来管事，它就是内核，我们看它的三件事：分 CPU、分内存、管设备和上面的文件。一路上还会问：普通程序为什么不能不理内核？需要用硬盘的程序，又该怎么向内核开口？">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/os/01/zh-cn/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/os/01/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/os/01/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/os/01/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/os/01/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/os/01/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/os/01/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/os/01/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/os/01/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="操作系统到底在干什么 — 从电源键到程序跑起来 #1">
+<meta property="og:description" content="一个程序想直接往硬盘上写，却被什么东西拦住了。一台电脑上同时跑着几十个程序，它们却不会互相捣乱，靠的就是操作系统。看完这个视频，你就会知道操作系统到底在干什么，也会知道为什么程序不能想怎么碰硬件就怎么碰。 我们先看一台没人管事的电脑，三个毛病接连冒出来：每个程序都得自带一套开硬盘的代码，地址错一个就把别人的数据改掉，只要有一个程序不肯停，别人就再也拿不到 CPU。然后让一个程序来管事，它就是内核，我们看它的三件事：分 CPU、分内存、管设备和上面的文件。一路上还会问：普通程序为什么不能不理内核？需要用硬盘的程序，又该怎么向内核开口？">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/os-01.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/os/01/zh-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "操作系统到底在干什么", "description": "一个程序想直接往硬盘上写，却被什么东西拦住了。一台电脑上同时跑着几十个程序，它们却不会互相捣乱，靠的就是操作系统。看完这个视频，你就会知道操作系统到底在干什么，也会知道为什么程序不能想怎么碰硬件就怎么碰。 我们先看一台没人管事的电脑，三个毛病接连冒出来：每个程序都得自带一套开硬盘的代码，地址错一个就把别人的数据改掉，只要有一个程序不肯停，别人就再也拿不到 CPU。然后让一个程序来管事，它就是内核，我们看它的三件事：分 CPU、分内存、管设备和上面的文件。一路上还会问：普通程序为什么不能不理内核？需要用硬盘的程序，又该怎么向内核开口？", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/os-01.webp"], "uploadDate": "2026-12-26T21:00:00+08:00", "duration": "PT3M30S", "embedUrl": "https://www.youtube.com/embed/MFaQye1dngI", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="zh-CN">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">全部视频</a> · 从电源键到程序跑起来 · 第 1 集</p>
+      <h1 class="ep-title">操作系统到底在干什么</h1>
+      <div class="vplayer" data-yt="MFaQye1dngI" data-title="操作系统到底在干什么">
+        <button type="button" class="vplay" aria-label="播放: 操作系统到底在干什么">
+          <img src="../../../../assets/img/videos/os-01.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">按下播放后，视频从 YouTube 加载。</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/MFaQye1dngI" rel="noopener">在 YouTube 上看</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">在 YouTube 上订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">一个程序想直接往硬盘上写，却被什么东西拦住了。一台电脑上同时跑着几十个程序，它们却不会互相捣乱，靠的就是操作系统。看完这个视频，你就会知道操作系统到底在干什么，也会知道为什么程序不能想怎么碰硬件就怎么碰。<br>我们先看一台没人管事的电脑，三个毛病接连冒出来：每个程序都得自带一套开硬盘的代码，地址错一个就把别人的数据改掉，只要有一个程序不肯停，别人就再也拿不到 CPU。然后让一个程序来管事，它就是内核，我们看它的三件事：分 CPU、分内存、管设备和上面的文件。一路上还会问：普通程序为什么不能不理内核？需要用硬盘的程序，又该怎么向内核开口？</p>
+      <p class="ep-ai">这个视频里的每一段动画，都是用代码画出来的；旁白是 AI 配音。</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">章节</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/MFaQye1dngI?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>谁挡住了它？</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>没人管事</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=70" data-t="70" rel="noopener"><span class="t">1:10</span>内核的三件事</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=122" data-t="122" rel="noopener"><span class="t">2:02</span>CPU 里的一个位</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=171" data-t="171" rel="noopener"><span class="t">2:51</span>在门口开口请</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=190" data-t="190" rel="noopener"><span class="t">3:10</span>一句话</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">文字稿</h2>
+        <div class="ep-text">
+        <p>这个程序想直接往硬盘上写。看它动手的时候会怎样。有东西挡住了它。这东西就待在每个程序和硬件之间，却几乎从不露面。今天讲：操作系统到底在干什么。</p>
+        <p>想象同一台电脑，但没人管事。四个程序直接坐在 CPU、内存和硬盘上面。第一个毛病：每个程序都得自带一套代码，去开硬盘、画屏幕、读键盘。第二个毛病：它们共用一块内存。地址错一个，就把别人的数据改掉了。第三个毛病：只要有一个程序不肯停，别人就再也拿不回 CPU。三个毛病，缺的是同一样东西：一个管事的。</p>
+        <p>所以让一个程序来管事。它比谁都先启动，而且一直不走。别的程序办什么都得经过它。它叫内核。第一件事：分 CPU。内核让每个程序跑一小会儿，就把 CPU 收回来，一秒钟来回几百次。第二件事：分内存。每个程序有自己的一块，内核不让它碰别人的。第三件事：管设备和上面的文件。硬盘、屏幕、键盘各由一段代码来开，所有程序共用。可程序只是一串指令。它要是不理内核、硬去抢硬盘，凭什么拦得住？</p>
+        <p>答案在 CPU 里面。它留着一个位，记着现在是谁在跑：内核，还是普通程序。这个位写着内核态的时候，什么指令都能执行。写着用户态的时候，危险的那几条——比如直接碰硬盘——执行不了。内存也一样：在用户态，程序只碰得到自己那一块，别的都碰不到。开头挡住那个程序的，就是它。它在用户态，往硬盘上写不在它能做的事里。那程序到底怎么存文件？</p>
+        <p>它开口请。那道线上有几扇门，请求只能从门里过。过门的时候，那个位翻成内核态。内核检查请求，把事办了，再把结果交回去。</p>
+        <p>操作系统一句话：它把 CPU、内存和设备分给大家用，还不让程序互相碍事。下一集：门口那一下到底发生了什么，一步一步看。它叫系统调用。下集见。</p>
+        </div>
+        <p class="ep-close">下一集：程序敲门的时候，门口到底发生了什么？一步一步看，这就是系统调用。</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><div class="ep-pg next soon"><span>下一集</span><b>第 2 集 <time datetime="2026-12-27T21:00:00+08:00" data-at="2026-12-27T21:00:00+08:00" data-fmt="when">12-27 21:00 (UTC+8)</time> 上线</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>

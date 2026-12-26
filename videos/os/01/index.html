@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What an Operating System Actually Does — From Power Button to Running Programs #1</title>
+<meta name="description" content="A program tries to write straight to the disk, and something stops it. Dozens of programs share one computer without wrecking each other, and the thing that makes that work is the operating system. By the end of this video you&#x27;ll know what an operating system actually does, and why a program can&#x27;t simply do whatever it likes with the hardware. We start with a computer where nobody is in charge and watch three things go wrong: every program carries its own disk code, one wrong address overwrites someone else&#x27;s data, and one program that never stops starves the rest. Then we put one program in charge, the kernel, and meet its three jobs: sharing the CPU, sharing the memory, and running the devices and the files on them. Along the way we ask what keeps an ordinary program from ignoring the kernel, and how a program that needs the disk is supposed to ask for it.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/os/01/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/os/01/" data-lang="en" data-href="./">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/os/01/zh-cn/" data-lang="zh-CN" data-href="./zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/os/01/zh-tw/" data-lang="zh-TW" data-href="./zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/os/01/ja/" data-lang="ja" data-href="./ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/os/01/ko/" data-lang="ko" data-href="./ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/os/01/es/" data-lang="es" data-href="./es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/os/01/fr/" data-lang="fr" data-href="./fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/os/01/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="What an Operating System Actually Does — From Power Button to Running Programs #1">
+<meta property="og:description" content="A program tries to write straight to the disk, and something stops it. Dozens of programs share one computer without wrecking each other, and the thing that makes that work is the operating system. By the end of this video you&#x27;ll know what an operating system actually does, and why a program can&#x27;t simply do whatever it likes with the hardware. We start with a computer where nobody is in charge and watch three things go wrong: every program carries its own disk code, one wrong address overwrites someone else&#x27;s data, and one program that never stops starves the rest. Then we put one program in charge, the kernel, and meet its three jobs: sharing the CPU, sharing the memory, and running the devices and the files on them. Along the way we ask what keeps an ordinary program from ignoring the kernel, and how a program that needs the disk is supposed to ask for it.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/os-01.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/os/01/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "What an Operating System Actually Does", "description": "A program tries to write straight to the disk, and something stops it. Dozens of programs share one computer without wrecking each other, and the thing that makes that work is the operating system. By the end of this video you'll know what an operating system actually does, and why a program can't simply do whatever it likes with the hardware. We start with a computer where nobody is in charge and watch three things go wrong: every program carries its own disk code, one wrong address overwrites someone else's data, and one program that never stops starves the rest. Then we put one program in charge, the kernel, and meet its three jobs: sharing the CPU, sharing the memory, and running the devices and the files on them. Along the way we ask what keeps an ordinary program from ignoring the kernel, and how a program that needs the disk is supposed to ask for it.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/os-01.webp"], "uploadDate": "2026-12-26T21:00:00+08:00", "duration": "PT3M30S", "embedUrl": "https://www.youtube.com/embed/MFaQye1dngI", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../" data-page-lang="en">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../videos/">All episodes</a> · From Power Button to Running Programs · Episode 1</p>
+      <h1 class="ep-title">What an Operating System Actually Does</h1>
+      <div class="vplayer" data-yt="MFaQye1dngI" data-title="What an Operating System Actually Does">
+        <button type="button" class="vplay" aria-label="Play: What an Operating System Actually Does">
+          <img src="../../../assets/img/videos/os-01.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">Pressing play loads the video from YouTube.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/MFaQye1dngI" rel="noopener">Watch on YouTube</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">A program tries to write straight to the disk, and something stops it. Dozens of programs share one computer without wrecking each other, and the thing that makes that work is the operating system. By the end of this video you&#x27;ll know what an operating system actually does, and why a program can&#x27;t simply do whatever it likes with the hardware.<br>We start with a computer where nobody is in charge and watch three things go wrong: every program carries its own disk code, one wrong address overwrites someone else&#x27;s data, and one program that never stops starves the rest. Then we put one program in charge, the kernel, and meet its three jobs: sharing the CPU, sharing the memory, and running the devices and the files on them. Along the way we ask what keeps an ordinary program from ignoring the kernel, and how a program that needs the disk is supposed to ask for it.</p>
+      <p class="ep-ai">Every animation in this video is drawn by code, and the narration is an AI voice.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">Chapters</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/MFaQye1dngI?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>Who stopped it?</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>Nobody in charge</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=70" data-t="70" rel="noopener"><span class="t">1:10</span>The kernel&#x27;s three jobs</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=122" data-t="122" rel="noopener"><span class="t">2:02</span>One bit inside the CPU</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=171" data-t="171" rel="noopener"><span class="t">2:51</span>Asking at the door</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=190" data-t="190" rel="noopener"><span class="t">3:10</span>In one line</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">Transcript</h2>
+        <div class="ep-text">
+        <p>This program wants to write straight to the disk. Watch what happens when it tries. Something stopped it: something that sits between every program and the hardware, and almost never shows itself. Today: what an operating system actually does.</p>
+        <p>Imagine the same computer with nobody in charge. Four programs, sitting right on top of the CPU, the memory, and the disk. First problem: every program needs its own code to drive the disk, the screen, and the keyboard. Second problem: they all share one memory. One wrong address, and a program overwrites somebody else&#x27;s data. Third problem: if one program never stops, the others never get the CPU back. Three problems, and all of them need the same thing: somebody in charge.</p>
+        <p>So we put one program in charge. It starts before everything else, and it never leaves. Every other program has to go through it. It&#x27;s called the kernel. Job one: share the CPU. The kernel gives each program a short turn, then takes the CPU back, hundreds of times a second. Job two: share the memory. Each program gets its own piece, and the kernel keeps it out of everyone else&#x27;s. Job three: run the devices and the files on them. One piece of code drives the disk, one the screen, one the keyboard, and every program shares them. But a program is just a list of instructions. What stops it from ignoring the kernel and grabbing the disk anyway?</p>
+        <p>The answer is inside the CPU. It keeps one bit that says who is running right now: the kernel, or an ordinary program. When that bit says kernel mode, every instruction is allowed. When it says user mode, the dangerous ones, like talking to the disk directly, simply fail. Memory works the same way: in user mode, a program can reach its own piece and nothing else. That&#x27;s what stopped our program at the start. It was in user mode, and writing to the disk isn&#x27;t on its list. So how does a program ever save a file?</p>
+        <p>It asks. There are a few doors in that line, and a request can only go through a door. On the way through, the bit flips to kernel mode. The kernel checks the request, does the work, and hands back the result.</p>
+        <p>An operating system, in one line: it shares the CPU, the memory, and the devices, and it keeps programs out of each other&#x27;s way. Next time: what really happens at that door, step by step. It&#x27;s called a system call. See you there.</p>
+        </div>
+        <p class="ep-close">Next episode: what really happens at the door when a program knocks, step by step. It&#x27;s called a system call.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><div class="ep-pg next soon"><span>Next</span><b>Episode 2 comes out <time datetime="2026-12-27T21:00:00+08:00" data-at="2026-12-27T21:00:00+08:00" data-fmt="when">12-27 21:00 (UTC+8)</time></b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../assets/strings.js"></script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/videos.js"></script>
+</body>
+</html>

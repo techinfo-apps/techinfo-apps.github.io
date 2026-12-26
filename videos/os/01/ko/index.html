@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운영체제는 대체 무슨 일을 할까요? — 전원 버튼에서 프로그램 실행까지 #1</title>
+<meta name="description" content="프로그램 하나가 디스크에 직접 쓰려고 하는데, 무언가가 그걸 막아요. 수십 개의 프로그램이 한 컴퓨터를 함께 쓰는데도 서로를 망가뜨리지 않아요. 이걸 가능하게 하는 게 바로 운영체제예요. 이 영상이 끝나면 운영체제가 실제로 무슨 일을 하는지, 그리고 프로그램이 하드웨어를 마음대로 다룰 수 없는 이유를 알게 될 거예요. 먼저 아무도 관리하지 않는 컴퓨터에서 세 가지 문제가 생기는 모습을 지켜봐요. 프로그램마다 디스크 코드를 따로 갖고 있고, 주소 하나를 잘못 쓰면 다른 프로그램의 데이터를 덮어쓰고, 멈추지 않는 프로그램 하나 때문에 나머지 프로그램은 실행될 기회를 얻지 못해요. 그다음 한 프로그램에게 관리를 맡기는데, 그게 바로 커널이에요. 커널의 세 가지 일은 CPU 나눠 쓰기, 메모리 나눠 쓰기, 그리고 장치와 그 위의 파일 다루기예요. 그러면서 평범한 프로그램이 커널을 무시하지 못하게 막는 건 무엇인지, 디스크가 필요한 프로그램은 어떻게 부탁해야 하는지도 살펴봐요.">
+<link rel="canonical" href="https://techinfo-apps.github.io/videos/os/01/ko/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../../../assets/img/favicon-64.png">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://techinfo-apps.github.io/videos/os/01/" data-lang="en" data-href="../">
+<link rel="alternate" hreflang="zh-Hans" href="https://techinfo-apps.github.io/videos/os/01/zh-cn/" data-lang="zh-CN" data-href="../zh-cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://techinfo-apps.github.io/videos/os/01/zh-tw/" data-lang="zh-TW" data-href="../zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://techinfo-apps.github.io/videos/os/01/ja/" data-lang="ja" data-href="../ja/">
+<link rel="alternate" hreflang="ko" href="https://techinfo-apps.github.io/videos/os/01/ko/" data-lang="ko" data-href="../ko/">
+<link rel="alternate" hreflang="es" href="https://techinfo-apps.github.io/videos/os/01/es/" data-lang="es" data-href="../es/">
+<link rel="alternate" hreflang="fr" href="https://techinfo-apps.github.io/videos/os/01/fr/" data-lang="fr" data-href="../fr/">
+<link rel="alternate" hreflang="x-default" href="https://techinfo-apps.github.io/videos/os/01/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="운영체제는 대체 무슨 일을 할까요? — 전원 버튼에서 프로그램 실행까지 #1">
+<meta property="og:description" content="프로그램 하나가 디스크에 직접 쓰려고 하는데, 무언가가 그걸 막아요. 수십 개의 프로그램이 한 컴퓨터를 함께 쓰는데도 서로를 망가뜨리지 않아요. 이걸 가능하게 하는 게 바로 운영체제예요. 이 영상이 끝나면 운영체제가 실제로 무슨 일을 하는지, 그리고 프로그램이 하드웨어를 마음대로 다룰 수 없는 이유를 알게 될 거예요. 먼저 아무도 관리하지 않는 컴퓨터에서 세 가지 문제가 생기는 모습을 지켜봐요. 프로그램마다 디스크 코드를 따로 갖고 있고, 주소 하나를 잘못 쓰면 다른 프로그램의 데이터를 덮어쓰고, 멈추지 않는 프로그램 하나 때문에 나머지 프로그램은 실행될 기회를 얻지 못해요. 그다음 한 프로그램에게 관리를 맡기는데, 그게 바로 커널이에요. 커널의 세 가지 일은 CPU 나눠 쓰기, 메모리 나눠 쓰기, 그리고 장치와 그 위의 파일 다루기예요. 그러면서 평범한 프로그램이 커널을 무시하지 못하게 막는 건 무엇인지, 디스크가 필요한 프로그램은 어떻게 부탁해야 하는지도 살펴봐요.">
+<meta property="og:image" content="https://techinfo-apps.github.io/assets/img/videos/os-01.webp">
+<meta property="og:url" content="https://techinfo-apps.github.io/videos/os/01/ko/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "운영체제는 대체 무슨 일을 할까요?", "description": "프로그램 하나가 디스크에 직접 쓰려고 하는데, 무언가가 그걸 막아요. 수십 개의 프로그램이 한 컴퓨터를 함께 쓰는데도 서로를 망가뜨리지 않아요. 이걸 가능하게 하는 게 바로 운영체제예요. 이 영상이 끝나면 운영체제가 실제로 무슨 일을 하는지, 그리고 프로그램이 하드웨어를 마음대로 다룰 수 없는 이유를 알게 될 거예요. 먼저 아무도 관리하지 않는 컴퓨터에서 세 가지 문제가 생기는 모습을 지켜봐요. 프로그램마다 디스크 코드를 따로 갖고 있고, 주소 하나를 잘못 쓰면 다른 프로그램의 데이터를 덮어쓰고, 멈추지 않는 프로그램 하나 때문에 나머지 프로그램은 실행될 기회를 얻지 못해요. 그다음 한 프로그램에게 관리를 맡기는데, 그게 바로 커널이에요. 커널의 세 가지 일은 CPU 나눠 쓰기, 메모리 나눠 쓰기, 그리고 장치와 그 위의 파일 다루기예요. 그러면서 평범한 프로그램이 커널을 무시하지 못하게 막는 건 무엇인지, 디스크가 필요한 프로그램은 어떻게 부탁해야 하는지도 살펴봐요.", "thumbnailUrl": ["https://techinfo-apps.github.io/assets/img/videos/os-01.webp"], "uploadDate": "2026-12-26T21:00:00+08:00", "duration": "PT3M30S", "embedUrl": "https://www.youtube.com/embed/MFaQye1dngI", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Technology Information", "url": "https://techinfo-apps.github.io/"}}</script>
+</head>
+<body data-root="../../../../" data-page-lang="ko">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../../../">Technology Information</a>
+    <nav class="links">
+      <a href="../../../../unitctrl/" data-i18n="nav.unitctrl">UnitCtrl</a>
+      <a href="../../../../broomy/" data-i18n="nav.broomy">Broomy</a>
+      <a href="../../../../#unitplayer" data-i18n="nav.unitplayer">UnitPlayer</a>
+      <a href="../../../../aiban/" data-i18n="nav.aiban">AI Ban Simulator</a>
+      <a href="../../../../tideline/" data-i18n="nav.tideline">Tideline</a>
+      <a href="../../../../videos/" data-i18n="nav.videos">Tutorials</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>
+      <select class="lang-pick" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="ep dark">
+    <div class="wrap">
+      <p class="ep-crumb"><a href="../../../../videos/">전체 목록</a> · 전원 버튼에서 프로그램 실행까지 · 1편</p>
+      <h1 class="ep-title">운영체제는 대체 무슨 일을 할까요?</h1>
+      <div class="vplayer" data-yt="MFaQye1dngI" data-title="운영체제는 대체 무슨 일을 할까요?">
+        <button type="button" class="vplay" aria-label="재생: 운영체제는 대체 무슨 일을 할까요?">
+          <img src="../../../../assets/img/videos/os-01.webp" alt="" width="960" height="540">
+          <span class="vplay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+      </div>
+      <p class="vnote">재생을 누르면 YouTube에서 영상을 불러옵니다.</p>
+      <div class="ep-actions">
+        <a class="btn" href="https://youtu.be/MFaQye1dngI" rel="noopener">YouTube에서 보기</a>
+        <a class="btn ghost" href="https://www.youtube.com/@TechInForFree?sub_confirmation=1" rel="noopener">YouTube에서 구독</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ep-body">
+    <div class="wrap">
+      <p class="ep-intro">프로그램 하나가 디스크에 직접 쓰려고 하는데, 무언가가 그걸 막아요. 수십 개의 프로그램이 한 컴퓨터를 함께 쓰는데도 서로를 망가뜨리지 않아요. 이걸 가능하게 하는 게 바로 운영체제예요. 이 영상이 끝나면 운영체제가 실제로 무슨 일을 하는지, 그리고 프로그램이 하드웨어를 마음대로 다룰 수 없는 이유를 알게 될 거예요.<br>먼저 아무도 관리하지 않는 컴퓨터에서 세 가지 문제가 생기는 모습을 지켜봐요. 프로그램마다 디스크 코드를 따로 갖고 있고, 주소 하나를 잘못 쓰면 다른 프로그램의 데이터를 덮어쓰고, 멈추지 않는 프로그램 하나 때문에 나머지 프로그램은 실행될 기회를 얻지 못해요. 그다음 한 프로그램에게 관리를 맡기는데, 그게 바로 커널이에요. 커널의 세 가지 일은 CPU 나눠 쓰기, 메모리 나눠 쓰기, 그리고 장치와 그 위의 파일 다루기예요. 그러면서 평범한 프로그램이 커널을 무시하지 못하게 막는 건 무엇인지, 디스크가 필요한 프로그램은 어떻게 부탁해야 하는지도 살펴봐요.</p>
+      <p class="ep-ai">이 영상의 애니메이션은 모두 코드로 그렸고, 내레이션은 AI 목소리예요.</p>
+    </div>
+    <div class="wrap ep-grid">
+      <aside class="ep-side">
+        <h2 class="ep-h">챕터</h2>
+        <ol class="chapters">
+        <li><a href="https://youtu.be/MFaQye1dngI?t=0" data-t="0" rel="noopener"><span class="t">0:00</span>누가 막았을까요?</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=26" data-t="26" rel="noopener"><span class="t">0:26</span>아무도 관리하지 않으면</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=70" data-t="70" rel="noopener"><span class="t">1:10</span>커널의 세 가지 일</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=122" data-t="122" rel="noopener"><span class="t">2:02</span>CPU 안의 비트 하나</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=171" data-t="171" rel="noopener"><span class="t">2:51</span>문 앞에서 부탁하기</a></li>
+        <li><a href="https://youtu.be/MFaQye1dngI?t=190" data-t="190" rel="noopener"><span class="t">3:10</span>한 줄 정리</a></li>
+        </ol>
+      </aside>
+      <article class="ep-main">
+        <h2 class="ep-h">전체 대본</h2>
+        <div class="ep-text">
+        <p>이 프로그램이 디스크에 직접 쓰려고 해요. 시도하면 어떻게 되는지 보세요. 무언가가 막았어요. 모든 프로그램과 하드웨어 사이에 있으면서, 좀처럼 모습을 드러내지 않는 무언가가요. 오늘은 운영체제가 실제로 하는 일을 알아봐요.</p>
+        <p>아무도 관리하지 않는 컴퓨터를 상상해 보세요. 프로그램 네 개가 CPU, 메모리, 디스크 위에 그대로 올라앉아 있어요. 첫 번째 문제: 프로그램마다 디스크, 화면, 키보드를 다루는 코드를 따로 갖고 있어야 해요. 두 번째 문제: 모두 메모리 하나를 같이 써요. 주소 하나만 잘못 써도 다른 프로그램의 데이터를 덮어써요. 세 번째 문제: 한 프로그램이 끝나지 않으면, 다른 프로그램들은 CPU를 돌려받지 못해요. 문제는 세 가지인데, 모두 같은 것이 필요해요. 관리하는 누군가요.</p>
+        <p>그래서 프로그램 하나에게 관리를 맡겨요. 다른 무엇보다 먼저 시작하고, 절대 떠나지 않아요. 다른 모든 프로그램은 이 프로그램을 거쳐야 해요. 이것을 커널이라고 불러요. 첫 번째 일: CPU 나누기. 커널은 각 프로그램에 짧은 차례를 주고 CPU를 도로 가져와요. 1초에 수백 번씩요. 두 번째 일: 메모리 나누기. 각 프로그램은 자기 몫을 받고, 커널은 다른 프로그램이 그 몫에 손대지 못하게 막아요. 세 번째 일: 장치와 그 안의 파일 다루기. 디스크, 화면, 키보드를 각각 하나의 코드가 맡고, 모든 프로그램이 함께 써요. 그런데 프로그램은 명령어 목록일 뿐이에요. 커널을 무시하고 디스크를 그냥 붙잡는 걸 무엇이 막을까요?</p>
+        <p>답은 CPU 안에 있어요. CPU는 지금 누가 실행 중인지 알려 주는 비트를 하나 갖고 있어요. 커널인지, 일반 프로그램인지요. 이 비트가 커널 모드를 가리키면 모든 명령어가 허용돼요. 사용자 모드를 가리키면, 디스크와 직접 통신하는 것 같은 위험한 명령어는 그냥 실패해요. 메모리도 마찬가지예요. 사용자 모드에서는 프로그램이 자기 몫에만 접근할 수 있어요. 처음에 우리 프로그램을 막은 것이 바로 이거예요. 사용자 모드였고, 디스크에 쓰는 일은 허용 목록에 없었어요. 그럼 프로그램은 파일을 어떻게 저장할까요?</p>
+        <p>부탁을 해요. 그 경계선에는 문이 몇 개 있고, 요청은 문을 통해서만 지나갈 수 있어요. 지나가는 동안 비트가 커널 모드로 바뀌어요. 커널은 요청을 확인하고, 일을 처리하고, 결과를 돌려줘요.</p>
+        <p>운영체제를 한 줄로 말하면, CPU와 메모리와 장치를 나눠 주고, 프로그램끼리 서로 방해하지 못하게 막아 줘요. 다음 시간에는 그 문에서 실제로 무슨 일이 일어나는지 차근차근 볼 거예요. 이것을 시스템 호출이라고 해요. 그때 만나요.</p>
+        </div>
+        <p class="ep-close">다음 영상에서는 프로그램이 문을 두드리면 문 앞에서 실제로 무슨 일이 일어나는지 차근차근 살펴봐요. 이걸 시스템 호출이라고 해요.</p>
+      </article>
+    </div>
+    <nav class="wrap ep-pager"><div class="ep-pg next soon"><span>다음 편</span><b>2편은 <time datetime="2026-12-27T21:00:00+08:00" data-at="2026-12-27T21:00:00+08:00" data-fmt="when">12-27 21:00 (UTC+8)</time>에 공개</b></div></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="social">
+      <a class="ico" href="https://www.youtube.com/@TechInForFree" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="ico" href="https://x.com/TechInfoApps" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="ico" href="mailto:techinfor404@gmail.com" data-i18n-attr="aria-label:foot.contact" aria-label="Contact" title="techinfor404@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    </span>
+    <button class="coffee-link" type="button" data-open="coffee"><img src="../../../../assets/img/coffee-cup.png" alt="" width="18" height="18"><span data-i18n="coffee.link">Buy the Developer a Coffee…</span></button>
+    <span class="copy">© 2026 Technology Information</span>
+  </div>
+</footer>
+
+<dialog id="coffee" class="coffee" aria-labelledby="coffee-h">
+  <form method="dialog" class="x"><button data-i18n-attr="aria-label:coffee.close" aria-label="Close">×</button></form>
+  <img class="cup" src="../../../../assets/img/coffee-cup.png" alt="" width="64" height="64">
+  <h3 id="coffee-h" data-i18n="coffee.h">Buy the Developer a Coffee</h3>
+  <p data-i18n="coffee.p1">Entirely up to you: it works the same either way.</p>
+  <p data-i18n="coffee.p2">Every cup turns into the next update.</p>
+  <div class="codes">
+    <figure><img src="../../../../assets/img/donate/wechat.webp" alt="WeChat Pay QR code" width="398" height="540" loading="lazy"><figcaption data-i18n="coffee.wechat">WeChat Pay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/alipay.webp" alt="Alipay QR code" width="360" height="540" loading="lazy"><figcaption data-i18n="coffee.alipay">Alipay</figcaption></figure>
+    <figure><img src="../../../../assets/img/donate/paypal.webp" alt="PayPal QR code" width="454" height="540" loading="lazy"><figcaption data-i18n="coffee.paypal">PayPal</figcaption></figure>
+  </div>
+</dialog>
+
+<script src="../../../../assets/strings.js"></script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/videos.js"></script>
+</body>
+</html>
